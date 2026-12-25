@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_young_f0_glitter_tail-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_young_f1_tail_outline-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_young_f2_jelly-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_young_f3_sparkle-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_young_f4_collar-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_young_f0_glitter_tail" name="sg_young_f0_glitter_tail"><instance_effect url="#sg_young_f0_glitter_tail-effect"/></material>
+<material id="sg_young_f1_tail_outline" name="sg_young_f1_tail_outline"><instance_effect url="#sg_young_f1_tail_outline-effect"/></material>
+<material id="sg_young_f2_jelly" name="sg_young_f2_jelly"><instance_effect url="#sg_young_f2_jelly-effect"/></material>
+<material id="sg_young_f3_sparkle" name="sg_young_f3_sparkle"><instance_effect url="#sg_young_f3_sparkle-effect"/></material>
+<material id="sg_young_f4_collar" name="sg_young_f4_collar"><instance_effect url="#sg_young_f4_collar-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_young-mesh" name="sg_young"><mesh>
+<source id="sg_young-positions"><float_array id="sg_young-positions-array" count="45">-0.486046402 -0.40809555 -0.497917124 -0.486046402 -0.40709555 -0.497917124 -0.485046402 -0.40809555 -0.497917124 -0.243023201 0.006001405 0 -0.1215116 -0.204047775 0.122038511 0.00238258 -0 0.311198202 0.114363859 -0.306071662 0 0.114363859 0.006001405 -0.248958562 0.114363859 0.006001405 0.497917124 0.114363859 0.306071662 0 0.1215116 0.102023887 0 0.485046402 0.40809555 0.497917124 0.486046402 0.006001405 0 0.486046402 0.40709555 0.497917124 0.486046402 0.40809555 0.497917124</float_array><technique_common><accessor source="#sg_young-positions-array" count="15" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_young-normals"><float_array id="sg_young-normals-array" count="12">-1 -0 -0 0 0 -1 0 0 1 1 0 0</float_array><technique_common><accessor source="#sg_young-normals-array" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_young-map-0"><float_array id="sg_young-map-0-array" count="16">0 0 0 0.501960784 0 0.875 0.250980392 0 0.250980392 1 0.5 0.501960784 0.501960784 0.25 1 0.875</float_array><technique_common><accessor source="#sg_young-map-0-array" count="8" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_young-vertices"><input semantic="POSITION" source="#sg_young-positions"/></vertices>
+<triangles material="sg_young_f0_glitter_tail" count="2"><input semantic="VERTEX" source="#sg_young-vertices" offset="0"/><input semantic="NORMAL" source="#sg_young-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_young-map-0" offset="2" set="0"/><p>10 0 6 4 0 2 5 0 7 5 3 7 4 3 2 10 3 6</p></triangles>
+<triangles material="sg_young_f1_tail_outline" count="2"><input semantic="VERTEX" source="#sg_young-vertices" offset="0"/><input semantic="NORMAL" source="#sg_young-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_young-map-0" offset="2" set="0"/><p>0 1 0 1 1 0 2 1 0 14 1 0 13 1 0 11 1 0</p></triangles>
+<triangles material="sg_young_f2_jelly" count="8"><input semantic="VERTEX" source="#sg_young-vertices" offset="0"/><input semantic="NORMAL" source="#sg_young-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_young-map-0" offset="2" set="0"/><p>12 2 1 9 2 5 8 2 4 9 2 5 3 2 1 8 2 4 3 2 1 6 2 5 8 2 4 6 2 5 12 2 1 8 2 4 9 2 5 12 2 1 7 2 3 3 2 1 9 2 5 7 2 3 6 2 5 3 2 1 7 2 3 12 2 1 6 2 5 7 2 3</p></triangles>
+<triangles material="sg_young_f3_sparkle" count="2"><input semantic="VERTEX" source="#sg_young-vertices" offset="0"/><input semantic="NORMAL" source="#sg_young-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_young-map-0" offset="2" set="0"/><p>0 1 0 1 1 0 2 1 0 14 1 0 13 1 0 11 1 0</p></triangles>
+<triangles material="sg_young_f4_collar" count="2"><input semantic="VERTEX" source="#sg_young-vertices" offset="0"/><input semantic="NORMAL" source="#sg_young-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_young-map-0" offset="2" set="0"/><p>0 1 0 1 1 0 2 1 0 14 1 0 13 1 0 11 1 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_young" name="sg_young" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_young-mesh" name="sg_young"><bind_material><technique_common><instance_material symbol="sg_young_f0_glitter_tail" target="#sg_young_f0_glitter_tail"/><instance_material symbol="sg_young_f1_tail_outline" target="#sg_young_f1_tail_outline"/><instance_material symbol="sg_young_f2_jelly" target="#sg_young_f2_jelly"/><instance_material symbol="sg_young_f3_sparkle" target="#sg_young_f3_sparkle"/><instance_material symbol="sg_young_f4_collar" target="#sg_young_f4_collar"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genetics, version 1</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/genetics-readme">
+<main>
+<article class="sheet">
+<h1>Genetics, version 1</h1>
+<p>Six traits. The new server has ten. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#commands">Commands</a></li><li><a href="#contents">Contents</a></li><li><a href="#using-the-fixtures">Using the fixtures</a></li><li><a href="#changing-something">Changing something</a></li></ul></details>
+<p><small>Note “Spriglet genetics package”, docs/spriglet/genetics/README.md</small></p>
+<p>The MVP genetics rules, test fixtures and population simulator. It has no dependencies and isn't connected to the OpenMind app around it.</p>
+<p><strong>Status:</strong> version 1.0.0, frozen by decision D-009. The approved breed cap of 3 passes the 10x population ceiling. Start with the <a href="breeding-rules-v1.html">rules</a>, then the <a href="simulation-report.html">simulation report</a>.</p>
+<h2 id="commands">Commands</h2>
+<p>Run these from this folder with Node 22 or later. No install is needed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm test</code></td>
+<td>Runs every test, including a full rerun of the simulation. Takes about 15 seconds on a fast computer.</td>
+</tr>
+<tr>
+<td><code>npm run generate</code></td>
+<td>Rebuilds every generated file</td>
+</tr>
+<tr>
+<td><code>npm run check</code></td>
+<td>Confirms the generated files are current without changing them</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="contents">Contents</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>registry/alleles.v1.json</code></td>
+<td>Allele IDs and names</td>
+</tr>
+<tr>
+<td><code>registry/dominance.v1.json</code></td>
+<td>The approved dominance order</td>
+</tr>
+<tr>
+<td><a href="dominance-table.html"><code>registry/DOMINANCE-TABLE.md</code></a></td>
+<td>Both of the above as readable tables (generated)</td>
+</tr>
+<tr>
+<td><code>rules/ruleset.v1.json</code></td>
+<td>Breeding rules, numbers and ranges</td>
+</tr>
+<tr>
+<td><a href="breeding-rules-v1.html"><code>rules/BREEDING-AND-ECONOMY-RULES.md</code></a></td>
+<td>The rules explained</td>
+</tr>
+<tr>
+<td><code>rules/simulation-plan.v1.json</code></td>
+<td>Simulation assumptions</td>
+</tr>
+<tr>
+<td><code>fixtures/</code></td>
+<td>Test cases that any implementation can use</td>
+</tr>
+<tr>
+<td><code>reports/</code></td>
+<td>Simulation report, full results and calendar grid (generated)</td>
+</tr>
+<tr>
+<td><a href="qa-matrix.html"><code>QA-RELEASE-MATRIX.md</code></a></td>
+<td>What each gate needs, and its status</td>
+</tr>
+<tr>
+<td><code>src/</code></td>
+<td>Genetics engine, reference model and simulator</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="using-the-fixtures">Using the fixtures</h2>
+<ul>
+<li><strong>Hand-written:</strong> <code>dominance</code>, <code>inheritance</code>, <code>eligibility</code> and <code>transactions</code>. Never update these just to make an implementation pass.</li>
+<li><strong>Calculated:</strong> <code>crosses</code>, using a formula that is separate from the engine.</li>
+<li><code>src/reference-ledger.mjs</code> is a small in-memory model that proves the transaction fixtures are consistent. It is not the production backend.</li>
+</ul>
+<h2 id="changing-something">Changing something</h2>
+<p>The registry, dominance table and ruleset are frozen. Changing them after release needs a new version, a migration analysis, regenerated fixtures, a new simulation and the Producer's approval.</p>
+<ol>
+<li>Get the approval, then edit the JSON in <code>registry/</code> or <code>rules/</code> and raise its version.</li>
+<li>Update the hand-written fixtures by hand if the change affects them.</li>
+<li>Run <code>npm run generate</code>, then <code>npm test</code>.</li>
+<li>Update the copies in <code>spriglet/contracts/genetics/</code> and <code>spriglet/test/fixtures/</code>. A test fails while they differ. If the registry version changed, <code>spriglet/contracts/asset-manifest.v1.json</code> must name the new one.</li>
+</ol>
+<p>Display names may change, but allele IDs never do.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

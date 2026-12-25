@@ -1,0 +1,82 @@
+{
+ "frog": {
+  "triangles": {
+   "high": 14744,
+   "medium": 3776,
+   "low": 524,
+   "lowest": 42,
+   "physics": 82
+  },
+  "size": [
+   0.4254,
+   0.4038,
+   0.3419
+  ],
+  "download": 2.43,
+  "land_impact": 2,
+  "textures": [
+   "spriglet_show_frog_body.png",
+   "spriglet_show_frog_details.png"
+  ]
+ },
+ "pink": {
+  "triangles": {
+   "high": 17064,
+   "medium": 4224,
+   "low": 592,
+   "lowest": 42,
+   "physics": 86
+  },
+  "size": [
+   0.4214,
+   0.4038,
+   0.3419
+  ],
+  "download": 2.42,
+  "land_impact": 2,
+  "textures": [
+   "spriglet_show_pink_body.png",
+   "spriglet_show_pink_details.png"
+  ]
+ },
+ "galaxy": {
+  "triangles": {
+   "high": 16456,
+   "medium": 4072,
+   "low": 656,
+   "lowest": 42,
+   "physics": 80
+  },
+  "size": [
+   0.4205,
+   0.4038,
+   0.3419
+  ],
+  "download": 2.41,
+  "land_impact": 2,
+  "textures": [
+   "spriglet_show_galaxy_body.png",
+   "spriglet_show_galaxy_details.png"
+  ]
+ },
+ "coral": {
+  "triangles": {
+   "high": 14752,
+   "medium": 3840,
+   "low": 528,
+   "lowest": 42,
+   "physics": 82
+  },
+  "size": [
+   0.3894,
+   0.4038,
+   0.3419
+  ],
+  "download": 2.36,
+  "land_impact": 2,
+  "textures": [
+   "spriglet_show_coral_body.png",
+   "spriglet_show_coral_details.png"
+  ]
+ }
+}

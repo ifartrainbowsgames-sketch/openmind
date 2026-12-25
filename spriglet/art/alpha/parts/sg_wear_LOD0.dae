@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_wear_f0_strawberry-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_wear_f1_garden-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_wear_f2_ducky-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_wear_f3_wizard-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_wear_f4_sheriff-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="sg_wear_f5_propeller-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_wear_f0_strawberry" name="sg_wear_f0_strawberry"><instance_effect url="#sg_wear_f0_strawberry-effect"/></material>
+<material id="sg_wear_f1_garden" name="sg_wear_f1_garden"><instance_effect url="#sg_wear_f1_garden-effect"/></material>
+<material id="sg_wear_f2_ducky" name="sg_wear_f2_ducky"><instance_effect url="#sg_wear_f2_ducky-effect"/></material>
+<material id="sg_wear_f3_wizard" name="sg_wear_f3_wizard"><instance_effect url="#sg_wear_f3_wizard-effect"/></material>
+<material id="sg_wear_f4_sheriff" name="sg_wear_f4_sheriff"><instance_effect url="#sg_wear_f4_sheriff-effect"/></material>
+<material id="sg_wear_f5_propeller" name="sg_wear_f5_propeller"><instance_effect url="#sg_wear_f5_propeller-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_wear-mesh" name="sg_wear"><mesh>
+<source id="sg_wear-positions"><float_array id="sg_wear-positions-array" count="33">-0.169 -0.1735 -0.088 -0.169 -0.1725 -0.088 -0.168 -0.1735 -0.088 -0.12675 0 -0.066 0 -0.130125 -0.066 0 0 0.044 0 0.130125 -0.066 0.12675 0 -0.066 0.168 0.1735 0.088 0.169 0.1725 0.088 0.169 0.1735 0.088</float_array><technique_common><accessor source="#sg_wear-positions-array" count="11" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_wear-normals"><float_array id="sg_wear-normals-array" count="6">0 0 -1 0 0 1</float_array><technique_common><accessor source="#sg_wear-normals-array" count="2" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_wear-map-0"><float_array id="sg_wear-map-0-array" count="12">0.28125 0.34375 0.28125 0.46875 0.28125 0.59375 0.28125 0.84375 0.40625 0.15625 0.78125 0.40625</float_array><technique_common><accessor source="#sg_wear-map-0-array" count="6" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_wear-vertices"><input semantic="POSITION" source="#sg_wear-positions"/></vertices>
+<triangles material="sg_wear_f0_strawberry" count="6"><input semantic="VERTEX" source="#sg_wear-vertices" offset="0"/><input semantic="NORMAL" source="#sg_wear-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_wear-map-0" offset="2" set="0"/><p>7 1 4 6 1 4 5 1 4 6 1 4 3 1 4 5 1 4 3 1 4 4 1 4 5 1 4 4 1 4 7 1 4 5 1 4 0 0 4 1 0 4 2 0 4 10 0 4 9 0 4 8 0 4</p></triangles>
+<triangles material="sg_wear_f1_garden" count="6"><input semantic="VERTEX" source="#sg_wear-vertices" offset="0"/><input semantic="NORMAL" source="#sg_wear-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_wear-map-0" offset="2" set="0"/><p>7 1 1 6 1 1 5 1 1 6 1 1 3 1 1 5 1 1 3 1 1 4 1 1 5 1 1 4 1 1 7 1 1 5 1 1 0 0 1 1 0 1 2 0 1 10 0 1 9 0 1 8 0 1</p></triangles>
+<triangles material="sg_wear_f2_ducky" count="6"><input semantic="VERTEX" source="#sg_wear-vertices" offset="0"/><input semantic="NORMAL" source="#sg_wear-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_wear-map-0" offset="2" set="0"/><p>7 1 5 6 1 5 5 1 5 6 1 5 3 1 5 5 1 5 3 1 5 4 1 5 5 1 5 4 1 5 7 1 5 5 1 5 0 0 5 1 0 5 2 0 5 10 0 5 9 0 5 8 0 5</p></triangles>
+<triangles material="sg_wear_f3_wizard" count="6"><input semantic="VERTEX" source="#sg_wear-vertices" offset="0"/><input semantic="NORMAL" source="#sg_wear-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_wear-map-0" offset="2" set="0"/><p>7 1 2 6 1 2 5 1 2 6 1 2 3 1 2 5 1 2 3 1 2 4 1 2 5 1 2 4 1 2 7 1 2 5 1 2 0 0 2 1 0 2 2 0 2 10 0 2 9 0 2 8 0 2</p></triangles>
+<triangles material="sg_wear_f4_sheriff" count="6"><input semantic="VERTEX" source="#sg_wear-vertices" offset="0"/><input semantic="NORMAL" source="#sg_wear-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_wear-map-0" offset="2" set="0"/><p>7 1 3 6 1 3 5 1 3 6 1 3 3 1 3 5 1 3 3 1 3 4 1 3 5 1 3 4 1 3 7 1 3 5 1 3 0 0 3 1 0 3 2 0 3 10 0 3 9 0 3 8 0 3</p></triangles>
+<triangles material="sg_wear_f5_propeller" count="6"><input semantic="VERTEX" source="#sg_wear-vertices" offset="0"/><input semantic="NORMAL" source="#sg_wear-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_wear-map-0" offset="2" set="0"/><p>7 1 0 6 1 0 5 1 0 6 1 0 3 1 0 5 1 0 3 1 0 4 1 0 5 1 0 4 1 0 7 1 0 5 1 0 0 0 0 1 0 0 2 0 0 10 0 0 9 0 0 8 0 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_wear" name="sg_wear" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_wear-mesh" name="sg_wear"><bind_material><technique_common><instance_material symbol="sg_wear_f0_strawberry" target="#sg_wear_f0_strawberry"/><instance_material symbol="sg_wear_f1_garden" target="#sg_wear_f1_garden"/><instance_material symbol="sg_wear_f2_ducky" target="#sg_wear_f2_ducky"/><instance_material symbol="sg_wear_f3_wizard" target="#sg_wear_f3_wizard"/><instance_material symbol="sg_wear_f4_sheriff" target="#sg_wear_f4_sheriff"/><instance_material symbol="sg_wear_f5_propeller" target="#sg_wear_f5_propeller"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

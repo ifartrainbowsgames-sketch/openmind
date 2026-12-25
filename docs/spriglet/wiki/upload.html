@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Into Second Life</title>
+<meta name="keywords" content="upload mesh dae land impact LI prims lod vertices triangles blender texture fee firestorm collada">
+<link rel="stylesheet" href="assets/wiki.css">
+</head>
+<body data-page="upload">
+<main>
+<div class="sitting wide"><img src="pictures/sit-front.webp" width="1400" height="254" alt="Four frogs in a row"></div>
+<article class="sheet">
+<h1>Into Second Life</h1>
+<p class="lead">How a frog gets from this PC into Second Life, and what makes him cheap or expensive.</p>
+
+<h2 id="show-frog">The show frog: only to look at</h2>
+<p>Four frogs without scripts are in <code>Downloads\Spriglet show frogs</code>: green, pink, galaxy and coral.</p>
+<ol class="steps">
+<li>In Firestorm: Build, Upload, Mesh Model. Pick the file <strong>without a number</strong>, for example <code>green_frog.dae</code>. Firestorm finds the other four by itself.</li>
+<li>Upload options: tick “Include textures”.</li>
+<li>Press “Calculate weights &amp; fee”. This is free. Look at the land impact, we expect 2.</li>
+<li>Only then upload.</li>
+</ol>
+<p>He is grey? Upload the two pictures too. Drag the one with <code>body</code> onto his belly and the one with <code>details</code> onto one eye. Do not hold Shift.</p>
+
+<h3 id="five-files">Why one frog has five files</h3>
+<div class="scroll"><table>
+<thead><tr><th>File</th><th>For</th></tr></thead>
+<tbody>
+<tr><th><code>frog.dae</code></th><td>Close up</td></tr>
+<tr><th><code>_LOD2</code>, <code>_LOD1</code>, <code>_LOD0</code></th><td>Farther and farther away. Fewer points, so it stays fast</td></tr>
+<tr><th><code>_PHYS</code></th><td>What you bump into</td></tr>
+<tr><th><code>_body.png</code>, <code>_details.png</code></th><td>His paint</td></tr>
+</tbody></table></div>
+
+<h2 id="game-frog">The game frog</h2>
+<p>He is in <code>spriglet\art\alpha\upload</code>. Eight parts, already put together.</p>
+<ol class="steps">
+<li>Upload <code>spriglet_frog.dae</code> like the show frog, but <strong>without</strong> textures. Call him <code>Spriglet frog</code>. Players see this name in their inventory.</li>
+<li>Compare the triangles: 77825, 19599, 3396, 155. If one is different, stop.</li>
+<li>Upload the 23 pictures from <code>spriglet\art\alpha\textures</code> with Bulk Upload.</li>
+<li>Put the pictures and the helper script <code>sg.artkit</code> into a plain box and touch it. It tells you the lines for the script <code>sg.look</code>.</li>
+<li>Put the four frog scripts into him. See <a href="scripts.html">Scripts</a>.</li>
+<li>Say <code>/7340 demo adult f BC06 PT05</code> in chat. He shows a grown-up girl in bubblegum pink with hearts. No server needed. More looks: <a href="scripts.html#codes">all codes</a>.</li>
+</ol>
+
+<h2 id="land-impact">Land impact</h2>
+<p>Land impact is how much of your land an object uses up. These are our estimates. The real number is in the upload window before you pay.</p>
+<div class="scroll"><table>
+<thead><tr><th>Thing</th><th class="n">Land impact</th></tr></thead>
+<tbody>
+<tr><th>Show frog</th><td class="n">2</td></tr>
+<tr><th>Game frog, every age, with or without hat</th><td class="n">5</td></tr>
+<tr><th>Home</th><td class="n">7</td></tr>
+<tr><th>Coin shop</th><td class="n">9</td></tr>
+<tr><th>Claw machine</th><td class="n">10</td></tr>
+<tr><th>Frog spot</th><td class="n">2</td></tr>
+<tr><th>Bug, hat, jar, worm stick</th><td class="n">1</td></tr>
+</tbody></table></div>
+<p>What we learned about it:</p>
+<ul>
+<li>A small thing is paid almost only for how it looks <strong>from far away</strong>. So the far version must be very simple.</li>
+<li>Many points close up do not raise land impact. They cost speed, so we still keep them low.</li>
+<li>Bigger things cost more. Never make a finished frog bigger than he is.</li>
+<li>Animesh would have been about 21. That is why he is normal mesh.</li>
+</ul>
+
+<h2 id="blender">The Blender file</h2>
+<p><code>coral_frog_eyes_inside.blend</code> is in the folder of the same name. The eyes are their own parts, <code>Eye_left</code> and <code>Eye_right</code>, so you can move them. New Blender versions cannot save <code>.dae</code> any more. When you changed something, tell Claude to make the upload files from it.</p>
+</article>
+</main>
+<script src="assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+ "note": "Metres. +X is the front, +Z up. offset = PRIM_POS_LOCAL from the root, rotation zero.",
+ "objects": {
+  "net": {
+   "ground_below_root": 0.0,
+   "links": {
+    "sg_net": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      1.1264,
+      0.3956,
+      0.27523
+     ],
+     "faces": [
+      "net"
+     ],
+     "looks": [
+      {
+       "texture": "net"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.3,
+    "server": 0.5,
+    "land_impact": 1
+   },
+   "attach": {
+    "point": "Right Hand",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "rotation_degrees": [
+     0,
+     0,
+     0
+    ],
+    "note": "Estimated, not tried in world. The grip is the middle of the box. Handle along +X, hoop ahead of the hand, bag toward -Y, which is down when the arm hangs."
+   }
+  }
+ }
+}

@@ -1,0 +1,533 @@
+{
+ "note": "Metres. +X is the front, +Z up. offset = PRIM_POS_LOCAL from the root, rotation zero.",
+ "objects": {
+  "cricket": {
+   "ground_below_root": 0.05521,
+   "links": {
+    "sg_cricket": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.12872,
+      0.09299,
+      0.1121
+     ],
+     "faces": [
+      "bug"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.06,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "fruit_fly": {
+   "ground_below_root": 0.11154,
+   "links": {
+    "sg_fruit_flies": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.16356,
+      0.163,
+      0.13041
+     ],
+     "faces": [
+      "bug"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.43,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "worm": {
+   "ground_below_root": 0.03959,
+   "links": {
+    "sg_worm": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.17447,
+      0.07138,
+      0.08283
+     ],
+     "faces": [
+      "bug"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.06,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "moth": {
+   "ground_below_root": 0.06331,
+   "links": {
+    "sg_moth": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.11178,
+      0.1385,
+      0.0864
+     ],
+     "faces": [
+      "bug"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.07,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "soup": {
+   "ground_below_root": 0.05478,
+   "links": {
+    "sg_soup": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.18965,
+      0.18862,
+      0.11335
+     ],
+     "faces": [
+      "soup"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.52,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "jar_cricket": {
+   "ground_below_root": 0.08669,
+   "links": {
+    "sg_jar_cricket": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15123,
+      0.15124,
+      0.17401
+     ],
+     "faces": [
+      "inside",
+      "glass"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      },
+      {
+       "texture": "blank",
+       "tint": [
+        0.86,
+        0.95,
+        0.93
+       ],
+       "alpha": 0.22,
+       "alpha_mode": "none",
+       "transparency_percent": 78
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 1.08,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "jar_worm": {
+   "ground_below_root": 0.08669,
+   "links": {
+    "sg_jar_worm": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.15123,
+      0.15124,
+      0.17401
+     ],
+     "faces": [
+      "inside",
+      "glass"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      },
+      {
+       "texture": "blank",
+       "tint": [
+        0.86,
+        0.95,
+        0.93
+       ],
+       "alpha": 0.22,
+       "alpha_mode": "none",
+       "transparency_percent": 78
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 1.1,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "frog_spot": {
+   "ground_below_root": 0.20402,
+   "links": {
+    "sg_spot": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.81903,
+      0.74663,
+      0.4089
+     ],
+     "faces": [
+      "grass"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      }
+     ]
+    },
+    "sg_spot_eyes": {
+     "offset": [
+      0.03411,
+      -0.02997,
+      -0.05756
+     ],
+     "size": [
+      0.33726,
+      0.4038,
+      0.25689
+     ],
+     "faces": [
+      "eyes",
+      "head"
+     ],
+     "looks": [
+      {
+       "texture": "eyes_a",
+       "cell": [
+        0,
+        0,
+        4,
+        4
+       ]
+      },
+      {
+       "texture": "skin",
+       "tint": [
+        0.7527,
+        0.6998,
+        0.2943
+       ]
+      }
+     ]
+    },
+    "sg_spot_worm": {
+     "offset": [
+      0.32987,
+      -0.10497,
+      -0.13402
+     ],
+     "size": [
+      0.08086,
+      0.2028,
+      0.23676
+     ],
+     "faces": [
+      "worm"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      }
+     ]
+    },
+    "sg_spot_coin": {
+     "offset": [
+      0.11987,
+      -0.02997,
+      0.35947
+     ],
+     "size": [
+      0.0224,
+      0.1649,
+      0.19187
+     ],
+     "faces": [
+      "coin"
+     ],
+     "looks": [
+      {
+       "texture": "things",
+       "shown_when": "it flies out of the grass"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 1.05,
+    "server": 2.25,
+    "land_impact": 2
+   },
+   "eyes_spread": 0.12,
+   "note_eyes": "sg.catch SPREAD: with more than .12 the head leaves the grass.",
+   "upload_names": {
+    "sg_spot": "sg__spot",
+    "sg_spot_eyes": "sg_spot_eyes",
+    "sg_spot_worm": "sg_spot_worm",
+    "sg_spot_coin": "sg_spot_coin"
+   }
+  },
+  "strawberry_hat": {
+   "ground_below_root": 0.07135,
+   "links": {
+    "sg_hat_strawberry": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.23633,
+      0.24764,
+      0.1427
+     ],
+     "faces": [
+      "hat"
+     ],
+     "looks": [
+      {
+       "texture": "wear"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.07,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "garden_hat": {
+   "ground_below_root": 0.04588,
+   "links": {
+    "sg_hat_garden": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.3398,
+      0.3398,
+      0.09176
+     ],
+     "faces": [
+      "hat"
+     ],
+     "looks": [
+      {
+       "texture": "wear"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.1,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "ducky_hat": {
+   "ground_below_root": 0.06292,
+   "links": {
+    "sg_hat_ducky": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.25763,
+      0.2436,
+      0.12583
+     ],
+     "faces": [
+      "hat"
+     ],
+     "looks": [
+      {
+       "texture": "wear"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.07,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "wizard_hat": {
+   "ground_below_root": 0.08279,
+   "links": {
+    "sg_hat_wizard": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.3278,
+      0.3278,
+      0.16557
+     ],
+     "faces": [
+      "hat"
+     ],
+     "looks": [
+      {
+       "texture": "wear"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.11,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "sheriff_hat": {
+   "ground_below_root": 0.05184,
+   "links": {
+    "sg_hat_sheriff": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.3098,
+      0.3478,
+      0.10368
+     ],
+     "faces": [
+      "hat"
+     ],
+     "looks": [
+      {
+       "texture": "wear"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.1,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  },
+  "propeller_cap": {
+   "ground_below_root": 0.06339,
+   "links": {
+    "sg_hat_propeller": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      0.22634,
+      0.18778,
+      0.12679
+     ],
+     "faces": [
+      "hat"
+     ],
+     "looks": [
+      {
+       "texture": "wear"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.07,
+    "server": 0.75,
+    "land_impact": 1
+   }
+  }
+ }
+}

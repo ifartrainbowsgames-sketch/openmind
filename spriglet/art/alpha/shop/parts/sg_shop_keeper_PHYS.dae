@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_shop_keeper_f0_eyes-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_shop_keeper_f0_eyes" name="sg_shop_keeper_f0_eyes"><instance_effect url="#sg_shop_keeper_f0_eyes-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_shop_keeper-mesh" name="sg_shop_keeper"><mesh>
+<source id="sg_shop_keeper-positions"><float_array id="sg_shop_keeper-positions-array" count="24">-0.168630914 -0.201899086 -0.128443044 -0.168630914 -0.201899086 0.128443044 -0.168630914 0.201899086 -0.128443044 -0.168630914 0.201899086 0.128443044 0.168630914 -0.201899086 -0.128443044 0.168630914 -0.201899086 0.128443044 0.168630914 0.201899086 -0.128443044 0.168630914 0.201899086 0.128443044</float_array><technique_common><accessor source="#sg_shop_keeper-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_shop_keeper-normals"><float_array id="sg_shop_keeper-normals-array" count="24">-0.789259277 0.329604051 0.518103236 -0.540638084 -0.451553775 -0.709795499 -0.425857406 0.71137245 -0.559101697 -0.341150638 -0.284937119 0.895782943 0.341150638 0.284937119 -0.895782943 0.425857406 -0.71137245 0.559101697 0.540638084 0.451553775 0.709795499 0.789259277 -0.329604051 -0.518103236</float_array><technique_common><accessor source="#sg_shop_keeper-normals-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_shop_keeper-map-0"><float_array id="sg_shop_keeper-map-0-array" count="2">0 0</float_array><technique_common><accessor source="#sg_shop_keeper-map-0-array" count="1" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_shop_keeper-vertices"><input semantic="POSITION" source="#sg_shop_keeper-positions"/></vertices>
+<triangles material="sg_shop_keeper_f0_eyes" count="12"><input semantic="VERTEX" source="#sg_shop_keeper-vertices" offset="0"/><input semantic="NORMAL" source="#sg_shop_keeper-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_shop_keeper-map-0" offset="2" set="0"/><p>0 1 0 2 2 0 6 4 0 0 1 0 6 4 0 4 7 0 1 3 0 5 5 0 7 6 0 1 3 0 7 6 0 3 0 0 0 1 0 4 7 0 5 5 0 0 1 0 5 5 0 1 3 0 2 2 0 3 0 0 7 6 0 2 2 0 7 6 0 6 4 0 0 1 0 1 3 0 3 0 0 0 1 0 3 0 0 2 2 0 4 7 0 6 4 0 7 6 0 4 7 0 7 6 0 5 5 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_shop_keeper" name="sg_shop_keeper" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_shop_keeper-mesh" name="sg_shop_keeper"><bind_material><technique_common><instance_material symbol="sg_shop_keeper_f0_eyes" target="#sg_shop_keeper_f0_eyes"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

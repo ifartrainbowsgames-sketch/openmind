@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_worm_f0_bug-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_worm_f0_bug" name="sg_worm_f0_bug"><instance_effect url="#sg_worm_f0_bug-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_worm-mesh" name="sg_worm"><mesh>
+<source id="sg_worm-positions"><float_array id="sg_worm-positions-array" count="54">-0.087237223 -0.035691248 -0.041414004 -0.087237223 -0.034691248 -0.041414004 -0.086237223 -0.035691248 -0.041414004 -0.085462777 0.006864557 -0.025703643 -0.033129443 -0.015723679 -0.025703643 -0.033129443 0.006864557 -0.038585996 -0.033129443 0.006864557 -0.01282129 -0.033129443 0.028511615 -0.025703643 0.01920389 0.006864557 -0.025703643 0.034596047 -0.005370738 0.000061063 0.053066635 -0.019488385 0.000061063 0.053066635 -0.005370738 -0.034291878 0.053066635 -0.005370738 0.034414004 0.053066635 0.008746909 0.000061063 0.071537223 -0.005370738 0.000061063 0.086237223 0.035691248 0.041414004 0.087237223 0.034691248 0.041414004 0.087237223 0.035691248 0.041414004</float_array><technique_common><accessor source="#sg_worm-positions-array" count="18" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_worm-normals"><float_array id="sg_worm-normals-array" count="18">-1 0 -0 -0 -1 0 0 0 -1 -0 0 1 0 1 0 1 -0 0</float_array><technique_common><accessor source="#sg_worm-normals-array" count="6" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_worm-map-0"><float_array id="sg_worm-map-0-array" count="14">0 0 0.46875 0.008236062 0.46875 0.022856682 0.46875 0.031159749 0.46875 0.031340251 0.46875 0.039643318 0.46875 0.054263938</float_array><technique_common><accessor source="#sg_worm-map-0-array" count="7" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_worm-vertices"><input semantic="POSITION" source="#sg_worm-positions"/></vertices>
+<triangles material="sg_worm_f0_bug" count="18"><input semantic="VERTEX" source="#sg_worm-vertices" offset="0"/><input semantic="NORMAL" source="#sg_worm-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_worm-map-0" offset="2" set="0"/><p>5 2 1 7 4 4 8 5 4 5 2 1 3 0 3 7 4 4 5 2 1 4 1 4 3 0 3 5 2 1 8 5 4 4 1 4 8 5 4 7 4 4 6 3 6 7 4 4 3 0 3 6 3 6 3 0 3 4 1 4 6 3 6 4 1 4 8 5 4 6 3 6 11 2 2 13 4 4 14 5 4 11 2 2 9 0 4 13 4 4 11 2 2 10 1 4 9 0 4 11 2 2 14 5 4 10 1 4 14 5 4 13 4 4 12 3 5 13 4 4 9 0 4 12 3 5 9 0 4 10 1 4 12 3 5 10 1 4 14 5 4 12 3 5 0 2 0 1 2 0 2 2 0 17 2 0 16 2 0 15 2 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_worm" name="sg_worm" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_worm-mesh" name="sg_worm"><bind_material><technique_common><instance_material symbol="sg_worm_f0_bug" target="#sg_worm_f0_bug"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

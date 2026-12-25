@@ -1,0 +1,19 @@
+{
+  "planVersion": "1.1.0",
+  "status": "Usage levels were set before the first run and have not changed. They are assumptions, not measurements. Version 1.1.0 uses the founder batch approved in D-009.",
+  "baseSeed": "spriglet-population-v1",
+  "replicates": 101,
+  "founders": 600,
+  "founderAlleleShares": "equal",
+  "usageScenarios": [
+    { "id": "low", "usage": 0.25 },
+    { "id": "medium", "usage": 0.5 },
+    { "id": "high", "usage": 0.75 },
+    { "id": "worst", "usage": 1 }
+  ],
+  "generations": 20,
+  "reportGenerations": [10, 20],
+  "maxSimulatedCohort": 150000,
+  "founderBatchSizes": [120, 300, 600, 1200],
+  "calendarDays": [90, 180, 365]
+}

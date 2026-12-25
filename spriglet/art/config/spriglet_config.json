@@ -1,0 +1,257 @@
+{
+  "schema": "spriglet.art.config/1",
+  "note": "Art-only settings. Links, face names, texture keys and allele IDs are read from spriglet/contracts and must not be repeated here.",
+  "axes": {
+    "forward": "+X",
+    "left": "+Y",
+    "up": "+Z",
+    "ground_z": 0.0,
+    "unit": "metre"
+  },
+  "dimensions_m": {
+    "height": 0.34,
+    "width": 0.4,
+    "depth": 0.345,
+    "tolerance_ratio": 0.03
+  },
+  "proportions": {
+    "eye_iris_diameter_ratio": 0.33,
+    "eye_outer_diameter_ratio": 0.385,
+    "eye_spacing_ratio": 0.56,
+    "eye_height_ratio": 0.725,
+    "belly_front_ratio": [
+      0.42,
+      0.54
+    ],
+    "tail_width_ratio_max": 0.32,
+    "foot_overhang_ratio_max": 0.04,
+    "foreleg_min_height_ratio": 0.2
+  },
+  "eye_style": "anime",
+  "ink_lods": [
+    "high",
+    "medium"
+  ],
+  "lods": [
+    "high",
+    "medium",
+    "low",
+    "lowest"
+  ],
+  "budgets": {
+    "source": "docs/spriglet/3d-production-spec.md; counts include hidden variants, exclude the two bounds triangles per link",
+    "total_triangles": {
+      "high": [
+        5000,
+        7500
+      ],
+      "medium": [
+        2000,
+        3000
+      ],
+      "low": [
+        500,
+        900
+      ],
+      "lowest": [
+        1,
+        60
+      ]
+    },
+    "link_max_triangles": {
+      "spriglet_body": {
+        "high": 3000,
+        "medium": 1200,
+        "low": 300,
+        "lowest": 32
+      },
+      "spriglet_eyes": {
+        "high": 1200,
+        "medium": 450,
+        "low": 120,
+        "lowest": 6
+      },
+      "spriglet_crest": {
+        "high": 1200,
+        "medium": 450,
+        "low": 120,
+        "lowest": 6
+      },
+      "spriglet_tail": {
+        "high": 1200,
+        "medium": 450,
+        "low": 120,
+        "lowest": 6
+      }
+    },
+    "silhouette_iou_min": {
+      "medium": 0.96,
+      "low": 0.9,
+      "lowest": 0.78
+    },
+    "uv_padding_px_at_1024": 16,
+    "physics_max_triangles": 60
+  },
+  "textures": {
+    "body_px": 1024,
+    "eye_sheet_px": [
+      1024,
+      512
+    ],
+    "accents_px": 512,
+    "seed": 20261224
+  },
+  "palettes": {
+    "moss": {
+      "main": "#ada041",
+      "top": "#b4a543",
+      "low": "#e6ae60",
+      "back": "#97903b",
+      "mark": "#ecc25f",
+      "ink": "#5f4a18"
+    },
+    "butter": {
+      "main": "#e4be58",
+      "top": "#edca66",
+      "low": "#efbf7c",
+      "back": "#cfa246",
+      "mark": "#fae9b0",
+      "ink": "#8a5a20"
+    },
+    "coral": {
+      "main": "#d97b68",
+      "top": "#e18a73",
+      "low": "#ecab84",
+      "back": "#c0644f",
+      "mark": "#f6c9a4",
+      "ink": "#7a3222"
+    },
+    "pond-blue": {
+      "main": "#7faeb0",
+      "top": "#8bbabb",
+      "low": "#bcc6a0",
+      "back": "#628f97",
+      "mark": "#c6e0d0",
+      "ink": "#2f5560"
+    }
+  },
+  "shared_palette": {
+    "belly": "#f6d2a0",
+    "belly_light": "#fbdcae",
+    "blush": "#e8875f",
+    "foot": "#dd7c5a",
+    "line": "#5e3a28",
+    "eye_rim": "#f3bd68",
+    "eye_rim_dark": "#bf8238",
+    "petal_coral": "#dd7756",
+    "petal_light": "#ef9a74",
+    "scallop": "#f0c778",
+    "scallop_light": "#fbe6b2",
+    "leaf_green": "#7f943f",
+    "leaf_light": "#b3b857",
+    "eye_ink": "#8a4e1e",
+    "petal_ink": "#7e3620",
+    "leaf_ink": "#66501c",
+    "leaf_olive": "#b3ab4a",
+    "leaf_gold": "#cdbb54",
+    "leaf_root": "#d08c5c",
+    "leaf_vein": "#a65a3b",
+    "heart": "#d97b68",
+    "heart_light": "#eea88a",
+    "cap": "#cf5f50",
+    "cap_spot": "#f3ddb0",
+    "gill": "#ecd2a6",
+    "hood": "#e0ac48",
+    "hood_dark": "#a9772c",
+    "hood_drop": "#f4d78c",
+    "flower_white": "#fbf0d8",
+    "flower_coral": "#e0765f",
+    "flower_eye": "#e9a93a"
+  },
+  "eye_palettes": {
+    "cocoa": {
+      "main": "#4a2e20",
+      "glow": "#7d4e33"
+    },
+    "amber": {
+      "main": "#a86624",
+      "glow": "#dd9a3e"
+    },
+    "jade": {
+      "main": "#58743a",
+      "glow": "#8faf5a"
+    },
+    "midnight": {
+      "main": "#25283b",
+      "glow": "#535d8c"
+    }
+  },
+  "accessory_anchor": {
+    "name": "spriglet_anchor_accessory",
+    "note": "Authoring reference only. Accessories are extra faces on spriglet_crest after the bounds face."
+  },
+  "shared_bounds_m": {
+    "min": [
+      -0.255,
+      -0.23,
+      0.0
+    ],
+    "max": [
+      0.185,
+      0.23,
+      0.45
+    ],
+    "corner_triangle": 0.001,
+    "source": "D-011: 0.40 deep, 0.46 wide, 0.45 high. Provisional until Gate 0",
+    "superseded_size": [
+      0.4,
+      0.36,
+      0.4
+    ]
+  },
+  "embed_min_m": 0.01,
+  "blink_sheet": {
+    "columns": 8,
+    "rows": 4,
+    "closed_frames": [
+      12,
+      31
+    ],
+    "fps": 4,
+    "gate0_source": "eyes_EC01"
+  },
+  "land_impact_fail_at": 4,
+  "lod_name_suffix": {
+    "high": "",
+    "medium": "_LOD2",
+    "low": "_LOD1",
+    "lowest": "_LOD0",
+    "physics": "_PHYS"
+  },
+  "decision": "docs/spriglet/decision-log.md D-011",
+  "accessories": {
+    "source": "D-011 and docs/spriglet/3d-production-spec.md: extra faces on the crest link, after the bounds face",
+    "link": "spriglet_crest",
+    "faces": {
+      "mushroom-cap": "f4_mushroomcap",
+      "rain-hood": "f5_rainhood",
+      "flower-crown": "f6_flowercrown"
+    },
+    "max_triangles": {
+      "high": 900,
+      "medium": 300,
+      "low": 90,
+      "lowest": 12
+    },
+    "silhouette_iou_min": {
+      "medium": 0.94,
+      "low": 0.85,
+      "lowest": 0.7
+    }
+  },
+  "lod_switch_ratios": [
+    0.21,
+    0.0628,
+    0.0314
+  ]
+}

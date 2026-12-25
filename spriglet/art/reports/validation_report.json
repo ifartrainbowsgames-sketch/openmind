@@ -1,0 +1,3030 @@
+{
+ "schema": "spriglet.art.validation/1",
+ "scope": "Offline checks of exported files. Nothing was uploaded to Second Life.",
+ "summary": {
+  "pass": 350,
+  "fail": 48,
+  "not_measured": 1
+ },
+ "triangles": {
+  "spriglet_body": {
+   "high": 14848,
+   "medium": 3568,
+   "low": 292,
+   "lowest": 30
+  },
+  "spriglet_eyes": {
+   "high": 6144,
+   "medium": 2040,
+   "low": 108,
+   "lowest": 6
+  },
+  "accessories": {
+   "high": 650,
+   "medium": 226,
+   "low": 88,
+   "lowest": 12
+  },
+  "spriglet_crest": {
+   "high": 8028,
+   "medium": 1828,
+   "low": 96,
+   "lowest": 6
+  },
+  "spriglet_tail": {
+   "high": 5032,
+   "medium": 1088,
+   "low": 112,
+   "lowest": 6
+  },
+  "naked adult": {
+   "high": 34052,
+   "medium": 8524,
+   "low": 608,
+   "lowest": 48
+  },
+  "total": {
+   "high": 34702,
+   "medium": 8750,
+   "low": 696,
+   "lowest": 60
+  }
+ },
+ "silhouette_iou_worst": {
+  "medium": 0.9868,
+  "low": 0.9123,
+  "lowest": 0.835
+ },
+ "cost_estimate": {
+  "production": {
+   "accessory_share": 1.432,
+   "links": {
+    "spriglet_body": {
+     "bytes": {
+      "high": 164091,
+      "medium": 39573,
+      "low": 4050,
+      "lowest": 723
+     },
+     "download": 1.545,
+     "by_lod": {
+      "high": 0.049,
+      "medium": 0.177,
+      "low": 0.053,
+      "lowest": 1.265
+     }
+    },
+    "spriglet_eyes": {
+     "bytes": {
+      "high": 67138,
+      "medium": 23018,
+      "low": 1795,
+      "lowest": 414
+     },
+     "download": 0.255,
+     "by_lod": {
+      "high": 0.02,
+      "medium": 0.102,
+      "low": 0.02,
+      "lowest": 0.112
+     }
+    },
+    "spriglet_crest": {
+     "bytes": {
+      "high": 95079,
+      "medium": 25070,
+      "low": 3521,
+      "lowest": 862
+     },
+     "download": 1.969,
+     "by_lod": {
+      "high": 0.029,
+      "medium": 0.112,
+      "low": 0.045,
+      "lowest": 1.783
+     }
+    },
+    "spriglet_tail": {
+     "bytes": {
+      "high": 55153,
+      "medium": 12313,
+      "low": 1718,
+      "lowest": 408
+     },
+     "download": 0.179,
+     "by_lod": {
+      "high": 0.017,
+      "medium": 0.054,
+      "low": 0.019,
+      "lowest": 0.09
+     }
+    }
+   },
+   "download": 3.948,
+   "server": 2.25,
+   "estimated_land_impact": 4
+  },
+  "gate0": {
+   "accessory_share": 1.432,
+   "links": {
+    "spriglet_body": {
+     "bytes": {
+      "high": 164091,
+      "medium": 39573,
+      "low": 4050,
+      "lowest": 723
+     },
+     "download": 1.545,
+     "by_lod": {
+      "high": 0.049,
+      "medium": 0.177,
+      "low": 0.053,
+      "lowest": 1.265
+     }
+    },
+    "spriglet_eyes": {
+     "bytes": {
+      "high": 67138,
+      "medium": 23018,
+      "low": 1795,
+      "lowest": 414
+     },
+     "download": 0.255,
+     "by_lod": {
+      "high": 0.02,
+      "medium": 0.102,
+      "low": 0.02,
+      "lowest": 0.112
+     }
+    },
+    "spriglet_crest": {
+     "bytes": {
+      "high": 95079,
+      "medium": 25070,
+      "low": 3521,
+      "lowest": 862
+     },
+     "download": 1.969,
+     "by_lod": {
+      "high": 0.029,
+      "medium": 0.112,
+      "low": 0.045,
+      "lowest": 1.783
+     }
+    },
+    "spriglet_tail": {
+     "bytes": {
+      "high": 55153,
+      "medium": 12313,
+      "low": 1718,
+      "lowest": 408
+     },
+     "download": 0.179,
+     "by_lod": {
+      "high": 0.017,
+      "medium": 0.054,
+      "low": 0.019,
+      "lowest": 0.09
+     }
+    }
+   },
+   "download": 3.948,
+   "server": 2.25,
+   "estimated_land_impact": 4
+  }
+ },
+ "checks": [
+  {
+   "area": "files",
+   "check": "production: file count",
+   "status": "pass",
+   "measured": 17,
+   "required": 17
+  },
+  {
+   "area": "files",
+   "check": "gate0: file count",
+   "status": "pass",
+   "measured": 21,
+   "required": 21
+  },
+  {
+   "area": "files",
+   "check": "spriglet_body_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_body",
+   "required": "spriglet_body"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_body_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_body_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_body_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_body_LOD2",
+   "required": "spriglet_body_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_body_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_body_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_body_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_body_LOD1",
+   "required": "spriglet_body_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_body_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_body_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_body_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_body_LOD0",
+   "required": "spriglet_body_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_body_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_body_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_eyes_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_eyes",
+   "required": "spriglet_eyes"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_eyes_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_eyes_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.970",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_eyes_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_eyes_LOD2",
+   "required": "spriglet_eyes_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_eyes_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_eyes_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.970",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_eyes_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_eyes_LOD1",
+   "required": "spriglet_eyes_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_eyes_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_eyes_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.970",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_eyes_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_eyes_LOD0",
+   "required": "spriglet_eyes_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_eyes_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_eyes_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_eyes_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.979",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_eyes_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_crest_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_crest",
+   "required": "spriglet_crest"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_crest_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_crest_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.980",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_crest_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_crest_LOD2",
+   "required": "spriglet_crest_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_crest_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_crest_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.980",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_crest_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_crest_LOD1",
+   "required": "spriglet_crest_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_crest_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_crest_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.980",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_crest_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_crest_LOD0",
+   "required": "spriglet_crest_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_crest_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_crest_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_crest_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_crest_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_tail_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_tail",
+   "required": "spriglet_tail"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_tail_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.441 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_tail_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_tail_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_tail_LOD2",
+   "required": "spriglet_tail_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_tail_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_tail_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_tail_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_tail_LOD1",
+   "required": "spriglet_tail_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_tail_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_tail_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_tail_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_tail_LOD0",
+   "required": "spriglet_tail_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_tail_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_tail_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_tail_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.916",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_tail_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_body_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_body",
+   "required": "spriglet_g0_body"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_body_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_body_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_body_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_body_LOD2",
+   "required": "spriglet_g0_body_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_body_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_body_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_body_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_body_LOD1",
+   "required": "spriglet_g0_body_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_body_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_body_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_body_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_body_LOD0",
+   "required": "spriglet_g0_body_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body, f1_bounds",
+   "required": "f0_body, f1_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_body_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_body_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.983",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_eyes_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_eyes",
+   "required": "spriglet_g0_eyes"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_eyes_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_eyes_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.970",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_eyes_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_eyes_LOD2",
+   "required": "spriglet_g0_eyes_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_eyes_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_eyes_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.970",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_eyes_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_eyes_LOD1",
+   "required": "spriglet_g0_eyes_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_eyes_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_eyes_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.970",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_eyes_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_eyes_LOD0",
+   "required": "spriglet_g0_eyes_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_round, f1_oval, f2_teardrop, f3_bounds",
+   "required": "f0_round, f1_oval, f2_teardrop, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_eyes_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_eyes_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_eyes_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.979",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_eyes_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_crest_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_crest",
+   "required": "spriglet_g0_crest"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_crest_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_crest_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.980",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_crest_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_crest_LOD2",
+   "required": "spriglet_g0_crest_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_crest_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_crest_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.980",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_crest_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_crest_LOD1",
+   "required": "spriglet_g0_crest_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_crest_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_crest_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.980",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_crest_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_crest_LOD0",
+   "required": "spriglet_g0_crest_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_crest_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_crest_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_crest_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_crest_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_tail_high: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_tail",
+   "required": "spriglet_g0_tail"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_high: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_high: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_high: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_tail_high: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.441 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_tail_high: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_high: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_tail_medium: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_tail_LOD2",
+   "required": "spriglet_g0_tail_LOD2"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_medium: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_medium: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_medium: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_tail_medium: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_tail_medium: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_medium: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_tail_low: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_tail_LOD1",
+   "required": "spriglet_g0_tail_LOD1"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_low: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_low: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_low: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_tail_low: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_tail_low: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.967",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_low: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_tail_lowest: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_tail_LOD0",
+   "required": "spriglet_g0_tail_LOD0"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_lowest: every material, in face order",
+   "status": "pass",
+   "measured": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds",
+   "required": "f0_leaf, f1_heartleaf, f2_sprout, f3_bounds"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_tail_lowest: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_lowest: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_tail_lowest: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 0.500 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_tail_lowest: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 0.916",
+   "required": "0 to 1"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_tail_lowest: bounds face",
+   "status": "pass",
+   "measured": "2 triangles",
+   "required": "2 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_body_physics: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_body_PHYS",
+   "required": "spriglet_body_PHYS"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_physics: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body",
+   "required": "f0_body"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_body_physics: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_body_physics: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_body_physics: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 98999.997 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_body_physics: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 1.000",
+   "required": "0 to 1"
+  },
+  {
+   "area": "physics",
+   "check": "spriglet_body_physics: box",
+   "status": "pass",
+   "measured": "12 triangles",
+   "required": "12 triangles"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_body_physics: one object, named for the uploader",
+   "status": "pass",
+   "measured": "spriglet_g0_body_PHYS",
+   "required": "spriglet_g0_body_PHYS"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_physics: every material, in face order",
+   "status": "pass",
+   "measured": "f0_body",
+   "required": "f0_body"
+  },
+  {
+   "area": "faces",
+   "check": "spriglet_g0_body_physics: names sort into face order",
+   "status": "pass",
+   "measured": "sorted",
+   "required": "alphabetical"
+  },
+  {
+   "area": "bounds",
+   "check": "spriglet_g0_body_physics: shared box",
+   "status": "pass",
+   "measured": "off by 0.0000 mm",
+   "required": "0.44 x 0.46 x 0.45 m at the D-011 corners"
+  },
+  {
+   "area": "geometry",
+   "check": "spriglet_g0_body_physics: finite, unit normals, no zero-area triangles",
+   "status": "pass",
+   "measured": "smallest triangle 98999.997 mm2",
+   "required": "all clean"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_g0_body_physics: UVs inside 0-1",
+   "status": "pass",
+   "measured": "0.000 to 1.000",
+   "required": "0 to 1"
+  },
+  {
+   "area": "physics",
+   "check": "spriglet_g0_body_physics: box",
+   "status": "pass",
+   "measured": "12 triangles",
+   "required": "12 triangles"
+  },
+  {
+   "area": "files",
+   "check": "no skin weights on the four links",
+   "status": "pass",
+   "measured": "0 rigged files",
+   "required": "none"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_control_high: High body geometry on one joint",
+   "status": "pass",
+   "measured": "joints ['mPelvis'], geometry identical",
+   "required": "mPelvis, identical to High"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_control_medium: High body geometry on one joint",
+   "status": "pass",
+   "measured": "joints ['mPelvis'], geometry identical",
+   "required": "mPelvis, identical to High"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_control_low: High body geometry on one joint",
+   "status": "pass",
+   "measured": "joints ['mPelvis'], geometry identical",
+   "required": "mPelvis, identical to High"
+  },
+  {
+   "area": "files",
+   "check": "spriglet_g0_control_lowest: High body geometry on one joint",
+   "status": "pass",
+   "measured": "joints ['mPelvis'], geometry identical",
+   "required": "mPelvis, identical to High"
+  },
+  {
+   "area": "contract",
+   "check": "manifest bounds",
+   "status": "FAIL",
+   "measured": [
+    0.4,
+    0.46,
+    0.45
+   ],
+   "required": "[0.44, 0.46, 0.45] (D-011) or [0.4, 0.36, 0.4] until the manifest is updated"
+  },
+  {
+   "area": "contract",
+   "check": "manifest crest faces",
+   "status": "pass",
+   "measured": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown",
+   "required": "f0_petal, f1_scallop, f2_twinleaf, f3_bounds, f4_mushroomcap, f5_rainhood, f6_flowercrown, or the first four until the manifest is updated"
+  },
+  {
+   "area": "contract",
+   "check": "manifest still needs the D-011 update",
+   "status": "pending",
+   "measured": "see DOC_CORRECTIONS.md",
+   "required": ""
+  },
+  {
+   "area": "accessory",
+   "check": "exactly one crest or accessory face in every look",
+   "status": "pass",
+   "measured": "54 distinct looks, 0 wrong",
+   "required": "27 naked looks plus 9 per accessory, one visible face per link"
+  },
+  {
+   "area": "accessory",
+   "check": "faces come after bounds",
+   "status": "pass",
+   "measured": "4, 5, 6",
+   "required": "4, 5, 6: crest numbers stay put, 8 faces at most"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_body high",
+   "status": "FAIL",
+   "measured": 14848,
+   "required": "at most 3000"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_eyes high",
+   "status": "FAIL",
+   "measured": 6144,
+   "required": "at most 1200"
+  },
+  {
+   "area": "budget",
+   "check": "three accessories high",
+   "status": "pass",
+   "measured": 650,
+   "required": "at most 900"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_crest high",
+   "status": "FAIL",
+   "measured": 8028,
+   "required": "at most 1200"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_tail high",
+   "status": "FAIL",
+   "measured": 5032,
+   "required": "at most 1200"
+  },
+  {
+   "area": "budget",
+   "check": "naked adult high",
+   "status": "FAIL",
+   "measured": 34052,
+   "required": "5000-7500"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_body medium",
+   "status": "FAIL",
+   "measured": 3568,
+   "required": "at most 1200"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_eyes medium",
+   "status": "FAIL",
+   "measured": 2040,
+   "required": "at most 450"
+  },
+  {
+   "area": "budget",
+   "check": "three accessories medium",
+   "status": "pass",
+   "measured": 226,
+   "required": "at most 300"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_crest medium",
+   "status": "FAIL",
+   "measured": 1828,
+   "required": "at most 450"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_tail medium",
+   "status": "FAIL",
+   "measured": 1088,
+   "required": "at most 450"
+  },
+  {
+   "area": "budget",
+   "check": "naked adult medium",
+   "status": "FAIL",
+   "measured": 8524,
+   "required": "2000-3000"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_body low",
+   "status": "pass",
+   "measured": 292,
+   "required": "at most 300"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_eyes low",
+   "status": "pass",
+   "measured": 108,
+   "required": "at most 120"
+  },
+  {
+   "area": "budget",
+   "check": "three accessories low",
+   "status": "pass",
+   "measured": 88,
+   "required": "at most 90"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_crest low",
+   "status": "pass",
+   "measured": 96,
+   "required": "at most 120"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_tail low",
+   "status": "pass",
+   "measured": 112,
+   "required": "at most 120"
+  },
+  {
+   "area": "budget",
+   "check": "naked adult low",
+   "status": "pass",
+   "measured": 608,
+   "required": "500-900"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_body lowest",
+   "status": "pass",
+   "measured": 30,
+   "required": "at most 32"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_eyes lowest",
+   "status": "pass",
+   "measured": 6,
+   "required": "at most 6"
+  },
+  {
+   "area": "budget",
+   "check": "three accessories lowest",
+   "status": "pass",
+   "measured": 12,
+   "required": "at most 12"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_crest lowest",
+   "status": "pass",
+   "measured": 6,
+   "required": "at most 6"
+  },
+  {
+   "area": "budget",
+   "check": "spriglet_tail lowest",
+   "status": "pass",
+   "measured": 6,
+   "required": "at most 6"
+  },
+  {
+   "area": "budget",
+   "check": "naked adult lowest",
+   "status": "pass",
+   "measured": 48,
+   "required": "at most 60"
+  },
+  {
+   "area": "shape",
+   "check": "body size, high",
+   "status": "pass",
+   "measured": "0.349 x 0.404 x 0.342 m",
+   "required": "0.345 x 0.400 x 0.340 m, within 3%"
+  },
+  {
+   "area": "shape",
+   "check": "body size, medium",
+   "status": "pass",
+   "measured": "0.348 x 0.404 x 0.342 m",
+   "required": "0.345 x 0.400 x 0.340 m, within 3%"
+  },
+  {
+   "area": "shape",
+   "check": "body size, low",
+   "status": "pass",
+   "measured": "0.345 x 0.400 x 0.340 m",
+   "required": "0.345 x 0.400 x 0.340 m, within 3%"
+  },
+  {
+   "area": "shape",
+   "check": "body size, lowest",
+   "status": "pass",
+   "measured": "0.345 x 0.400 x 0.340 m",
+   "required": "0.345 x 0.400 x 0.340 m, within 3%"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_l_round: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.3 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_l_round: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 108 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_r_round: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.3 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_r_round: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 108 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_l_oval: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.2 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_l_oval: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 107 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_r_oval: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.2 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_r_oval: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 107 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_l_teardrop: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-2.1 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_l_teardrop: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 107 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_r_teardrop: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-2.1 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_eye_r_teardrop: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 107 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_crest_petal: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.2 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_crest_petal: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 432 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_crest_scallop: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-2.3 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_crest_scallop: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 448 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_crest_twin_leaf: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.0 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_crest_twin_leaf: no loose piece, no open rim showing",
+   "status": "pass",
+   "measured": "0 loose, 0 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_tail_leaf: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.1 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_tail_leaf: no loose piece, no open rim showing",
+   "status": "pass",
+   "measured": "0 loose, 0 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_tail_heart_leaf: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.1 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_tail_heart_leaf: no loose piece, no open rim showing",
+   "status": "pass",
+   "measured": "0 loose, 0 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_tail_sprout: embedded at every LOD",
+   "status": "FAIL",
+   "measured": "-0.2 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_tail_sprout: no loose piece, no open rim showing",
+   "status": "pass",
+   "measured": "0 loose, 0 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_accessory_mushroom_cap: embedded at High to Low",
+   "status": "FAIL",
+   "measured": "-0.9 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_accessory_mushroom_cap: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "2 loose, 32 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_accessory_rain_hood: embedded at High to Low",
+   "status": "FAIL",
+   "measured": "-4.2 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_accessory_rain_hood: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "0 loose, 156 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_accessory_flower_crown: embedded at High to Low",
+   "status": "FAIL",
+   "measured": "-0.6 mm at the shallowest LOD",
+   "required": "at least 10 mm"
+  },
+  {
+   "area": "shape",
+   "check": "spriglet_accessory_flower_crown: no loose piece, no open rim showing",
+   "status": "FAIL",
+   "measured": "16 loose, 80 exposed rim vertices",
+   "required": "0 and 0"
+  },
+  {
+   "area": "geometry",
+   "check": "clean topology in every component",
+   "status": "pass",
+   "measured": "0 crowded, 0 flipped edges",
+   "required": "0 and 0"
+  },
+  {
+   "area": "geometry",
+   "check": "body watertight at High and Medium",
+   "status": "pass",
+   "measured": "0 open edges",
+   "required": "0"
+  },
+  {
+   "area": "proportion",
+   "check": "cream belly share of the front",
+   "status": "FAIL",
+   "measured": "1.8%",
+   "required": "42%-54% (direction: about 48%)"
+  },
+  {
+   "area": "proportion",
+   "check": "feet beyond the silhouette, each side",
+   "status": "pass",
+   "measured": "0.0%",
+   "required": "at most 4%"
+  },
+  {
+   "area": "proportion",
+   "check": "forelegs end above the lowest 20%",
+   "status": "FAIL",
+   "measured": "19.7% of body height",
+   "required": "at least 20%"
+  },
+  {
+   "area": "proportion",
+   "check": "spriglet_tail_leaf width",
+   "status": "FAIL",
+   "measured": "32.5% of body width",
+   "required": "at most 24%"
+  },
+  {
+   "area": "proportion",
+   "check": "spriglet_tail_heart_leaf width",
+   "status": "FAIL",
+   "measured": "32.6% of body width",
+   "required": "at most 24%"
+  },
+  {
+   "area": "proportion",
+   "check": "spriglet_tail_sprout width",
+   "status": "pass",
+   "measured": "17.8% of body width",
+   "required": "at most 24%"
+  },
+  {
+   "area": "proportion",
+   "check": "eye",
+   "status": "info",
+   "measured": "iris 33% and rim 38% of body height, centers 61% of body width apart; rim top at 0.311 m",
+   "required": ""
+  },
+  {
+   "area": "silhouette",
+   "check": "medium against High, worst of 27 combinations x 4 views",
+   "status": "pass",
+   "measured": "0.987 (side, traits 011)",
+   "required": "at least 0.96"
+  },
+  {
+   "area": "silhouette",
+   "check": "low against High, worst of 27 combinations x 4 views",
+   "status": "pass",
+   "measured": "0.912 (side, traits 101)",
+   "required": "at least 0.9"
+  },
+  {
+   "area": "silhouette",
+   "check": "lowest against High, worst of 27 combinations x 4 views",
+   "status": "pass",
+   "measured": "0.835 (side, traits 200)",
+   "required": "at least 0.78"
+  },
+  {
+   "area": "silhouette",
+   "check": "round eyes stay readable, medium",
+   "status": "pass",
+   "measured": "iris 99% / 101%, whole eye 98% / 99% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "round eyes stay readable, low",
+   "status": "pass",
+   "measured": "iris 122% / 138%, whole eye 95% / 99% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "round eyes stay readable, lowest",
+   "status": "pass",
+   "measured": "iris 76% / 70%, whole eye 61% / 52% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "oval eyes stay readable, medium",
+   "status": "pass",
+   "measured": "iris 99% / 101%, whole eye 98% / 99% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "oval eyes stay readable, low",
+   "status": "pass",
+   "measured": "iris 123% / 138%, whole eye 92% / 96% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "oval eyes stay readable, lowest",
+   "status": "pass",
+   "measured": "iris 93% / 87%, whole eye 75% / 63% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "teardrop eyes stay readable, medium",
+   "status": "pass",
+   "measured": "iris 100% / 101%, whole eye 98% / 98% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "teardrop eyes stay readable, low",
+   "status": "pass",
+   "measured": "iris 118% / 133%, whole eye 84% / 89% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "silhouette",
+   "check": "teardrop eyes stay readable, lowest",
+   "status": "pass",
+   "measured": "iris 96% / 91%, whole eye 75% / 65% of High (front / three-quarter)",
+   "required": "iris 60-140%, whole eye at least 70% above lowest"
+  },
+  {
+   "area": "accessory",
+   "check": "mushroom-cap: eyes stay clear",
+   "status": "pass",
+   "measured": "high 100%, medium 100%, low 100%, lowest 100% of the iris",
+   "required": "at least 85%, lowest 50%"
+  },
+  {
+   "area": "accessory",
+   "check": "mushroom-cap: silhouette against High",
+   "status": "FAIL",
+   "measured": "medium 0.978, low 0.842, lowest 0.778",
+   "required": "medium 0.94, low 0.85, lowest 0.7"
+  },
+  {
+   "area": "accessory",
+   "check": "rain-hood: eyes stay clear",
+   "status": "FAIL",
+   "measured": "high 68%, medium 86%, low 91%, lowest 100% of the iris",
+   "required": "at least 85%, lowest 50%"
+  },
+  {
+   "area": "accessory",
+   "check": "rain-hood: silhouette against High",
+   "status": "FAIL",
+   "measured": "medium 0.884, low 0.824, lowest 0.763",
+   "required": "medium 0.94, low 0.85, lowest 0.7"
+  },
+  {
+   "area": "accessory",
+   "check": "flower-crown: eyes stay clear",
+   "status": "pass",
+   "measured": "high 100%, medium 100%, low 99%, lowest 100% of the iris",
+   "required": "at least 85%, lowest 50%"
+  },
+  {
+   "area": "accessory",
+   "check": "flower-crown: silhouette against High",
+   "status": "pass",
+   "measured": "medium 0.951, low 0.909, lowest 0.833",
+   "required": "medium 0.94, low 0.85, lowest 0.7"
+  },
+  {
+   "area": "silhouette",
+   "check": "crest petal still breaks the outline at every LOD",
+   "status": "pass",
+   "measured": "47% of its High area at worst",
+   "required": "at least 40%"
+  },
+  {
+   "area": "silhouette",
+   "check": "crest scallop still breaks the outline at every LOD",
+   "status": "FAIL",
+   "measured": "39% of its High area at worst",
+   "required": "at least 40%"
+  },
+  {
+   "area": "silhouette",
+   "check": "crest twin-leaf still breaks the outline at every LOD",
+   "status": "pass",
+   "measured": "94% of its High area at worst",
+   "required": "at least 40%"
+  },
+  {
+   "area": "silhouette",
+   "check": "tail leaf still breaks the outline at every LOD",
+   "status": "pass",
+   "measured": "64% of its High area at worst",
+   "required": "at least 40%"
+  },
+  {
+   "area": "silhouette",
+   "check": "tail heart-leaf still breaks the outline at every LOD",
+   "status": "pass",
+   "measured": "62% of its High area at worst",
+   "required": "at least 40%"
+  },
+  {
+   "area": "silhouette",
+   "check": "tail sprout still breaks the outline at every LOD",
+   "status": "pass",
+   "measured": "78% of its High area at worst",
+   "required": "at least 40%"
+  },
+  {
+   "area": "uv",
+   "check": "body atlas overlap",
+   "status": "pass",
+   "measured": "0 texels",
+   "required": "0"
+  },
+  {
+   "area": "uv",
+   "check": "body atlas island padding",
+   "status": "pass",
+   "measured": "20 px between islands, 17 px to the edge",
+   "required": "at least 16 px at 1024"
+  },
+  {
+   "area": "uv",
+   "check": "body atlas use",
+   "status": "info",
+   "measured": "61% of texels, 11 islands",
+   "required": ""
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_crest: each variant inside its own atlas cell",
+   "status": "pass",
+   "measured": "20 px margin at 1024 scale",
+   "required": "at least 8 px, so neighbours are 16 px apart"
+  },
+  {
+   "area": "uv",
+   "check": "spriglet_tail: each variant inside its own atlas cell",
+   "status": "pass",
+   "measured": "15 px margin at 1024 scale",
+   "required": "at least 8 px, so neighbours are 16 px apart"
+  },
+  {
+   "area": "uv",
+   "check": "accessory: each variant inside its own atlas cell",
+   "status": "pass",
+   "measured": "14 px margin at 1024 scale",
+   "required": "at least 8 px, so neighbours are 16 px apart"
+  },
+  {
+   "area": "texture",
+   "check": "names and sizes match the contract",
+   "status": "pass",
+   "measured": "21 files, 0 differences",
+   "required": "21 files"
+  },
+  {
+   "area": "texture",
+   "check": "textures on one naked adult",
+   "status": "pass",
+   "measured": 3,
+   "required": "at most 3"
+  },
+  {
+   "area": "texture",
+   "check": "moss: average color near the approved anchor",
+   "status": "FAIL",
+   "measured": "skin off by 16, belly by 8 levels",
+   "required": "at most 12 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "butter: average color near the approved anchor",
+   "status": "pass",
+   "measured": "skin off by 8, belly by 8 levels",
+   "required": "at most 12 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "coral: average color near the approved anchor",
+   "status": "pass",
+   "measured": "skin off by 5, belly by 8 levels",
+   "required": "at most 12 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "pond-blue: average color near the approved anchor",
+   "status": "pass",
+   "measured": "skin off by 10, belly by 8 levels",
+   "required": "at most 12 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "eyes_EC01: closed frames",
+   "status": "pass",
+   "measured": "frames [12, 31], 1024 x 512",
+   "required": "frames [12, 31], 1024 x 512"
+  },
+  {
+   "area": "texture",
+   "check": "eyes_EC02: closed frames",
+   "status": "pass",
+   "measured": "frames [12, 31], 1024 x 512",
+   "required": "frames [12, 31], 1024 x 512"
+  },
+  {
+   "area": "texture",
+   "check": "eyes_EC03: closed frames",
+   "status": "pass",
+   "measured": "frames [12, 31], 1024 x 512",
+   "required": "frames [12, 31], 1024 x 512"
+  },
+  {
+   "area": "texture",
+   "check": "eyes_EC04: closed frames",
+   "status": "pass",
+   "measured": "frames [12, 31], 1024 x 512",
+   "required": "frames [12, 31], 1024 x 512"
+  },
+  {
+   "area": "texture",
+   "check": "spriglet_g0_blink: closed frames",
+   "status": "pass",
+   "measured": "frames [12, 31], 1024 x 512",
+   "required": "frames [12, 31], 1024 x 512"
+  },
+  {
+   "area": "texture",
+   "check": "moss: patterns still visible at 512 px",
+   "status": "pass",
+   "measured": "spots 48 levels, 5% of skin, bands 51 levels, 12% of skin, freckles 41 levels, 2% of skin",
+   "required": "strongest marks at least 20 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "butter: patterns still visible at 512 px",
+   "status": "pass",
+   "measured": "spots 61 levels, 6% of skin, bands 65 levels, 12% of skin, freckles 51 levels, 2% of skin",
+   "required": "strongest marks at least 20 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "coral: patterns still visible at 512 px",
+   "status": "pass",
+   "measured": "spots 66 levels, 6% of skin, bands 70 levels, 12% of skin, freckles 56 levels, 2% of skin",
+   "required": "strongest marks at least 20 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "pond-blue: patterns still visible at 512 px",
+   "status": "pass",
+   "measured": "spots 64 levels, 6% of skin, bands 68 levels, 12% of skin, freckles 53 levels, 2% of skin",
+   "required": "strongest marks at least 20 of 255 levels"
+  },
+  {
+   "area": "texture",
+   "check": "spots and freckles are easy to tell apart",
+   "status": "pass",
+   "measured": "median mark 176 px against 19 px at 512",
+   "required": "spots at least 6 times larger"
+  },
+  {
+   "area": "source",
+   "check": "metric scene at unit scale 1",
+   "status": "pass",
+   "measured": "METRIC, 1",
+   "required": "METRIC, 1"
+  },
+  {
+   "area": "source",
+   "check": "applied transforms",
+   "status": "pass",
+   "measured": "0 objects off",
+   "required": "0"
+  },
+  {
+   "area": "source",
+   "check": "no skeleton or weights",
+   "status": "pass",
+   "measured": "0 rigged objects, 0 armatures",
+   "required": "none"
+  },
+  {
+   "area": "source",
+   "check": "every component at every LOD",
+   "status": "pass",
+   "measured": "81 meshes, 0 differences",
+   "required": "81 meshes"
+  },
+  {
+   "area": "source",
+   "check": "stable names",
+   "status": "pass",
+   "measured": "lower snake case",
+   "required": "spriglet_ prefix, lower snake case"
+  },
+  {
+   "area": "source",
+   "check": "editable masters",
+   "status": "pass",
+   "measured": "22092 quads, 68 triangles, 0 n-gons",
+   "required": "no n-gons, one UV map each"
+  },
+  {
+   "area": "source",
+   "check": "accessory anchor present",
+   "status": "pass",
+   "measured": "spriglet_anchor_accessory, spriglet_anchor_crest, spriglet_anchor_eye_l, spriglet_anchor_eye_r, spriglet_anchor_ground, spriglet_anchor_tail",
+   "required": "spriglet_anchor_accessory"
+  },
+  {
+   "area": "cost",
+   "check": "production: accessory share of download",
+   "status": "info",
+   "measured": "1.43",
+   "required": ""
+  },
+  {
+   "area": "cost",
+   "check": "production: ESTIMATED land impact",
+   "status": "FAIL",
+   "measured": "4 (download 3.95, server 2.25, physics not modelled)",
+   "required": "target 2, waiver 3, fails at 4"
+  },
+  {
+   "area": "cost",
+   "check": "gate0: accessory share of download",
+   "status": "info",
+   "measured": "1.43",
+   "required": ""
+  },
+  {
+   "area": "cost",
+   "check": "gate0: ESTIMATED land impact",
+   "status": "FAIL",
+   "measured": "4 (download 3.95, server 2.25, physics not modelled)",
+   "required": "target 2, waiver 3, fails at 4"
+  },
+  {
+   "area": "cost",
+   "check": "land impact measured in Second Life",
+   "status": "not measured",
+   "measured": "not measured: Gate 0 is open until the human operator uploads",
+   "required": ""
+  },
+  {
+   "area": "motion",
+   "check": "all eight behaviors",
+   "status": "pass",
+   "measured": "breed_nuzzle, eat, happy, hop_forward, idle_blink, idle_breathe, idle_breathe_b, idle_look, sleep",
+   "required": "breed_nuzzle, eat, happy, hop_forward, idle_blink, idle_breathe, idle_look, sleep"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe: duration",
+   "status": "pass",
+   "measured": "4.98 s",
+   "required": "4-6 s"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe_b: duration",
+   "status": "pass",
+   "measured": "6.00 s",
+   "required": "4-6 s"
+  },
+  {
+   "area": "motion",
+   "check": "idle_look: duration",
+   "status": "pass",
+   "measured": "6.07 s",
+   "required": "5-8 s"
+  },
+  {
+   "area": "motion",
+   "check": "hop_forward: duration",
+   "status": "pass",
+   "measured": "0.97 s",
+   "required": "0.8-1.2 s"
+  },
+  {
+   "area": "motion",
+   "check": "eat: duration",
+   "status": "pass",
+   "measured": "2.31 s",
+   "required": "2-3 s"
+  },
+  {
+   "area": "motion",
+   "check": "sleep: duration",
+   "status": "pass",
+   "measured": "6.22 s",
+   "required": "5-8 s"
+  },
+  {
+   "area": "motion",
+   "check": "happy: duration",
+   "status": "pass",
+   "measured": "1.56 s",
+   "required": "1.5-2.5 s"
+  },
+  {
+   "area": "motion",
+   "check": "breed_nuzzle: duration",
+   "status": "pass",
+   "measured": "3.47 s",
+   "required": "3-4 s"
+  },
+  {
+   "area": "motion",
+   "check": "idle_blink: time between blinks",
+   "status": "pass",
+   "measured": "4.75 s, 3.25 s",
+   "required": "3-5 s, uneven"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 1.5 mm, lifts 3.0 mm",
+   "required": "at most 4 mm either way, except hops"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe: scripted poses",
+   "status": "pass",
+   "measured": "0.00 per second",
+   "required": "at most 1 per second"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe_b: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe_b: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 0.0 mm, lifts 0.0 mm",
+   "required": "at most 4 mm either way, except hops"
+  },
+  {
+   "area": "motion",
+   "check": "idle_breathe_b: scripted poses",
+   "status": "pass",
+   "measured": "0.83 per second",
+   "required": "at most 1 per second"
+  },
+  {
+   "area": "motion",
+   "check": "idle_look: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "idle_look: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 0.0 mm, lifts 0.0 mm",
+   "required": "at most 4 mm either way, except hops"
+  },
+  {
+   "area": "motion",
+   "check": "idle_look: scripted poses",
+   "status": "pass",
+   "measured": "0.00 per second",
+   "required": "at most 1 per second"
+  },
+  {
+   "area": "motion",
+   "check": "hop_forward: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "hop_forward: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 0.0 mm, lifts 100.0 mm",
+   "required": "at most 4 mm either way, except hops"
+  },
+  {
+   "area": "motion",
+   "check": "eat: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "eat: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 0.0 mm, lifts 0.0 mm",
+   "required": "at most 4 mm either way, except hops"
+  },
+  {
+   "area": "motion",
+   "check": "sleep: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "sleep: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 1.2 mm, lifts 3.0 mm",
+   "required": "at most 4 mm either way, except hops"
+  },
+  {
+   "area": "motion",
+   "check": "happy: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "happy: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 0.0 mm, lifts 17.7 mm",
+   "required": "at most 4 mm either way, except hops"
+  },
+  {
+   "area": "motion",
+   "check": "breed_nuzzle: valid keys, ends where it should",
+   "status": "pass",
+   "measured": "0 bad keys, ends at rest",
+   "required": "keys at least 6/45 s, constant size while keyframed, exact end pose"
+  },
+  {
+   "area": "motion",
+   "check": "breed_nuzzle: stays on the floor",
+   "status": "pass",
+   "measured": "sinks 0.0 mm, lifts 0.0 mm",
+   "required": "at most 4 mm either way, except hops"
+  }
+ ]
+}

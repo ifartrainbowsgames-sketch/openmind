@@ -1,0 +1,163 @@
+{
+ "note": "Metres. +X is the front, +Z up. offset = PRIM_POS_LOCAL from the root, rotation zero.",
+ "objects": {
+  "mushroom_home": {
+   "ground_below_root": 0.60095,
+   "links": {
+    "sg_home": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      1.9136,
+      2.06618,
+      1.20629
+     ],
+     "faces": [
+      "cap",
+      "house",
+      "lamp"
+     ],
+     "looks": [
+      {
+       "texture": "home_cap"
+      },
+      {
+       "texture": "home"
+      },
+      {
+       "texture": "home",
+       "fullbright": true
+      }
+     ]
+    },
+    "sg_door": {
+     "offset": [
+      0.3484,
+      0.52831,
+      -0.32595
+     ],
+     "size": [
+      0.38778,
+      0.90988,
+      0.44023
+     ],
+     "faces": [
+      "door"
+     ],
+     "looks": [
+      {
+       "texture": "home"
+      }
+     ]
+    },
+    "sg_bowl": {
+     "offset": [
+      0.66821,
+      -0.18101,
+      -0.54975
+     ],
+     "size": [
+      0.19958,
+      0.19813,
+      0.10619
+     ],
+     "faces": [
+      "bowl",
+      "some_meals",
+      "full"
+     ],
+     "looks": [
+      {
+       "texture": "home"
+      },
+      {
+       "texture": "home",
+       "shown_when": "1 meal or more"
+      },
+      {
+       "texture": "home",
+       "shown_when": "more than half full"
+      }
+     ]
+    },
+    "sg_board": {
+     "offset": [
+      0.46918,
+      -0.93077,
+      -0.35845
+     ],
+     "size": [
+      0.1074,
+      0.33696,
+      0.4888
+     ],
+     "faces": [
+      "sign"
+     ],
+     "looks": [
+      {
+       "texture": "home"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 6.64,
+    "server": 2.25,
+    "land_impact": 7
+   },
+   "places": [
+    {
+     "name": "door",
+     "floor": [
+      0.03821,
+      0.24399,
+      -0.55095
+     ],
+     "yaw": 5.0
+    },
+    {
+     "name": "window",
+     "floor": [
+      0.03821,
+      -0.24601,
+      -0.55095
+     ],
+     "yaw": -5.0
+    }
+   ],
+   "front": {
+    "floor": [
+     0.98821,
+     0.33899,
+     -0.60095
+    ],
+    "yaw": 0.0
+   },
+   "front_window": {
+    "floor": [
+     1.04821,
+     -0.36101,
+     -0.60095
+    ],
+    "yaw": 0.0
+   },
+   "note_places": "floor = point under the frog's feet, relative to the middle of the home's root link; his root sits ground_below_root x size above it. yaw in degrees around +Z, added to the home's own rotation.",
+   "door": {
+    "shut_yaw": 0.0,
+    "opens": "positive degrees around +Z",
+    "nearly_shut": 20,
+    "wide_open": 110
+   },
+   "upload_names": {
+    "sg_home": "sg__home",
+    "sg_door": "sg_door",
+    "sg_bowl": "sg_bowl",
+    "sg_board": "sg_board"
+   }
+  }
+ }
+}

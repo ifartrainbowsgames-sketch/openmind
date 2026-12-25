@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_prize_f0_bug-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_prize_f0_bug" name="sg_prize_f0_bug"><instance_effect url="#sg_prize_f0_bug-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_prize-mesh" name="sg_prize"><mesh>
+<source id="sg_prize-positions"><float_array id="sg_prize-positions-array" count="24">-0.118929676 -0.121729692 -0.05795094 -0.118929676 -0.121729692 0.05795094 -0.118929676 0.121729692 -0.05795094 -0.118929676 0.121729692 0.05795094 0.118929676 -0.121729692 -0.05795094 0.118929676 -0.121729692 0.05795094 0.118929676 0.121729692 -0.05795094 0.118929676 0.121729692 0.05795094</float_array><technique_common><accessor source="#sg_prize-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_prize-normals"><float_array id="sg_prize-normals-array" count="24">-0.660593438 0.322699261 0.677850645 -0.402707388 -0.393444346 -0.826455266 -0.332782458 0.650255647 -0.682951997 -0.230624179 -0.225319381 0.94659583 0.230624179 0.225319381 -0.94659583 0.332782458 -0.650255647 0.682951997 0.402707388 0.393444346 0.826455266 0.660593438 -0.322699261 -0.677850645</float_array><technique_common><accessor source="#sg_prize-normals-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_prize-map-0"><float_array id="sg_prize-map-0-array" count="2">0 0</float_array><technique_common><accessor source="#sg_prize-map-0-array" count="1" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_prize-vertices"><input semantic="POSITION" source="#sg_prize-positions"/></vertices>
+<triangles material="sg_prize_f0_bug" count="12"><input semantic="VERTEX" source="#sg_prize-vertices" offset="0"/><input semantic="NORMAL" source="#sg_prize-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_prize-map-0" offset="2" set="0"/><p>0 1 0 2 2 0 6 4 0 0 1 0 6 4 0 4 7 0 1 3 0 5 5 0 7 6 0 1 3 0 7 6 0 3 0 0 0 1 0 4 7 0 5 5 0 0 1 0 5 5 0 1 3 0 2 2 0 3 0 0 7 6 0 2 2 0 7 6 0 6 4 0 0 1 0 1 3 0 3 0 0 0 1 0 3 0 0 2 2 0 4 7 0 6 4 0 7 6 0 4 7 0 7 6 0 5 5 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_prize" name="sg_prize" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_prize-mesh" name="sg_prize"><bind_material><technique_common><instance_material symbol="sg_prize_f0_bug" target="#sg_prize_f0_bug"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

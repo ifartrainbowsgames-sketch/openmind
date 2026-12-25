@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build plan</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/build-plan">
+<main>
+<article class="sheet">
+<h1>Build plan</h1>
+<p>The plan with animesh. Replaced. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#the-whole-system">The whole system</a></li><li><a href="#decisions-needed-before-building">Decisions needed before building</a></li><li><a href="#conflicts-between-the-specialist-plans-settled">Conflicts between the specialist plans, settled</a></li><li><a href="#1-frog">1. Frog</a></li><li><a href="#2-cloudflare-server">2. Cloudflare server</a></li><li><a href="#3-random-traits">3. Random traits</a></li><li><a href="#4-scripts">4. Scripts</a></li><li><a href="#build-order">Build order</a></li><li><a href="#what-only-the-product-owner-can-do">What only the Product Owner can do</a></li><li><a href="#biggest-risks">Biggest risks</a></li><li><a href="#sources">Sources</a></li></ul></details>
+<p><small>Note “Spriglet build plan”, docs/spriglet/build-plan.md</small></p>
+<p>Status: partly replaced on 2026-12-24 by D-022 and <a href="pre-alpha-spec.html">pre-alpha-spec.md</a>: normal mesh instead of animesh, tadpole instead of egg, ten genes, pond. The Cloudflare design and the Product Owner's tasks still apply. Written 2026-12-24 from four specialist plans (3D, server, scripts, genetics). Nothing here has been tested in Second Life. &quot;Guess&quot; marks a number we have not measured.</p>
+<h2 id="the-whole-system">The whole system</h2>
+<figure class="diagram"><img src="../pictures/build-plan-1.svg" alt="Diagram, its text is below"></figure>
+<details class="toc"><summary>The diagram as text</summary><pre><code>flowchart LR
+  Pet[&quot;Frog (animesh)&lt;br/&gt;looks, moods, walking&quot;] &lt;--&gt;|signed messages| Server[&quot;Cloudflare server&lt;br/&gt;genes, births, trust, ownership&quot;]
+  Home[&quot;Mushroom home&lt;br/&gt;door, bubble, nest&quot;] &lt;--&gt; Pet
+  Gifts[&quot;Food and clothes&quot;] --&gt; Pet
+  Dispenser[&quot;Egg dispenser&quot;] --&gt; Pet
+  Server --&gt; Page[&quot;Public page&lt;br/&gt;looks and family tree&quot;]
+</code></pre></details>
+<p>The server decides everything that has value: genes, sex, births, trust and who owns whom. The frog only shows it. A copied or hacked frog cannot breed.</p>
+<h2 id="decisions-needed-before-building">Decisions needed before building</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Animesh costs about 21 land impact per frog (guess), against about 4 without. About 5 frogs fit on a 512 m² parcel (117 land impact)</td>
+<td>Accept, because only animesh moves arms and squashes softly. Cancel if the first test shows more than 25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Frogs without a partner: with only your own frogs, 92% of simulated owners have a frog without a mate after 4 weeks</td>
+<td>Add a partner board and make trading easy</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Breeding slows down. With 3 eggs each and half of them used, the population stops near 3.4 times the founders</td>
+<td>Keep 3 at launch, watch real numbers, release new founders under D-009</td>
+</tr>
+<tr>
+<td>4</td>
+<td>How the first 600 are sold</td>
+<td>300 boy and girl pairs. All looks are shown and the buyer chooses</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Related frogs</td>
+<td>Allowed, with a note before breeding</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conflicts-between-the-specialist-plans-settled">Conflicts between the specialist plans, settled</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Growing up</td>
+<td>Object scale does not change an animesh skeleton. First choice: a rig in which animations set the size of every part. Fallback: separate baby and adult meshes. The first test decides</td>
+</tr>
+<tr>
+<td>Clothes</td>
+<td>The frog stays no-modify, so nobody can take him apart or add scripts. That rules out linking clothes on demand. Launch with 3 hats built in, about 1 land impact each (guess). Costumes come second: he moves into a costumed body through the server's existing redelivery. This needs its own test</td>
+</tr>
+<tr>
+<td>Hunger and love</td>
+<td>Stored on the server and paused while he is in inventory or the server is down</td>
+</tr>
+<tr>
+<td>Clothes ownership</td>
+<td>Per frog, because he received the gift. They travel with him when he is sold</td>
+</tr>
+<tr>
+<td>Eye shape</td>
+<td>Painted in the texture instead of modeled, which saves triangles. Needs a look approval</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Change version 1 directly. No object has shipped</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-frog">1. Frog</h2>
+<ul>
+<li>One skeleton of 32 joints. Each part hangs in a small cage of four joints, so animations can move, squash and scale it.</li>
+<li>One invisible root, two rigged meshes, one egg. About 4,050 triangles for the naked adult.</li>
+<li>14 animations: breathe, look around, sleep, sick, lonely, hungry, shy peek, hop, baby wobble, eat, happy, nuzzle, scared, hatch. Up to 5 sizes each, so up to 70 files and about L$700 in upload fees (guess).</li>
+<li>Upload as Collada from our own writer. Rigged GLB upload exists, but its release notes list a problem with joint positions.</li>
+</ul>
+<p>Land impact = 15 + 1.5 per 1,000 charged triangles. 4,050 triangles give 21.1.</p>
+<h2 id="2-cloudflare-server">2. Cloudflare server</h2>
+<ul>
+<li>One Worker with one Durable Object per grid, using its built-in SQLite. One writer at a time means a birth cannot happen twice.</li>
+<li>Why not D1: it has no interactive transactions, and breeding must read, decide and write as one step. Why not hosted Postgres: more code survives, but it costs about $20 more a month and adds a second vendor.</li>
+<li>The backend's rules and test scenarios are ported. Baseline before the port: 193 tests pass, 7 are skipped.</li>
+<li>Cost: about $5 a month for 600 frogs and about $8 for 10,000, plus a domain. Assumes one check-in every 30 minutes with every frog in world.</li>
+<li>New: sex, egg to adult stages, gifts and trust, hunger, clothes, public page. The page never shows owners or locations.</li>
+<li>Operator login through Cloudflare Access. Secrets live in Cloudflare, never in files.</li>
+</ul>
+<h2 id="3-random-traits">3. Random traits</h2>
+<ul>
+<li>Six genes: body, pattern, eye shape, eye color, feet, tail. Each parent passes on one of its two versions, 50/50. Boy or girl is also 50/50.</li>
+<li>The server draws from a stored secret seed, so every birth can be checked later and never redrawn.</li>
+<li>In 56 of 100 eggs from random founders, the baby shows something neither parent shows.</li>
+<li>New ruleset 2.0.0. Version 1 files stay unchanged.</li>
+<li>The simulation ran 101 times per case. How many breeds owners really use is an assumption, not data.</li>
+</ul>
+<h2 id="4-scripts">4. Scripts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Scripts</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frog</td>
+<td><code>sg.net</code>, <code>sg.life</code></td>
+<td>Server messages; looks, moods, walking, menus</td>
+</tr>
+<tr>
+<td>Mushroom home</td>
+<td><code>sg.home</code></td>
+<td>Door, bubble, nest</td>
+</tr>
+<tr>
+<td>Gift item</td>
+<td><code>sg.item</code></td>
+<td>Offers itself, disappears when accepted</td>
+</tr>
+<tr>
+<td>Dispenser</td>
+<td><code>sg.dispense</code></td>
+<td>Hands out blank eggs</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Bubble: ready-drawn textures on a bubble, only after a counted gift.</li>
+<li>If the server is down he keeps living and walking. Gifts are not used up, and breeding waits.</li>
+<li>Sold as no-copy, no-modify, transfer.</li>
+</ul>
+<h2 id="build-order">Build order</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Build</th>
+<th>Done when</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Small animesh test: one blob, two animations, one hat</td>
+<td>Half size works, land impact is recorded, face hiding works</td>
+<td>Claude builds, Product Owner uploads to the beta grid</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Small server test: one message from Second Life to Cloudflare</td>
+<td>Certificate accepted, signatures match</td>
+<td>Claude builds, Product Owner logs in to Cloudflare</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rules 2.0.0 with sex and feet, simulation, founder pairs</td>
+<td>All fixtures pass, exactly 300 boys and 300 girls</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Server port to Cloudflare</td>
+<td>Old scenarios pass; 20 parallel breeds give one child</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Eggs, stages, gifts, trust, hunger</td>
+<td>4th gift of a day does not count; a retry counts once</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Real frog: rig, meshes, textures, animations</td>
+<td>Matches the approved pictures; at most 22 land impact</td>
+<td>Claude, then upload</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Frog scripts</td>
+<td>Looks, moods and walking survive re-rez and reset</td>
+<td>Claude, then test</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Home, gifts, bubbles, dispenser</td>
+<td>One gift gives one bubble</td>
+<td>Claude, then test</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Breeding in world</td>
+<td>Boy and girl lay an egg, it hatches with the right traits</td>
+<td>Both</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Clothes, public page, partner board</td>
+<td>Everything links to the right frog</td>
+<td>Claude, then test</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Beta with friends, security review, then main grid</td>
+<td>A copied frog is caught; a server restore is practiced</td>
+<td>Both</td>
+</tr>
+</tbody>
+</table></div>
+<p>Steps 3 to 5 do not depend on the animesh test and can start at once.</p>
+<h2 id="what-only-the-product-owner-can-do">What only the Product Owner can do</h2>
+<ol>
+<li>Create a Cloudflare account, turn on two-step login, choose the $5 plan, and add a domain.</li>
+<li>Run <code>wrangler login</code> on this PC.</li>
+<li>Get access to the Second Life beta grid and upload the test files.</li>
+<li>Test with a second avatar.</li>
+<li>Before anything is committed: the repository is public. Decide where Spriglet should live.</li>
+</ol>
+<h2 id="biggest-risks">Biggest risks</h2>
+<ol>
+<li>The size trick fails. Then growth needs extra meshes.</li>
+<li>Second Life refuses Cloudflare's certificate or gets blocked by bot protection. Step 2 shows it early.</li>
+<li>Land impact is higher than estimated.</li>
+<li>Owners get stuck without partners.</li>
+<li>Old frogs in inventories cannot be updated, so the messages between frog and server must be right before the first sale.</li>
+</ol>
+<h2 id="sources">Sources</h2>
+<p><a href="https://wiki.secondlife.com/wiki/Animesh_User_Guide">Animesh guide</a>, <a href="https://wiki.secondlife.com/wiki/Limits">Second Life limits</a>, <a href="https://wiki.secondlife.com/wiki/LlHTTPRequest">llHTTPRequest</a>, <a href="https://releasenotes.secondlife.com/viewer/7.2.0.16729091892.html">viewer 7.2.0 notes</a>, <a href="https://developers.cloudflare.com/workers/platform/pricing/">Workers pricing</a>, <a href="https://developers.cloudflare.com/durable-objects/platform/pricing/">Durable Objects pricing</a>, <a href="https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/">Durable Objects storage</a>, <a href="https://developers.cloudflare.com/d1/worker-api/d1-database/#batch">D1 batch</a>.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

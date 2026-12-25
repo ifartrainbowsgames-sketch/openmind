@@ -1,0 +1,80 @@
+{
+  "fixtureVersion": "1.0.0",
+  "origin": "Worked out by hand. Not produced by the engine.",
+  "pickMeaning": "Picks run in gene order BC, PT, ES, EC, CR, TL. 0 passes on the parent's first stored allele, 1 passes on the second. A child stores parent A's allele first and parent B's second.",
+  "parents": {
+    "heroCarrier": { "BC": ["BC01", "BC04"], "PT": ["PT02", "PT02"], "ES": ["ES01", "ES01"], "EC": ["EC01", "EC01"], "CR": ["CR01", "CR01"], "TL": ["TL01", "TL01"] },
+    "butterCarrier": { "BC": ["BC02", "BC04"], "PT": ["PT02", "PT02"], "ES": ["ES01", "ES01"], "EC": ["EC01", "EC01"], "CR": ["CR01", "CR01"], "TL": ["TL01", "TL01"] },
+    "mixedOne": { "BC": ["BC01", "BC04"], "PT": ["PT01", "PT03"], "ES": ["ES02", "ES03"], "EC": ["EC04", "EC02"], "CR": ["CR03", "CR01"], "TL": ["TL02", "TL03"] },
+    "mixedTwo": { "BC": ["BC03", "BC02"], "PT": ["PT04", "PT02"], "ES": ["ES03", "ES01"], "EC": ["EC03", "EC04"], "CR": ["CR02", "CR03"], "TL": ["TL03", "TL03"] },
+    "pureHero": { "BC": ["BC01", "BC01"], "PT": ["PT02", "PT02"], "ES": ["ES01", "ES01"], "EC": ["EC01", "EC01"], "CR": ["CR01", "CR01"], "TL": ["TL01", "TL01"] },
+    "allRecessive": { "BC": ["BC04", "BC04"], "PT": ["PT03", "PT03"], "ES": ["ES03", "ES03"], "EC": ["EC04", "EC04"], "CR": ["CR03", "CR03"], "TL": ["TL03", "TL03"] }
+  },
+  "births": [
+    {
+      "id": "INH-01", "description": "A moss parent and a butter parent that both carry pond-blue have a pond-blue child",
+      "parentA": "heroCarrier", "parentB": "butterCarrier",
+      "picksA": [1, 0, 0, 0, 0, 0], "picksB": [1, 0, 0, 0, 0, 0],
+      "child": { "BC": ["BC04", "BC04"], "PT": ["PT02", "PT02"], "ES": ["ES01", "ES01"], "EC": ["EC01", "EC01"], "CR": ["CR01", "CR01"], "TL": ["TL01", "TL01"] },
+      "look": { "BC": "BC04", "PT": "PT02", "ES": "ES01", "EC": "EC01", "CR": "CR01", "TL": "TL01" }
+    },
+    {
+      "id": "INH-02", "description": "Every first allele",
+      "parentA": "mixedOne", "parentB": "mixedTwo",
+      "picksA": [0, 0, 0, 0, 0, 0], "picksB": [0, 0, 0, 0, 0, 0],
+      "child": { "BC": ["BC01", "BC03"], "PT": ["PT01", "PT04"], "ES": ["ES02", "ES03"], "EC": ["EC04", "EC03"], "CR": ["CR03", "CR02"], "TL": ["TL02", "TL03"] },
+      "look": { "BC": "BC01", "PT": "PT01", "ES": "ES02", "EC": "EC03", "CR": "CR02", "TL": "TL02" }
+    },
+    {
+      "id": "INH-03", "description": "Every second allele",
+      "parentA": "mixedOne", "parentB": "mixedTwo",
+      "picksA": [1, 1, 1, 1, 1, 1], "picksB": [1, 1, 1, 1, 1, 1],
+      "child": { "BC": ["BC04", "BC02"], "PT": ["PT03", "PT02"], "ES": ["ES03", "ES01"], "EC": ["EC02", "EC04"], "CR": ["CR01", "CR03"], "TL": ["TL03", "TL03"] },
+      "look": { "BC": "BC02", "PT": "PT02", "ES": "ES01", "EC": "EC02", "CR": "CR01", "TL": "TL03" }
+    },
+    {
+      "id": "INH-04", "description": "Alternating picks, including freckles over bands",
+      "parentA": "mixedOne", "parentB": "mixedTwo",
+      "picksA": [0, 1, 0, 1, 0, 1], "picksB": [1, 0, 1, 0, 1, 0],
+      "child": { "BC": ["BC01", "BC02"], "PT": ["PT03", "PT04"], "ES": ["ES02", "ES01"], "EC": ["EC02", "EC03"], "CR": ["CR03", "CR03"], "TL": ["TL03", "TL03"] },
+      "look": { "BC": "BC01", "PT": "PT04", "ES": "ES01", "EC": "EC02", "CR": "CR03", "TL": "TL03" }
+    },
+    {
+      "id": "INH-05", "description": "The opposite alternating picks, including spots over clear",
+      "parentA": "mixedOne", "parentB": "mixedTwo",
+      "picksA": [1, 0, 1, 0, 1, 0], "picksB": [0, 1, 0, 1, 0, 1],
+      "child": { "BC": ["BC04", "BC03"], "PT": ["PT01", "PT02"], "ES": ["ES03", "ES03"], "EC": ["EC04", "EC04"], "CR": ["CR01", "CR02"], "TL": ["TL02", "TL03"] },
+      "look": { "BC": "BC03", "PT": "PT02", "ES": "ES03", "EC": "EC04", "CR": "CR01", "TL": "TL02" }
+    },
+    {
+      "id": "INH-06", "description": "INH-04 with the parents swapped: stored order flips, the look does not",
+      "parentA": "mixedTwo", "parentB": "mixedOne",
+      "picksA": [1, 0, 1, 0, 1, 0], "picksB": [0, 1, 0, 1, 0, 1],
+      "child": { "BC": ["BC02", "BC01"], "PT": ["PT04", "PT03"], "ES": ["ES01", "ES02"], "EC": ["EC03", "EC02"], "CR": ["CR03", "CR03"], "TL": ["TL03", "TL03"] },
+      "look": { "BC": "BC01", "PT": "PT04", "ES": "ES01", "EC": "EC02", "CR": "CR03", "TL": "TL03" }
+    },
+    {
+      "id": "INH-07", "description": "Two fully recessive parents breed true",
+      "parentA": "allRecessive", "parentB": "allRecessive",
+      "picksA": [0, 1, 1, 0, 1, 0], "picksB": [1, 1, 0, 0, 0, 1],
+      "child": { "BC": ["BC04", "BC04"], "PT": ["PT03", "PT03"], "ES": ["ES03", "ES03"], "EC": ["EC04", "EC04"], "CR": ["CR03", "CR03"], "TL": ["TL03", "TL03"] },
+      "look": { "BC": "BC04", "PT": "PT03", "ES": "ES03", "EC": "EC04", "CR": "CR03", "TL": "TL03" }
+    },
+    {
+      "id": "INH-08", "description": "The concept-sheet look hides every recessive allele",
+      "parentA": "pureHero", "parentB": "allRecessive",
+      "picksA": [1, 0, 1, 0, 1, 0], "picksB": [0, 0, 1, 1, 0, 0],
+      "child": { "BC": ["BC01", "BC04"], "PT": ["PT02", "PT03"], "ES": ["ES01", "ES03"], "EC": ["EC01", "EC04"], "CR": ["CR01", "CR03"], "TL": ["TL01", "TL03"] },
+      "look": { "BC": "BC01", "PT": "PT02", "ES": "ES01", "EC": "EC01", "CR": "CR01", "TL": "TL01" }
+    }
+  ],
+  "impossibleChildren": [
+    { "id": "AUD-01", "description": "The second allele is in neither parent", "parentA": "heroCarrier", "parentB": "butterCarrier", "replace": { "BC": ["BC01", "BC03"] }, "error": "ALLELE_NOT_IN_PARENT" },
+    { "id": "AUD-02", "description": "Both alleles came from parent A", "parentA": "heroCarrier", "parentB": "butterCarrier", "replace": { "BC": ["BC04", "BC01"] }, "error": "ALLELE_NOT_IN_PARENT" },
+    { "id": "AUD-03", "description": "The alleles are stored in the wrong parent order", "parentA": "heroCarrier", "parentB": "butterCarrier", "replace": { "BC": ["BC02", "BC01"] }, "error": "ALLELE_NOT_IN_PARENT" },
+    { "id": "AUD-04", "description": "The allele is not registered", "parentA": "heroCarrier", "parentB": "butterCarrier", "replace": { "BC": ["BC01", "BC09"] }, "error": "UNKNOWN_ALLELE" },
+    { "id": "AUD-05", "description": "The allele belongs to another gene", "parentA": "heroCarrier", "parentB": "butterCarrier", "replace": { "BC": ["BC01", "PT02"] }, "error": "UNKNOWN_ALLELE" },
+    { "id": "AUD-06", "description": "A gene has only one allele", "parentA": "heroCarrier", "parentB": "butterCarrier", "replace": { "BC": ["BC01"] }, "error": "MALFORMED_GENOTYPE" },
+    { "id": "AUD-07", "description": "A gene is missing", "parentA": "heroCarrier", "parentB": "butterCarrier", "replace": { "TL": null }, "error": "MALFORMED_GENOTYPE" }
+  ]
+}

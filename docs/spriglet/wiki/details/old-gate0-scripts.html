@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts of the first test</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/old-gate0-scripts">
+<main>
+<article class="sheet">
+<h1>Scripts of the first test</h1>
+<p>Only for the test of moving parts. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#creature-commands">Creature commands</a></li><li><a href="#reading-the-report">Reading the report</a></li><li><a href="#using-the-probe">Using the probe</a></li><li><a href="#changing-a-value">Changing a value</a></li><li><a href="#check-these-in-world">Check these in-world</a></li></ul></details>
+<p><small>Note “Gate 0 scripts”, spriglet/lsl/gate0/README.md</small></p>
+<p>Test scripts for <a href="gate-0-spike.html">the Gate 0 spike</a>. They compile with Linden Lab's own LSL compiler and passed a simulation. <strong>They have never run in Second Life.</strong> They contain no secrets and never contact the backend.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Put it in</th>
+<th>Channel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spriglet_g0_creature.lsl</code></td>
+<td>The root link of the creature (the body). It is the only script there</td>
+<td>7704</td>
+</tr>
+<tr>
+<td><code>spriglet_g0_probe.lsl</code></td>
+<td>A separate box named <code>g0_probe</code></td>
+<td>7705</td>
+</tr>
+<tr>
+<td><code>spriglet_g0_filler.lsl</code></td>
+<td>The creature, during T1 only</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p>In Second Life, make a new script, replace its text with the file's text, and save with <strong>Mono</strong> ticked. Only the owner of an object can command it.</p>
+<h2 id="creature-commands">Creature commands</h2>
+<p>Type <code>/7704</code> and a command. Every creature in hearing range (20 m) obeys. To reach one, put its object name first: <code>/7704 pet1 idle a</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>idle a</code>, <code>idle b</code></td>
+<td>Start that idle</td>
+</tr>
+<tr>
+<td><code>hop</code></td>
+<td>One hop forward from where it stands</td>
+</tr>
+<tr>
+<td><code>hop 50</code></td>
+<td>Return home, then 50 hops, turning after each one. Any number works. Even numbers end at home</td>
+</tr>
+<tr>
+<td><code>hop loop</code></td>
+<td>Return home, then hop until <code>rest</code></td>
+</tr>
+<tr>
+<td><code>stress</code></td>
+<td>Return home, then one hop every 10 seconds. It stands still in between</td>
+</tr>
+<tr>
+<td><code>trait 0 1 2</code></td>
+<td>Show an eye, crest and tail shape, each 0 to 2</td>
+</tr>
+<tr>
+<td><code>accessory cap</code>, <code>hood</code>, <code>crown</code>, <code>none</code></td>
+<td>Show an accessory instead of the crest, or the crest again</td>
+</tr>
+<tr>
+<td><code>cycle</code></td>
+<td>Show all 27 trait combinations, 3 seconds each</td>
+</tr>
+<tr>
+<td><code>rest</code></td>
+<td>Stop everything and stand still with open eyes</td>
+</tr>
+<tr>
+<td><code>home</code></td>
+<td>After <code>rest</code>, make this spot home</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Print the measurements</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>After hops or a cycle, the creature goes back to its last idle, or to rest.</li>
+<li>After a reset or a rez it starts idle A and keeps its traits.</li>
+<li><strong>To move a creature by hand,</strong> send <code>rest</code>, move it, then send <code>home</code>. Otherwise it jumps back.</li>
+<li><strong>To make copies,</strong> rez them from inventory. Shift-dragging moves the original without telling its script.</li>
+</ul>
+<h2 id="reading-the-report">Reading the report</h2>
+<ul>
+<li>The numbers start again at each <code>idle</code>, <code>hop</code> or <code>stress</code> command.</li>
+<li>A hop that was paused by selecting the creature does not count toward the largest landing error. The report says how many were left out.</li>
+<li>During idle A, the distance from home includes the rocking itself, up to 0.3 cm.</li>
+</ul>
+<h2 id="using-the-probe">Using the probe</h2>
+<p>Type <code>/7705</code> and the object's exact name: <code>/7705 pet1</code>. An object key also works. The name search covers 20 m, so stand the probe near the creatures. Use the name shown in the build window, because renaming an item in inventory may not rename the object.</p>
+<p>Read script time only after 30 minutes without a reset.</p>
+<h2 id="changing-a-value">Changing a value</h2>
+<ul>
+<li><strong>Bounds:</strong> if they change, edit <code>REST_SIZE</code> in the creature script and <code>boundsMetres</code> in <a href="../../../../spriglet/contracts/asset-manifest.v1.json">asset-manifest.v1.json</a>. A test fails if they differ.</li>
+<li><strong>Idle A strength:</strong> edit <code>ROCK</code>, to 2.0 at most (6 mm and 2 degrees).</li>
+</ul>
+<h2 id="check-these-in-world">Check these in-world</h2>
+<p>The simulation had to assume them:</p>
+<ol>
+<li>A hop leans nose up first, and does so facing any direction. Turn the creature a quarter turn and hop again.</li>
+<li>The feet touch the floor after a take in mid-hop and a new rez. A creature taken while tilted might stand up to 3 cm too high.</li>
+<li>Idle A does not creep away from home over 30 minutes.</li>
+<li>Resting eyes show one open eye, not the whole sheet of frames.</li>
+</ol>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

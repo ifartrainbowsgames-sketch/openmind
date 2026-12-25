@@ -1,0 +1,184 @@
+{
+ "note": "Metres. +X is the front, +Z up. offset = PRIM_POS_LOCAL from the root, rotation zero.",
+ "objects": {
+  "claw_machine": {
+   "ground_below_root": 0.89524,
+   "links": {
+    "sg_claw_machine": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      1.30572,
+      1.37401,
+      1.85564
+     ],
+     "faces": [
+      "cap",
+      "body",
+      "gifts",
+      "gift_hats",
+      "glass",
+      "sign"
+     ],
+     "looks": [
+      {
+       "texture": "home_cap"
+      },
+      {
+       "texture": "claw"
+      },
+      {
+       "texture": "things"
+      },
+      {
+       "texture": "wear"
+      },
+      {
+       "texture": "blank",
+       "tint": [
+        0.86,
+        0.95,
+        0.93
+       ],
+       "alpha": 0.08,
+       "alpha_mode": "none",
+       "transparency_percent": 92
+      },
+      {
+       "texture": "claw_sign"
+      }
+     ]
+    },
+    "sg_claw": {
+     "offset": [
+      0.03328,
+      -0.0002,
+      0.43446
+     ],
+     "size": [
+      0.1564,
+      0.1732,
+      0.5646
+     ],
+     "faces": [
+      "claw"
+     ],
+     "looks": [
+      {
+       "texture": "claw"
+      }
+     ]
+    },
+    "sg_prize": {
+     "offset": [
+      0.48392,
+      -0.11567,
+      -0.71929
+     ],
+     "size": [
+      0.23786,
+      0.24346,
+      0.1159
+     ],
+     "faces": [
+      "bug",
+      "soup",
+      "strawberry",
+      "garden",
+      "ducky",
+      "wizard",
+      "sheriff",
+      "propeller"
+     ],
+     "looks": [
+      {
+       "texture": "things"
+      },
+      {
+       "texture": "things"
+      },
+      {
+       "texture": "wear"
+      },
+      {
+       "texture": "wear"
+      },
+      {
+       "texture": "wear"
+      },
+      {
+       "texture": "wear"
+      },
+      {
+       "texture": "wear"
+      },
+      {
+       "texture": "wear"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 9.62,
+    "server": 1.75,
+    "land_impact": 10
+   },
+   "note_places": "All relative to the root, for the middle of the link named. The player stands in front, at +X; +Y is on the right.",
+   "claw": {
+    "rail_left": [
+     0.03328,
+     -0.23567,
+     0.43446
+    ],
+    "rail_right": [
+     0.03328,
+     0.23433,
+     0.43446
+    ],
+    "lowest_z": 0.10446,
+    "drop": 0.33,
+    "gifts_at": [
+     0.22,
+     0.57,
+     0.95
+    ],
+    "note_gifts": "Wizard hat, soup and ducky hat, as parts of the way from rail_left (0) to rail_right (1).",
+    "finger_tips_below_middle": 0.2807
+   },
+   "prize": {
+    "in_the_tray": "the offset of sg_prize",
+    "under_the_claw": [
+     0.0,
+     0.0,
+     -0.3157
+    ],
+    "note": "under_the_claw = middle of sg_prize from the middle of sg_claw, while the claw carries it. In the machine it hides behind nothing, so show it only then.",
+    "size": "built size",
+    "faces": [
+     "bug",
+     "soup",
+     "strawberry",
+     "garden",
+     "ducky",
+     "wizard",
+     "sheriff",
+     "propeller"
+    ]
+   },
+   "sign": "Face 5 of the root. The words are in claw_sign.png.",
+   "tray_bottom": [
+    0.48392,
+    -0.11567,
+    -0.77724
+   ],
+   "upload_names": {
+    "sg_claw_machine": "sg__claw_machine",
+    "sg_claw": "sg_claw",
+    "sg_prize": "sg_prize"
+   }
+  }
+ }
+}

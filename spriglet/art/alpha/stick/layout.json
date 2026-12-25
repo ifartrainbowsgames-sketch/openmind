@@ -1,0 +1,79 @@
+{
+ "note": "Metres. +X is the front, +Z up. offset = PRIM_POS_LOCAL from the root, rotation zero.",
+ "objects": {
+  "worm_stick": {
+   "ground_below_root": 0.0,
+   "links": {
+    "sg_stick": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      1.60584,
+      0.54963,
+      0.07806
+     ],
+     "faces": [
+      "stick"
+     ],
+     "looks": [
+      {
+       "texture": "stick"
+      }
+     ]
+    },
+    "sg_tip": {
+     "offset": [
+      0.812,
+      0.262,
+      0.0
+     ],
+     "size": [
+      0.0354,
+      0.03107,
+      0.03301
+     ],
+     "faces": [
+      "bud"
+     ],
+     "looks": [
+      {
+       "texture": "stick"
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 0.52,
+    "server": 1.25,
+    "land_impact": 1
+   },
+   "attach": {
+    "point": "Right Hand",
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "rotation_degrees": [
+     0,
+     0,
+     0
+    ],
+    "note": "Estimated, not tried in world. The middle of the root's box is the middle of the grip. The stick runs along +X and rises toward +Y, which is up while the arm hangs."
+   },
+   "cord": {
+    "from": "sg_tip",
+    "to": "sg_spot_worm of the Frog spot",
+    "texture": "cord",
+    "note": "Particle ribbon. It starts in the middle of sg_tip and ends in the middle of sg_spot_worm, at the bow."
+   },
+   "upload_names": {
+    "sg_stick": "sg__stick",
+    "sg_tip": "sg_tip"
+   }
+  }
+ }
+}

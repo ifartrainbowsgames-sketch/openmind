@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building with the scripts</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/scripts-readme">
+<main>
+<article class="sheet">
+<h1>Building with the scripts</h1>
+<p>Every object step by step, permissions, messages. Back to the <a href="index.html">small print</a>.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#build">Build</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#places-in-a-home">Places in a home</a></li><li><a href="#speech-bubble">Speech bubble</a></li><li><a href="#commands">Commands</a></li><li><a href="#messages-between-the-objects">Messages between the objects</a></li><li><a href="#checks-without-second-life">Checks without Second Life</a></li><li><a href="#in-world-checklist">In-world checklist</a></li></ul></details>
+<p><small>Note “Pre-alpha scripts”, spriglet/lsl/alpha/README.md</small></p>
+<p>For the normal, unrigged mesh frog. The rules are <a href="game-rules.html">game-rules-v2.md</a>, the server contract is <a href="server-protocol.html">cloud/PROTOCOL.md</a>. <strong>None of this has run in Second Life yet.</strong> There are no keys in the source; the key in the self-test is the published test key.</p>
+<p><strong>Everything is free (D-029).</strong> Coins are a number at the server. No script may deal with L$, and <code>check_lsl.py</code> fails if one does.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Put it in</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg.net</code></td>
+<td>frog, root</td>
+<td>The only one that talks to the server. Claims, checks in, gifts, clothes, breeding, letting go, retries</td>
+</tr>
+<tr>
+<td><code>sg.life</code></td>
+<td>frog, root</td>
+<td>Size, movement, the speech bubble's place, his place in a home, partners nearby. The only one that moves links</td>
+</tr>
+<tr>
+<td><code>sg.look</code></td>
+<td>frog, root</td>
+<td>Colors, textures, eyes, clothes, sounds, pop, demo. <strong>All asset IDs are in its ART CONFIG block</strong></td>
+</tr>
+<tr>
+<td><code>sg.menu</code></td>
+<td>frog, root</td>
+<td>Menus and everything he says</td>
+</tr>
+<tr>
+<td><code>sg.item</code></td>
+<td>bug, soup, clothes, jar</td>
+<td>Looks for the nearest frog or bowl and offers itself</td>
+</tr>
+<tr>
+<td><code>sg.home</code></td>
+<td>mushroom home, root</td>
+<td>Worm stick, two places, bowl, board, door</td>
+</tr>
+<tr>
+<td><code>sg.catch</code></td>
+<td>frog spot, root</td>
+<td>Worm, eyes, catch: frog, bug or coins</td>
+</tr>
+<tr>
+<td><code>sg.stick</code></td>
+<td>worm stick, root</td>
+<td>Draws the cord to the worm in the grass</td>
+</tr>
+<tr>
+<td><code>sg.claw</code></td>
+<td>claw machine, root</td>
+<td>Five coins, three tries, one prize</td>
+</tr>
+<tr>
+<td><code>sg.shop</code></td>
+<td>Coin shop, root</td>
+<td>Homes, food and clothes for coins. The first home and a new worm stick are free</td>
+</tr>
+<tr>
+<td><code>sg.post</code></td>
+<td>frog post, root</td>
+<td>Sends a blank to everybody whose baby is waiting. Operator tokens</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="build">Build</h2>
+<p>Do all of this with one avatar, the creator. Every Spriglet object must have the same creator.</p>
+<h3 id="texture-ids-without-typing">Texture IDs without typing</h3>
+<ol>
+<li>Upload the 23 pictures in <code>art/alpha/textures</code> with Bulk Upload. Leave the names as they are.</li>
+<li>Make a plain box, open Contents, and drag <a href="../../../../spriglet/lsl/tools/sg.artkit.lsl">tools/sg.artkit.lsl</a> as a script and all 23 textures into it.</li>
+<li>Touch the box. It tells only you the finished lines, in two or three blocks, and which files are missing or not full permission.</li>
+<li>Copy each block from the chat over the same lines in the ART CONFIG block of <code>sg.look</code>. Leave the <code>VOICES</code> and <code>POP</code> lines alone. Save.</li>
+<li>With <code>cord.png</code> in the box you also get the line for <code>sg.stick</code>. Put these IDs in before you make copies.</li>
+<li>Delete the box. It never goes to players.</li>
+</ol>
+<p>The home, spot, shop, claw machine and gifts have no texture lines in their scripts. Put their pictures on the faces by hand, as their <code>layout.json</code> says.</p>
+<h3 id="frog">Frog</h3>
+<ol>
+<li>Upload meshes and textures as <a href="mesh-kit.html">art/alpha/MANIFEST.md</a> says. To try only the scripts, eight plain boxes do as well.</li>
+<li>Name the links <code>sg_body</code>, <code>sg_eyes</code>, <code>sg_arm_l</code>, <code>sg_arm_r</code>, <code>sg_wear</code>, <code>sg_tail</code>, <code>sg_young</code>, <code>sg_leaf</code>. Put them close together with rotation zero, forward is +X. Select the body last and link, so that it is the root.</li>
+<li>Enter the texture UUIDs in the ART CONFIG block of <code>sg.look</code>, best with the helper above. <code>T_SKIN</code> is <code>skin.png</code>, <code>T_WEAR</code> is <code>wear.png</code>, <code>T_SPEECH</code> is <code>speech.png</code>, and so on. See-through layers stay hidden while their texture is blank. Without <code>T_SPEECH</code> he talks in plain floating words.</li>
+<li>Set <code>SERVER</code> in <code>sg.net</code>. Put the four scripts into the root and save them with <strong>Mono</strong>. <code>sg.life</code> gives every link its place, size and physics shape.</li>
+<li>Name it <code>Spriglet frog</code> and set the next owner's permissions (below).</li>
+<li><strong>Blank key:</strong> touch the blank. Only its creator gets the text box, and only while it has no key. Paste the key, then take the frog into your inventory <strong>at once</strong>: he claims a frog the next time he is put down. The key is in his linkset data and is deleted when he gets a name. This copy is the one for the spot and the post. Never put a frog that already has a name in there.</li>
+</ol>
+<h3 id="frog-spot-claw-machine-coin-shop-and-frog-post">Frog spot, claw machine, Coin shop and frog post</h3>
+<ol>
+<li>Set <code>SERVER</code> in <code>sg.catch</code>, <code>sg.claw</code>, <code>sg.shop</code> and <code>sg.post</code>.</li>
+<li>Spot: put in one blank frog and four bugs, each an object with <code>sg.item</code>, named exactly <code>Spriglet fruit fly</code>, <code>Spriglet cricket</code>, <code>Spriglet worm</code>, <code>Spriglet moth</code>. Players see these names in their inventory. Optional links <code>sg_spot_eyes</code>, <code>sg_spot_worm</code>, <code>sg_spot_coin</code>, built where they belong. The script remembers those places at its first start; if you move a link later, delete <code>spot.eyes</code> or <code>spot.worm</code> from the linkset data. <code>CROAK</code> takes a sound.</li>
+<li>Claw machine: put in the same four bugs, <code>Spriglet soup</code>, and the six hats: <code>Spriglet strawberry hat</code>, <code>Spriglet garden hat</code>, <code>Spriglet ducky hat</code>, <code>Spriglet wizard hat</code>, <code>Spriglet sheriff hat</code>, <code>Spriglet propeller cap</code>. The places in its SETTINGS block are from <code>art/alpha/claw/layout.json</code>. <code>sg_claw</code> moves, <code>sg_prize</code> shows the prize.</li>
+<li>Coin shop: put in the worm stick and one object for each thing: <code>Spriglet home</code>, <code>Spriglet jar cricket</code>, <code>Spriglet jar worm</code>, <code>Spriglet soup</code> and the six hats. The name is always &quot;Spriglet&quot; and the item code with spaces. The prices come from the server.</li>
+<li>Post: only the blank frog. It has no model yet, so use a plain box for the first test.</li>
+<li>Get a token for each from <code>/v1/admin/spot</code>. Touch the spot, the machine or the shop, or choose Connect at the post, and paste it.</li>
+</ol>
+<h3 id="home">Home</h3>
+<ol>
+<li>
+<p>Links <code>sg_door</code> (pivot at the hinge, built shut) and <code>sg_bowl</code> are optional.</p>
+</li>
+<li>
+<p>Put in <code>sg.home</code> and the worm stick, an object named exactly <code>Spriglet worm stick</code> with <code>sg.stick</code>. Its optional link <code>sg_tip</code> is where the cord begins.</p>
+</li>
+<li>
+<p><code>INSIDE</code> and <code>OUTSIDE</code> in the SETTINGS block are from <code>art/alpha/home/layout.json</code>: the floor under his feet, from the middle of the root, and a turn in degrees.</p>
+</li>
+<li>
+<p><strong>The home for the shop:</strong> a new home has 20 cricket meals in the bowl, once. Whoever gets it from its creator starts with exactly these 20, also if you tried it out before. Later owners, resets and rezzing bring no more.</p>
+</li>
+</ol>
+<h3 id="gifts-food-and-clothes">Gifts, food and clothes</h3>
+<p>The object description says what it is: <code>treat|cricket</code> for a caught bug, <code>food|soup</code>, <code>wear|ducky_hat</code>, <code>jar|cricket|20</code>. Set the description before you add <code>sg.item</code>.</p>
+<h2 id="permissions">Permissions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Next owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blank frog, and every script in it</td>
+<td><strong>No modify, no copy</strong>, transfer. With modify, the owner could add a script that reads the key</td>
+</tr>
+<tr>
+<td>Bugs in the frog spot</td>
+<td>No modify, <strong>no copy</strong></td>
+</tr>
+<tr>
+<td>Everything in the claw machine and the Coin shop, homes and jars too</td>
+<td>No modify, no copy, <strong>no transfer</strong></td>
+</tr>
+<tr>
+<td>Worm stick</td>
+<td>Copy, no modify, no transfer</td>
+</tr>
+<tr>
+<td>Spot, claw machine, Coin shop, post</td>
+<td>Stay with the creator. What is inside must be copyable for the creator</td>
+</tr>
+</tbody>
+</table></div>
+<p>The machine and the shop say at every start which object is missing or has the wrong permission. If one is missing when the server has already answered, the player gets it as soon as you put it in.</p>
+<p>Objects must not be deeded or set to a group. A group-owned frog sends nothing.</p>
+<h2 id="places-in-a-home">Places in a home</h2>
+<ul>
+<li>The home speaks every minute and is heard within 20 m. A grown-up without a place asks for one, gets it if one of the two is free, and remembers it. Both sides store it, so resets and rezzing keep it.</li>
+<li>He takes a place in another home only when his own has been silent for 200 seconds, or 10 seconds after he was put down.</li>
+<li>Shy or Curious: he goes in once after he was put down. At Friend he comes out once. If his owner drags him, he stays there until he is put down again.</li>
+<li>&quot;Make room&quot; works 7 days after he moved in (<code>STAY</code>), also if he was let go, given away or moved. The time is stored. Afterwards he cannot come back for 10 minutes, so another frog can move in.</li>
+<li>Little ones take no place. They eat from any home of their owner within 20 m.</li>
+<li>A sleeping frog without a place <strong>does not check in</strong> every half hour. The server does not know the homes and counts at most two hours of hunger between two requests, so this is what keeps him well.</li>
+</ul>
+<h2 id="speech-bubble">Speech bubble</h2>
+<p>Checked in the viewer's source, not in-world. Hover text starts 0.6 times the link's <strong>local</strong> Z size above its middle, in world direction, whatever the link's rotation. It is drawn in front of the link and grows upward. Its letters keep their size on the screen. So the picture frames the words only when the camera is close, about 3 m; from farther away the words are larger than the picture, but readable.</p>
+<p>For the mesh this means: the bubble lies flat in the box of <code>sg_leaf</code>, with a small local Z size, and the script stands it up, as <code>talk</code> in <code>layout.json</code> says. The size is the same at every stage.</p>
+<h2 id="commands">Commands</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Say</th>
+<th>Who hears it</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/7340 selftest</code></td>
+<td><code>sg.life</code></td>
+<td>Checks both signature vectors: PASS or FAIL</td>
+</tr>
+<tr>
+<td><code>/7340 checkin</code></td>
+<td><code>sg.net</code></td>
+<td>Checks in now</td>
+</tr>
+<tr>
+<td><code>/7340 demo adult f BC05 PT03 GL02 ducky_hat</code></td>
+<td><code>sg.look</code>, blank frogs only</td>
+<td>Shows a stage, sex, look and clothes without a server. A reset ends it</td>
+</tr>
+<tr>
+<td><code>/7340 rest</code></td>
+<td><code>sg.life</code></td>
+<td>Stand still at full size. Say it again to go on</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="messages-between-the-objects">Messages between the objects</h2>
+<p>Channel -7340217. Every receiver checks the sender's owner and creator.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>From</th>
+<th>Message</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blank</td>
+<td><code>SG1|BLANK</code></td>
+<td>Post, which may answer <code>SG1|TOKEN|&lt;bind_token&gt;</code></td>
+</tr>
+<tr>
+<td>Gift, frog</td>
+<td><code>SG1|PARTNER?</code></td>
+<td>Frogs, which answer <code>SG1|PARTNER|&lt;animal_id&gt;|&lt;sex&gt;|&lt;stage&gt;|&lt;mood&gt;</code>. The mood is <code>asleep</code>, <code>shy</code>, <code>away</code> (from his home) or <code>ready</code> to breed</td>
+</tr>
+<tr>
+<td>Gift</td>
+<td><code>SG1|ITEM|&lt;kind&gt;|&lt;item_code&gt;</code></td>
+<td>Nearest frog</td>
+</tr>
+<tr>
+<td>Frog</td>
+<td><code>SG1|TAKEN|&lt;item_code&gt;</code>: used up. <code>SG1|KEEP|&lt;item_code&gt;</code>: he has it already</td>
+<td>Gift</td>
+</tr>
+<tr>
+<td>Frog spot</td>
+<td><code>SG1|CORD|&lt;key of the worm link&gt;</code>, or nothing after the last bar to stop</td>
+<td>The worn worm stick. It checks only the creator</td>
+</tr>
+<tr>
+<td>Jar</td>
+<td><code>SG1|BOWL?</code></td>
+<td>Houses, which answer <code>SG1|BOWL</code></td>
+</tr>
+<tr>
+<td>Jar</td>
+<td><code>SG1|JAR|&lt;item_code&gt;|&lt;meals&gt;</code></td>
+<td>Nearest house, which answers with TAKEN or KEEP</td>
+</tr>
+<tr>
+<td>Frog</td>
+<td><code>SG1|PLACE?</code> after a start and when he grows up</td>
+<td>Houses, which answer <code>HOME?</code> at once</td>
+</tr>
+<tr>
+<td>House</td>
+<td><code>SG1|HOME?|&lt;home_id&gt;</code> every minute</td>
+<td>Frogs, which answer <code>SG1|FROG|&lt;animal_id&gt;|&lt;home_id of his place, or empty&gt;|&lt;sg.state&gt;</code></td>
+</tr>
+<tr>
+<td>House</td>
+<td><code>SG1|PLACE|&lt;home_id&gt;|&lt;inside&gt;|&lt;rotation&gt;|&lt;outside&gt;|&lt;rotation&gt;</code>, in region coordinates</td>
+<td>A grown-up who has or gets a place</td>
+</tr>
+<tr>
+<td>House</td>
+<td><code>SG1|FULL|&lt;home_id&gt;</code>: no place here</td>
+<td>A grown-up</td>
+</tr>
+<tr>
+<td>House</td>
+<td><code>SG1|MEAL|&lt;item_code&gt;|&lt;meal_id&gt;|&lt;meal or food&gt;</code></td>
+<td>A frog below 50, or one who asked</td>
+</tr>
+<tr>
+<td>Frog</td>
+<td><code>SG1|FEED|&lt;animal_id&gt;</code>: one meal, by hand</td>
+<td>His house, which answers with MEAL or <code>SG1|EMPTY</code></td>
+</tr>
+<tr>
+<td>Frog</td>
+<td><code>SG1|GONE|&lt;animal_id&gt;</code>: he was let go</td>
+<td>His house</td>
+</tr>
+<tr>
+<td>Frog</td>
+<td><code>SG1|ATE|&lt;meal_id&gt;</code>: take it out of the bowl. <code>SG1|KEEP|&lt;meal_id&gt;</code>: not eaten</td>
+<td>House</td>
+</tr>
+</tbody>
+</table></div>
+<p>The house chooses the <code>meal_id</code> and keeps it until the frog answers. The frog uses it as <code>request_id</code>. So a lost message or reply neither wastes a meal nor gives a free one.</p>
+<h2 id="checks-without-second-life">Checks without Second Life</h2>
+<pre><code>python spriglet/lsl/tools/check_lsl.py
+python spriglet/lsl/tools/check_lsl.py --self-test
+ENV/Scripts/python spriglet/lsl/tools/sim_lsl.py [part of a test name]
+</code></pre>
+<p><code>check_lsl.py</code> needs the VS Code extension <code>sekkmer.vscode-lsl-lsp</code> and node. It checks syntax, types, functions and memory, every message, route, field and refusal code against the documents, and tints, textures, faces, places and sizes against the mesh kit. Run it after every change to the kit. <code>sim_lsl.py</code> runs the scripts in a small simulated region with a fake server; its first lines say how to set it up.</p>
+<h3 id="memory">Memory</h3>
+<p>Free of 65,536 bytes under Mono, as estimated by the extension from the code. It does not count what lists and replies need while running.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th class="n">Bytes free</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg.net</code></td>
+<td class="n">12,200</td>
+</tr>
+<tr>
+<td><code>sg.life</code></td>
+<td class="n">13,100</td>
+</tr>
+<tr>
+<td><code>sg.look</code></td>
+<td class="n">26,900</td>
+</tr>
+<tr>
+<td><code>sg.menu</code></td>
+<td class="n">10,500</td>
+</tr>
+<tr>
+<td><code>sg.item</code></td>
+<td class="n">53,100</td>
+</tr>
+<tr>
+<td><code>sg.home</code></td>
+<td class="n">23,400</td>
+</tr>
+<tr>
+<td><code>sg.catch</code></td>
+<td class="n">14,900</td>
+</tr>
+<tr>
+<td><code>sg.post</code></td>
+<td class="n">32,800</td>
+</tr>
+<tr>
+<td><code>sg.claw</code></td>
+<td class="n">23,100</td>
+</tr>
+<tr>
+<td><code>sg.shop</code></td>
+<td class="n">26,300</td>
+</tr>
+<tr>
+<td><code>sg.stick</code></td>
+<td class="n">58,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>sg.menu</code> is nearly full: new words for his owner go into <code>sg.look</code>, as the chat lines about trust and babies already do. Measure <code>sg.net</code> and <code>sg.menu</code> with <code>llGetFreeMemory()</code> after a check-in and a gift before adding anything to them.</p>
+<h2 id="in-world-checklist">In-world checklist</h2>
+<p>Use the test grid if possible. Stop at the first failure in part 1.</p>
+<p><strong>1. Must work first</strong></p>
+<ul>
+<li>[ ] All eleven scripts save under Mono without errors.</li>
+<li>[ ] <code>/7340 selftest</code> says PASS.</li>
+<li>[ ] With the server address set, a blank claims a waiting frog. This proves that the <code>X-Spriglet-Signature</code> header is allowed and that the JSON arrives as signed.</li>
+<li>[ ] A blank with a key, passed to a second avatar, still has the key and claims for that avatar. He gets his name, although he is no-modify.</li>
+</ul>
+<p><strong>2. Look and movement, without a server</strong></p>
+<ul>
+<li>[ ] <code>/7340 demo jelly m</code>, <code>baby</code>, <code>kid</code>, <code>adult</code>: the right parts, sizes 46, 60, 78 and 100%, adult girls 94%.</li>
+<li>[ ] Hidden faces are really gone, also those with alpha mode None. Nothing flickers between belly, pattern, glitter and bubble.</li>
+<li>[ ] All <code>EC</code>, <code>PU</code>, <code>ES</code>, <code>FT</code> and all six clothes. No hat cuts into the eyes.</li>
+<li>[ ] Touch him as another avatar: both arms rise the right way.</li>
+<li>[ ] He hops on flat ground, not off an edge or through a wall. Drag him while he moves: he stays where you put him. The size does not drift after resets.</li>
+<li>[ ] Specks at every stage: the land impact goes down and nothing shows through.</li>
+</ul>
+<p><strong>3. The first week, with the server</strong></p>
+<ul>
+<li>[ ] Coin shop: the first home is free and arrives once, its bowl says 20 meals. The second costs coins. After the first there is a free worm stick in the menu.</li>
+<li>[ ] Reset the shop right after a choice: one object, not two and not none.</li>
+<li>[ ] Touch the home, Worm stick. Without it the spot says that you need one. With it on, you can catch, also as a second avatar.</li>
+<li>[ ] <strong>The cord:</strong> it runs from the tip of the stick to the worm, seen by you and by somebody else, while you turn and walk. It follows the pull and ends after the turn. The viewer's source looks a target up by its key without asking for a root, but how a ribbon from an attachment looks was not checked. A ribbon is flat: if it cannot be seen from the side, turn <code>sg_tip</code>. If it is missing, try the worm as its own root object.</li>
+<li>[ ] The worm flies in, the eyes come up where you can see them, and a tap in time works with your connection. Too early and too late cost nothing.</li>
+<li>[ ] A frog, a bug and a coin each show or arrive. Afterwards the spot says when to come back.</li>
+<li>[ ] An account younger than 30 days gets bugs and coins only.</li>
+<li>[ ] Claw machine: the claw glides evenly, a touch lowers it where you see it, also with a slow connection (<code>HIT</code>, <code>ROUND</code>). Three misses give a bug. Coins go down by 5 once. The prize hangs on the claw, then lies in the tray.</li>
+<li>[ ] Reset the machine right after a hit: one prize, not two and not none.</li>
+<li>[ ] Put him near the home: he goes to his place <strong>inside, on the floor, looking out</strong>. Correct <code>INSIDE</code> and <code>OUTSIDE</code>.</li>
+<li>[ ] Reset him, reset the home, take and rez both: same place, no jump.</li>
+<li>[ ] Two homes side by side: each frog takes one place, not one in both.</li>
+<li>[ ] The first time he is awake he tells you in chat how to win his trust, once. With the tenth gift he says that he is your friend now.</li>
+<li>[ ] A third grown-up sleeps with closed eyes and says that he needs a home.</li>
+<li>[ ] Jar near the bowl, Feed: one meal less, he talks, the words stand above him and fit the bubble at 3 m. Look at it from all sides, with a hat, and as a baby.</li>
+<li>[ ] At Friend he comes out, stands in front of the door and hops.</li>
+<li>[ ] Two friends breed. The bubble arrives by the post. Set <code>TIME_SCALE</code> small and watch the pop.</li>
+<li>[ ] The same hat twice, and a treat as fourth gift: both stay with you and say why.</li>
+<li>[ ] Make room is not offered before day 7.</li>
+<li>[ ] Let go: second question, last hops, gone.</li>
+<li>[ ] Stop the server during a claim, a gift and a breed: everything goes on when it is back, once.</li>
+<li>[ ] Give him to a second avatar: asleep until there is a home, and shy again.</li>
+<li>[ ] Region restart: he keeps his place.</li>
+</ul>
+<p><strong>4. Cost</strong></p>
+<ul>
+<li>[ ] Script time, memory and land impact of the adult: at rest, with somebody near, with a hat, while talking.</li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

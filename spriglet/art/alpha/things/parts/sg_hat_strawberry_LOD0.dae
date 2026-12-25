@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_hat_strawberry_f0_hat-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_hat_strawberry_f0_hat" name="sg_hat_strawberry_f0_hat"><instance_effect url="#sg_hat_strawberry_f0_hat-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_hat_strawberry-mesh" name="sg_hat_strawberry"><mesh>
+<source id="sg_hat_strawberry-positions"><float_array id="sg_hat_strawberry-positions-array" count="45">-0.118164 -0.12382 -0.071349137 -0.118164 -0.12282 -0.071349137 -0.117164 -0.12382 -0.071349137 -0.116264 0.002272745 -0.051334217 -0.066110902 0.002272745 0.02421022 0.002279686 -0.115909972 -0.051334217 0.002279686 -0.065909592 0.02421022 0.002279686 0.002272745 0.06906473 0.002279686 0.065909592 0.02421022 0.002279686 0.115909972 -0.051334217 0.066110902 0.002272745 0.02421022 0.116264 0.002272745 -0.051334217 0.117164 0.12382 0.071349137 0.118164 0.12282 0.071349137 0.118164 0.12382 0.071349137</float_array><technique_common><accessor source="#sg_hat_strawberry-positions-array" count="15" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_hat_strawberry-normals"><float_array id="sg_hat_strawberry-normals-array" count="30">-0.894427191 -0 0.447213595 -0.577350269 -0.577350269 0.577350269 -0.577350269 0.577350269 0.577350269 0 -0.894427191 0.447213595 0 0 -1 0 0 1 -0 0.894427191 0.447213595 0.577350269 -0.577350269 0.577350269 0.577350269 0.577350269 0.577350269 0.894427191 0 0.447213595</float_array><technique_common><accessor source="#sg_hat_strawberry-normals-array" count="10" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_hat_strawberry-map-0"><float_array id="sg_hat_strawberry-map-0-array" count="4">0 0 0.375 0.12109375</float_array><technique_common><accessor source="#sg_hat_strawberry-map-0-array" count="2" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_hat_strawberry-vertices"><input semantic="POSITION" source="#sg_hat_strawberry-positions"/></vertices>
+<triangles material="sg_hat_strawberry_f0_hat" count="14"><input semantic="VERTEX" source="#sg_hat_strawberry-vertices" offset="0"/><input semantic="NORMAL" source="#sg_hat_strawberry-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_hat_strawberry-map-0" offset="2" set="0"/><p>11 9 1 9 6 1 8 8 1 11 9 1 8 8 1 10 7 1 10 7 1 8 8 1 7 5 1 9 6 1 3 0 1 4 2 1 9 6 1 4 2 1 8 8 1 8 8 1 4 2 1 7 5 1 3 0 1 5 3 1 6 1 1 3 0 1 6 1 1 4 2 1 4 2 1 6 1 1 7 5 1 5 3 1 11 9 1 10 7 1 5 3 1 10 7 1 6 1 1 6 1 1 10 7 1 7 5 1 0 4 0 1 4 0 2 4 0 14 4 0 13 4 0 12 4 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_hat_strawberry" name="sg_hat_strawberry" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_hat_strawberry-mesh" name="sg_hat_strawberry"><bind_material><technique_common><instance_material symbol="sg_hat_strawberry_f0_hat" target="#sg_hat_strawberry_f0_hat"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

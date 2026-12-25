@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_spot_f0_grass-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_spot_f0_grass" name="sg_spot_f0_grass"><instance_effect url="#sg_spot_f0_grass-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_spot-mesh" name="sg_spot"><mesh>
+<source id="sg_spot-positions"><float_array id="sg_spot-positions-array" count="24">-0.409514128 -0.373315039 -0.204448391 -0.409514128 -0.373315039 0.204448391 -0.409514128 0.373315039 -0.204448391 -0.409514128 0.373315039 0.204448391 0.409514128 -0.373315039 -0.204448391 0.409514128 -0.373315039 0.204448391 0.409514128 0.373315039 -0.204448391 0.409514128 0.373315039 0.204448391</float_array><technique_common><accessor source="#sg_spot-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_spot-normals"><float_array id="sg_spot-normals-array" count="24">-0.658828466 0.361356411 0.659823156 -0.401111072 -0.440005448 -0.803433328 -0.319024628 0.699918722 -0.639012574 -0.234071487 -0.256768602 0.937699538 0.234071487 0.256768602 -0.937699538 0.319024628 -0.699918722 0.639012574 0.401111072 0.440005448 0.803433328 0.658828466 -0.361356411 -0.659823156</float_array><technique_common><accessor source="#sg_spot-normals-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_spot-map-0"><float_array id="sg_spot-map-0-array" count="2">0 0</float_array><technique_common><accessor source="#sg_spot-map-0-array" count="1" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_spot-vertices"><input semantic="POSITION" source="#sg_spot-positions"/></vertices>
+<triangles material="sg_spot_f0_grass" count="12"><input semantic="VERTEX" source="#sg_spot-vertices" offset="0"/><input semantic="NORMAL" source="#sg_spot-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_spot-map-0" offset="2" set="0"/><p>0 1 0 2 2 0 6 4 0 0 1 0 6 4 0 4 7 0 1 3 0 5 5 0 7 6 0 1 3 0 7 6 0 3 0 0 0 1 0 4 7 0 5 5 0 0 1 0 5 5 0 1 3 0 2 2 0 3 0 0 7 6 0 2 2 0 7 6 0 6 4 0 0 1 0 1 3 0 3 0 0 0 1 0 3 0 0 2 2 0 4 7 0 6 4 0 7 6 0 4 7 0 7 6 0 5 5 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_spot" name="sg_spot" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_spot-mesh" name="sg_spot"><bind_material><technique_common><instance_material symbol="sg_spot_f0_grass" target="#sg_spot_f0_grass"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

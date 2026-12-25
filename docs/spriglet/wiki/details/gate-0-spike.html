@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First test plan</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/gate-0-spike">
+<main>
+<article class="sheet">
+<h1>First test plan</h1>
+<p>The test of moving parts, never run. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#1-authorization-and-scope">1. Authorization and scope</a></li><li><a href="#2-roles">2. Roles</a></li><li><a href="#3-build-specification">3. Build specification</a></li><li><a href="#4-package-check-before-handoff">4. Package check before handoff</a></li><li><a href="#5-operator-steps">5. Operator steps</a></li><li><a href="#6-passfail-criteria">6. Pass/fail criteria</a></li><li><a href="#7-decision-rules">7. Decision rules</a></li><li><a href="#8-evidence-recording">8. Evidence recording</a></li><li><a href="#9-after-the-spike">9. After the spike</a></li><li><a href="#10-basis-for-the-expected-values">10. Basis for the expected values</a></li></ul></details>
+<p><small>Note “Spriglet Gate 0 Spike: Linked-Part Animation”, docs/spriglet/gate-0-spike.md</small></p>
+<p>Status: <strong>authorized, not yet run</strong></p>
+<p>This document defines the one test that closes Gate 0. It includes the changes made by decision D-011. The architecture is approved on paper: four linked, unrigged mesh parts and one resident LSL script. Gate 0 stays open until the measurements below are recorded and approved.</p>
+<h2 id="1-authorization-and-scope">1. Authorization and scope</h2>
+<p>The Gate 0 spike is authorized. It is the only exception to the rule that no production implementation begins before Gate 0 passes.</p>
+<ul>
+<li>The meshes and textures may be production candidates. Those that pass may be refined and reused (D-011).</li>
+<li>The scripts are test tools. The resident pet script is written separately after Gate 0, and it may reuse their code.</li>
+<li>Do not upload while the <a href="old-handoff.html">3D handoff note</a> says the files are on hold.</li>
+<li>Run the spike on the Second Life beta grid (Aditi) only.</li>
+<li>Build once. One revision is allowed after a failed or borderline result.</li>
+</ul>
+<p>Out of scope: finished accessories (three placeholders are included), backend, genetics, breeding, ownership, menus, sound, final textures, and every behavior other than idle, blink, and hop.</p>
+<h3 id="question-to-answer">Question to answer</h3>
+<p>Can four unrigged links and one script look alive enough to be Spriglet, at 2 land impact (LI), with twenty of them nearby?</p>
+<h3 id="animesh">Animesh</h3>
+<p>Animesh is rejected for the MVP. Test T2 is a control that checks the reason for the rejection: an expected fixed cost of about 15 LI before any triangles are counted. The decision reopens only if T2 contradicts that cost.</p>
+<h2 id="2-roles">2. Roles</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Assigned to</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-World Operator (required, human)</td>
+<td>The user, unless delegated</td>
+<td>Logs in, uploads, assembles, runs the tests, records results</td>
+</tr>
+<tr>
+<td>Product Owner</td>
+<td>The user</td>
+<td>Gives the charm verdict in T8</td>
+</tr>
+<tr>
+<td>3D Technical Art Lead</td>
+<td>Claude Code</td>
+<td>Builds the mesh files, blink texture, and control mesh</td>
+</tr>
+<tr>
+<td>LSL and Backend Systems Lead</td>
+<td>Claude Code</td>
+<td>Writes the creature script and the probe script</td>
+</tr>
+<tr>
+<td>Producer</td>
+<td>ChatGPT lead</td>
+<td>Reviews the evidence, grants or refuses waivers, closes Gate 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The operator must be a person, because the work needs a Second Life account. To delegate, the user names the delegate in the run header (section 8). A delegate uses their own account. Never share a login or paste credentials into a document or chat.</p>
+<h2 id="3-build-specification">3. Build specification</h2>
+<h3 id="31-shared-bounds">3.1 Shared bounds</h3>
+<p>All four links use the same bounding box, so they change level of detail (LOD) together and squash with one size value.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Axis</th>
+<th class="n">From</th>
+<th class="n">To</th>
+<th class="n">Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X (forward is +X)</td>
+<td class="n">-0.23 m</td>
+<td class="n">+0.17 m</td>
+<td class="n">0.40 m</td>
+</tr>
+<tr>
+<td>Y</td>
+<td class="n">-0.23 m</td>
+<td class="n">+0.23 m</td>
+<td class="n">0.46 m</td>
+</tr>
+<tr>
+<td>Z</td>
+<td class="n">0.00 m</td>
+<td class="n">0.45 m</td>
+<td class="n">0.45 m</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>D-011 set these sizes provisionally. The upload measurements may force one revision.</li>
+<li>The body stays 0.34 m high, centered between the feet at X = 0, Y = 0, Z = 0. D-011 makes it slightly wider than the earlier 0.36 m, and the 3D lead sets the exact width and depth.</li>
+<li>The extra space holds the crest, the mushroom cap, and the rain hood above, and the tail behind.</li>
+<li>Every mesh contains two 1 mm triangles, one at the lowest corner of the box and one at the opposite corner. They use the <code>bounds</code> material and are always transparent in-world.</li>
+<li><strong>Every LOD file and the physics file must have exactly these bounds.</strong> The uploader fits each LOD to its own bounding box, so a mismatched file is stretched.</li>
+<li>The pivot of every link is the center of the box: X = -0.03 m, Y = 0, Z = 0.225 m. Scripts must compensate for this when the body squashes or tilts.</li>
+</ul>
+<h3 id="32-links-and-material-faces">3.2 Links and material faces</h3>
+<p>The uploader numbers faces by sorting material names alphabetically. Use these names exactly.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Link name</th>
+<th>Face 0</th>
+<th>Face 1</th>
+<th>Face 2</th>
+<th>Face 3</th>
+<th>Faces 4, 5, 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spriglet_body</code> (root)</td>
+<td><code>f0_body</code></td>
+<td><code>f1_bounds</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>spriglet_eyes</code></td>
+<td><code>f0_round</code></td>
+<td><code>f1_oval</code></td>
+<td><code>f2_teardrop</code></td>
+<td><code>f3_bounds</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>spriglet_crest</code></td>
+<td><code>f0_petal</code></td>
+<td><code>f1_scallop</code></td>
+<td><code>f2_twinleaf</code></td>
+<td><code>f3_bounds</code></td>
+<td><code>f4_mushroomcap</code>, <code>f5_rainhood</code>, <code>f6_flowercrown</code></td>
+</tr>
+<tr>
+<td><code>spriglet_tail</code></td>
+<td><code>f0_leaf</code></td>
+<td><code>f1_heartleaf</code></td>
+<td><code>f2_sprout</code></td>
+<td><code>f3_bounds</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The rest of this document calls these the <code>body</code>, <code>eyes</code>, <code>crest</code>, and <code>tail</code> meshes.</p>
+<ul>
+<li>Belly, forelegs, and feet are part of <code>body</code>.</li>
+<li>Each eye face contains both the left and the right eye.</li>
+<li>Faces 4 to 6 are low-detail accessory placeholders, so that T1 measures the cost of the finished product. The script shows one crest or one accessory, never both.</li>
+<li><a href="../../../../spriglet/contracts/asset-manifest.v1.json">asset-manifest.v1.json</a> holds the same names, numbers, and sizes for the tools and scripts.</li>
+<li><strong>Every LOD file must contain every material of its mesh, with at least one triangle each.</strong> If a lower LOD drops a material, the face numbers can shift.</li>
+<li>Embed each eye, crest, and tail shape at least 10 mm into the body, so squash never opens a gap.</li>
+<li>Do not use rigging or skin weights, except in the control mesh. Do not use glTF/PBR materials, because <code>llSetLinkAlpha</code> has no visible effect on PBR faces.</li>
+</ul>
+<h3 id="33-triangle-budget">3.3 Triangle budget</h3>
+<p>Counts are maximums per mesh and include all hidden variants. Add two <code>bounds</code> triangles per mesh per LOD.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mesh</th>
+<th class="n">High</th>
+<th class="n">Medium</th>
+<th class="n">Low</th>
+<th class="n">Lowest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code></td>
+<td class="n">3,000</td>
+<td class="n">1,200</td>
+<td class="n">300</td>
+<td class="n">32</td>
+</tr>
+<tr>
+<td><code>eyes</code> (three variants)</td>
+<td class="n">1,200</td>
+<td class="n">450</td>
+<td class="n">120</td>
+<td class="n">6</td>
+</tr>
+<tr>
+<td><code>crest</code> (three variants)</td>
+<td class="n">1,200</td>
+<td class="n">450</td>
+<td class="n">120</td>
+<td class="n">6</td>
+</tr>
+<tr>
+<td><code>tail</code> (three variants)</td>
+<td class="n">1,200</td>
+<td class="n">450</td>
+<td class="n">120</td>
+<td class="n">6</td>
+</tr>
+<tr>
+<td>Three accessories, in <code>crest</code></td>
+<td class="n">900</td>
+<td class="n">300</td>
+<td class="n">90</td>
+<td class="n">12</td>
+</tr>
+<tr>
+<td>Total with bounds</td>
+<td class="n">7,508</td>
+<td class="n">2,858</td>
+<td class="n">758</td>
+<td class="n">70</td>
+</tr>
+</tbody>
+</table></div>
+<p>The accessory row is the 3D lead's working limit.</p>
+<p><strong>Cost risk:</strong> the 3D lead estimates a download weight of about 3.6 for the current draft, of which the accessories are about 1.4. That rounds to 4 LI, which fails T1. The 3D handoff note has the latest estimate, and T1 replaces it with a measurement.</p>
+<h3 id="34-files">3.4 Files</h3>
+<p>Export Collada DAE, one mesh per file, at real scale.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mesh</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>body</code></td>
+<td><code>spriglet_g0_body_high.dae</code>, <code>_medium.dae</code>, <code>_low.dae</code>, <code>_lowest.dae</code>, <code>_physics.dae</code></td>
+</tr>
+<tr>
+<td><code>eyes</code></td>
+<td><code>spriglet_g0_eyes_high.dae</code>, <code>_medium.dae</code>, <code>_low.dae</code>, <code>_lowest.dae</code></td>
+</tr>
+<tr>
+<td><code>crest</code></td>
+<td><code>spriglet_g0_crest_high.dae</code>, <code>_medium.dae</code>, <code>_low.dae</code>, <code>_lowest.dae</code></td>
+</tr>
+<tr>
+<td><code>tail</code></td>
+<td><code>spriglet_g0_tail_high.dae</code>, <code>_medium.dae</code>, <code>_low.dae</code>, <code>_lowest.dae</code></td>
+</tr>
+<tr>
+<td>Control</td>
+<td><code>spriglet_g0_control_high.dae</code>, <code>_medium.dae</code>, <code>_low.dae</code>, <code>_lowest.dae</code></td>
+</tr>
+<tr>
+<td>Blink texture</td>
+<td><code>spriglet_g0_blink.png</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The viewer matches LODs by the mesh object's name inside the file, using its own suffixes. Name the objects as follows:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File suffix</th>
+<th>Object name inside the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_high</code></td>
+<td><code>spriglet_g0_body</code></td>
+</tr>
+<tr>
+<td><code>_medium</code></td>
+<td><code>spriglet_g0_body_LOD2</code></td>
+</tr>
+<tr>
+<td><code>_low</code></td>
+<td><code>spriglet_g0_body_LOD1</code></td>
+</tr>
+<tr>
+<td><code>_lowest</code></td>
+<td><code>spriglet_g0_body_LOD0</code></td>
+</tr>
+<tr>
+<td><code>_physics</code></td>
+<td><code>spriglet_g0_body_PHYS</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Use the same pattern for the other meshes.</p>
+<ul>
+<li><strong>Physics:</strong> one 12-triangle box that fills the shared bounds.</li>
+<li><strong>Control:</strong> the same body geometry in all four LODs, weighted 100% to one joint named <code>mPelvis</code>.</li>
+<li><strong>Blink texture:</strong> 1024 x 512, 8 columns by 4 rows, 32 frames. Frames are numbered from 0 at the top left. Frames 12 and 31 show closed eyes and all others show open eyes. Each eye's UVs fill the whole 0-1 space.</li>
+<li><strong>Colors:</strong> use flat tints from the approved palette in <a href="visual-direction.html">visual-direction.md</a>. Textures do not affect LI.</li>
+</ul>
+<h3 id="35-creature-script">3.5 Creature script</h3>
+<p>One script, in the root link: <a href="../../../../spriglet/lsl/gate0/spriglet_g0_creature.lsl">spriglet_g0_creature.lsl</a>. Its <a href="old-gate0-scripts.html">notes</a> explain how to use it. It must behave as follows.</p>
+<ul>
+<li>Treat the root as the body. Find <code>spriglet_eyes</code>, <code>spriglet_crest</code>, and <code>spriglet_tail</code> by link name, never by link number.</li>
+<li>Accept commands from the owner only, on one private channel stated in the script header.</li>
+<li>Let a command start with an object name, such as <code>pet1 idle a</code>. Without a name, every creature obeys.</li>
+<li>Store the rest size (0.40, 0.46, 0.45) as a constant. Never read it from the object, which may be mid-squash.</li>
+<li>Keep the home position and rotation somewhere that survives a script reset, such as linkset data.</li>
+<li>On rez and on reset: stop keyframed motion, restore rest size on all links, stand upright, and resume idle. On rez, the rez position becomes home.</li>
+<li>Never move or resize a link while keyframed motion is running. Second Life does not allow it.</li>
+<li>Apply each squash pose in one batched call covering all four links.</li>
+<li>Count every scripted pose batch for the report.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>idle a</code> / <code>idle b</code></td>
+<td>Start that idle version</td>
+</tr>
+<tr>
+<td><code>hop</code></td>
+<td>One hop from where it stands</td>
+</tr>
+<tr>
+<td><code>hop 50</code></td>
+<td>Return home, then fifty hops, turning 180 degrees after each one, so the last hop ends at home</td>
+</tr>
+<tr>
+<td><code>hop loop</code></td>
+<td>Hop continuously, turning after each one, until <code>rest</code></td>
+</tr>
+<tr>
+<td><code>stress</code></td>
+<td>One hop every 10 seconds, turning after each one</td>
+</tr>
+<tr>
+<td><code>trait E C T</code></td>
+<td>Show eye, crest, and tail variants numbered 0-2</td>
+</tr>
+<tr>
+<td><code>accessory cap</code> / <code>hood</code> / <code>crown</code> / <code>none</code></td>
+<td>Show that accessory instead of the crest, or the crest again</td>
+</tr>
+<tr>
+<td><code>cycle</code></td>
+<td>Show all 27 combinations for 3 seconds each and announce each one</td>
+</tr>
+<tr>
+<td><code>rest</code></td>
+<td>Stop everything and return to the rest pose</td>
+</tr>
+<tr>
+<td><code>home</code></td>
+<td>After <code>rest</code>, make the current spot home. Use it after moving the creature by hand</td>
+</tr>
+<tr>
+<td><code>report</code></td>
+<td>Print pose batches, batches per second, hop count, last hop duration, largest landing error before correction, and current distance from home</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="36-motion-values">3.6 Motion values</h3>
+<p>Size values multiply the rest size. Every squash moves the root vertically so the feet stay on the floor: <code>vertical shift = 0.5 x 0.45 m x (Z size - 1)</code>.</p>
+<p><strong>Hop</strong> (forward 0.25 m, 0.10 m high, about 1 s)</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Size X, Y, Z</th>
+<th class="n">Root shift</th>
+<th class="n">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crouch</td>
+<td>1.06, 1.06, 0.90</td>
+<td class="n">-0.0225 m</td>
+<td class="n">0.15 s</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>1.00, 1.00, 1.00</td>
+<td class="n">0</td>
+<td class="n">Immediately before the arc</td>
+</tr>
+<tr>
+<td>Arc</td>
+<td>Rest size, keyframed</td>
+<td class="n">See below</td>
+<td class="n">4 x 7/45 s, plus 1/45 s so that its end is not cut off</td>
+</tr>
+<tr>
+<td>Landing squash</td>
+<td>1.08, 1.08, 0.86</td>
+<td class="n">-0.0315 m</td>
+<td class="n">0.10 s</td>
+</tr>
+<tr>
+<td>Overshoot</td>
+<td>0.98, 0.98, 1.04</td>
+<td class="n">+0.009 m</td>
+<td class="n">0.10 s</td>
+</tr>
+<tr>
+<td>Settle</td>
+<td>1.00, 1.00, 1.00</td>
+<td class="n">0</td>
+<td class="n">End</td>
+</tr>
+</tbody>
+</table></div>
+<p>Arc keyframes, each relative to the one before:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keyframe</th>
+<th class="n">Forward</th>
+<th class="n">Up</th>
+<th>Pitch change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td class="n">0.0625 m</td>
+<td class="n">+0.075 m</td>
+<td>8 degrees nose up</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="n">0.0625 m</td>
+<td class="n">+0.025 m</td>
+<td>8 degrees nose down</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">0.0625 m</td>
+<td class="n">-0.025 m</td>
+<td>8 degrees nose down</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">0.0625 m</td>
+<td class="n">-0.075 m</td>
+<td>8 degrees nose up</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keyframe positions use region axes, so rotate the forward step to match the creature's heading. When the arc ends, record the landing error, stop keyframed motion, set the exact landing position, and only then apply the landing squash.</p>
+<p><strong>Idle A: keyframed rock.</strong> A looping keyframed motion on the root with no repeating script timer. Eight keyframes of 28/45 s make a 4.98 s loop. The values below are totals from rest, and positive pitch is nose up. The script converts them to steps.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Keyframe</th>
+<th class="n">1</th>
+<th class="n">2</th>
+<th class="n">3</th>
+<th class="n">4</th>
+<th class="n">5</th>
+<th class="n">6</th>
+<th class="n">7</th>
+<th class="n">8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Height (mm)</td>
+<td class="n">0.44</td>
+<td class="n">1.50</td>
+<td class="n">2.56</td>
+<td class="n">3.00</td>
+<td class="n">2.56</td>
+<td class="n">1.50</td>
+<td class="n">0.44</td>
+<td class="n">0</td>
+</tr>
+<tr>
+<td>Pitch (degrees)</td>
+<td class="n">0.71</td>
+<td class="n">1.00</td>
+<td class="n">0.71</td>
+<td class="n">0</td>
+<td class="n">-0.71</td>
+<td class="n">-1.00</td>
+<td class="n">-0.71</td>
+<td class="n">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the motion is invisible, raise it once, to at most 6 mm and 2 degrees, by changing <code>ROCK</code> near the top of the creature script. Record the values used.</p>
+<p><strong>Idle B: breathing bursts.</strong> Every 6.0 s, apply five poses 0.2 s apart, with Z sizes 1.010, 1.020, 1.025, 1.012, and 1.000. X and Y change by half as much as Z.</p>
+<p><strong>Blink, both versions.</strong> One looping texture animation on the visible eye face: 8 x 4 frames at 4 frames per second. This gives two unevenly spaced blinks every 8 s. Restart it when the eye shape changes.</p>
+<h3 id="37-probe-script">3.7 Probe script</h3>
+<p>A separate prim holds <a href="../../../../spriglet/lsl/gate0/spriglet_g0_probe.lsl">spriglet_g0_probe.lsl</a>, so measuring never changes the creature's own cost. On command, it reads a creature by key, or by exact name within 20 m, with <code>llGetObjectDetails</code> and prints:</p>
+<ul>
+<li><code>OBJECT_PRIM_EQUIVALENCE</code> (land impact)</li>
+<li><code>OBJECT_STREAMING_COST</code> (download), <code>OBJECT_PHYSICS_COST</code>, and <code>OBJECT_SERVER_COST</code></li>
+<li><code>OBJECT_TOTAL_SCRIPT_COUNT</code></li>
+<li><code>OBJECT_SCRIPT_TIME</code>, converted from seconds to milliseconds</li>
+</ul>
+<p>Script time is reported to be an average over up to the last 30 minutes, so read it only after a 30-minute run.</p>
+<h2 id="4-package-check-before-handoff">4. Package check before handoff</h2>
+<p>The 3D and systems leads confirm every item before the operator starts.</p>
+<ul>
+<li>[ ] All 21 mesh files and the blink texture exist with the exact names in section 3.4.</li>
+<li>[ ] The 3D handoff note no longer says the files are on hold.</li>
+<li>[ ] Every LOD and physics file measures 0.40 x 0.46 x 0.45 m.</li>
+<li>[ ] Every LOD contains every material of its mesh.</li>
+<li>[ ] Triangle counts are within section 3.3 and listed in the handoff note.</li>
+<li>[x] Creature script and probe script are supplied as text files, plus an empty filler script for T1. They are in <code>spriglet/lsl/gate0/</code>.</li>
+<li>[x] The script notes state the command channel and how to use the probe.</li>
+<li>[ ] <code>REST_SIZE</code> in the creature script matches the final bounds.</li>
+</ul>
+<h2 id="5-operator-steps">5. Operator steps</h2>
+<p>Menu names are from the official Second Life viewer. Other viewers may differ.</p>
+<h3 id="a-prepare">A. Prepare</h3>
+<ol>
+<li>In Preferences &gt; Advanced, turn on <strong>Show Grid Selection at login</strong>.</li>
+<li>Accept the beta-grid mesh terms at <code>https://secondlife.aditi.lindenlab.com/my/account/ip/accept.php</code>. Payment information is not needed on the beta grid. Ignore the page that asks for it afterwards.</li>
+<li>Log in to <strong>Second Life Beta Test Grid (Aditi)</strong>. A first login may fail while the account syncs. Wait 15 seconds and try again.</li>
+<li>Go to a region where you can build and that has at least 100 LI free.</li>
+<li>Turn on the Advanced menu in the same Preferences tab, then turn on Advanced &gt; Show Develop Menu (Ctrl+Alt+Q).</li>
+<li>Open Advanced &gt; Performance Tools &gt; Statistics Bar (Ctrl+Shift+1). If time dilation is below 0.98 before you rez anything, use another region.</li>
+<li>Copy the run template from section 8 to <code>docs/spriglet/gate-0-evidence/run-01.md</code> and fill in the header.</li>
+</ol>
+<h3 id="b-upload">B. Upload</h3>
+<p>Repeat for <code>body</code>, <code>eyes</code>, <code>crest</code>, and <code>tail</code>.</p>
+<ol>
+<li>Choose Build &gt; Upload &gt; Model (Ctrl+Alt+U) and select the <code>_high</code> file.</li>
+<li>On <strong>Level of Detail</strong>, set Medium, Low, and Lowest to <strong>Load from file</strong> and choose the matching files. Do not use a Generate option or Use LoD above.</li>
+<li>On <strong>Physics</strong>, for <code>body</code> only, choose the <code>_physics</code> file. Skip Analyze and Simplify.</li>
+<li>On <strong>Upload options</strong>, leave the scale at 1.0. Turn off textures, skin weight, and joint positions.</li>
+<li>Check that the dimensions read 0.400 x 0.460 x 0.450. If they don't, stop and return the files to the 3D lead.</li>
+<li>Click <strong>Calculate weights &amp; fee</strong>. Record land impact, the three weights, and the High, Medium, Low, and Lowest download breakdown.</li>
+<li>Click <strong>Upload</strong>. If the viewer reports mismatched materials, stop and return the files.</li>
+</ol>
+<p>Upload <code>spriglet_g0_control</code> the same way, but turn <strong>Include skin weight</strong> on. Then upload the blink texture.</p>
+<h3 id="c-assemble">C. Assemble</h3>
+<ol>
+<li>Rez the four meshes. Rename them <code>spriglet_body</code>, <code>spriglet_eyes</code>, <code>spriglet_crest</code>, and <code>spriglet_tail</code>.</li>
+<li>Give all four the same position and zero rotation. They share bounds, so no other alignment is needed.</li>
+<li>Select the eyes, crest, and tail, then select the body last. Choose Build &gt; Link (Ctrl+L). The last one selected becomes the root.</li>
+<li>Turn on <strong>Edit linked</strong>. On the Features tab, set Physics Shape Type to <strong>Convex Hull</strong> for <code>body</code> and <strong>None</strong> for the other three.</li>
+<li>Use <strong>Select Face</strong> to confirm that the face numbers match section 3.2. Record any difference.</li>
+<li>Apply the blink texture to the three eye shapes.</li>
+<li>Take a copy into inventory named <code>spriglet_g0_unscripted</code>. T1 needs it.</li>
+<li>Add the creature script. It reports a missing link, a wrong number of faces, or a wrong physics shape. Fix anything it reports, then take a copy named <code>spriglet_g0_master</code>.</li>
+<li>Rez a plain box, name it <code>g0_probe</code>, and add the probe script.</li>
+</ol>
+<p>To move a creature by hand, send <code>rest</code>, move it, then send <code>home</code>.</p>
+<h3 id="d-run-the-tests">D. Run the tests</h3>
+<p>Run them in order. Stop if T1 fails.</p>
+<p><strong>T1. Cost</strong></p>
+<ol>
+<li>Rez <code>spriglet_g0_unscripted</code>. Record its LI and weights using <strong>More info</strong> in the build window, then with the probe. The two should agree.</li>
+<li>Add the creature script and record again. <strong>This one-script result is the pass/fail value.</strong></li>
+<li>Add one filler script and record, then add a second and record. Always add scripts; never delete them to go back, because the cost may not update correctly.</li>
+</ol>
+<p><strong>T2. Animesh control</strong></p>
+<ol>
+<li>Rez <code>spriglet_g0_control</code>. On the Features tab, turn on <strong>Animated Mesh</strong>.</li>
+<li>Record its LI and weights, then delete it. Do not animate it.</li>
+</ol>
+<p><strong>T3. Level of detail</strong></p>
+<ol>
+<li>Turn on Develop &gt; Render Metadata &gt; LOD Info.</li>
+<li>In Advanced &gt; Show Debug Settings, note the current value of <code>RenderVolumeLODFactor</code>, then set it to 1.125.</li>
+<li>View the creature from 1, 2, 5, 10, 20, and 25 m. Take a screenshot at each distance.</li>
+<li>Move away slowly. Record the distance at which each link changes level.</li>
+<li>Repeat with the factor at 2.0, then restore the original value.</li>
+</ol>
+<p>Expected change distances for the shared bounds, approximately:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th class="n">LOD factor</th>
+<th class="n">High to Medium</th>
+<th class="n">Medium to Low</th>
+<th class="n">Low to Lowest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">1.125</td>
+<td class="n">2.0 m</td>
+<td class="n">6.8 m</td>
+<td class="n">13.6 m</td>
+</tr>
+<tr>
+<td class="n">2.0</td>
+<td class="n">3.6 m</td>
+<td class="n">12.1 m</td>
+<td class="n">24.1 m</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>T4. Idle</strong></p>
+<ol>
+<li>Rez two fresh copies of <code>spriglet_g0_master</code>. Name them <code>pet1</code> and <code>pet2</code>.</li>
+<li>Send <code>pet1 idle a</code> and <code>pet2 idle b</code>.</li>
+<li>Leave both running, unselected, for 30 minutes.</li>
+<li>Run <code>report</code> and the probe on each. Record batches per second and script time.</li>
+<li>Record 20 seconds of video of each. Note which looks better.</li>
+</ol>
+<p><strong>T5. Hop</strong></p>
+<ol>
+<li>Send <code>hop</code>. Record the duration from <code>report</code> and film it from the side at 1 m.</li>
+<li>Send <code>hop 50</code>. Record the distance from home and the largest landing error before correction.</li>
+<li>Send <code>hop loop</code>, then interrupt it ten times. After each one, check that the creature returns to an upright rest pose at normal size.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Interruption</th>
+<th class="n">Times</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Script reset</td>
+<td class="n">4</td>
+<td>Build &gt; Scripts &gt; Reset Scripts during a hop</td>
+</tr>
+<tr>
+<td>Take and re-rez</td>
+<td class="n">3</td>
+<td>Take the object during a hop, then rez it</td>
+</tr>
+<tr>
+<td>Selection</td>
+<td class="n">3</td>
+<td>Open it in edit for 5 seconds during a hop, then close</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>T6. Traits</strong></p>
+<ol>
+<li>Stand 1 m away and send <code>cycle</code>. Film all 27 combinations.</li>
+<li>Record any gap, visible hidden variant, wrong face, or eye that stops blinking.</li>
+<li>Send <code>accessory cap</code>, <code>accessory hood</code>, and <code>accessory crown</code>. Record whether each one replaces the crest completely. They are placeholders, so do not judge their looks.</li>
+<li>Send <code>accessory none</code> and check that the crest returns.</li>
+</ol>
+<p><strong>T7. Twenty creatures</strong></p>
+<ol>
+<li>Clear the area. Turn off any frame-rate limit and vertical sync. Place the camera 8 m from the test area and don't move it during this test.</li>
+<li>Record 2 minutes with nothing rezzed: viewer FPS, time dilation, and Sim FPS.</li>
+<li>Rez 20 copies from inventory in a 5 x 4 grid, 1 m apart, and send the better idle from T4. Record 5 minutes.</li>
+<li>Send <code>stress</code>. Record another 5 minutes.</li>
+<li>Delete all the copies.</li>
+</ol>
+<p><strong>T8. Charm</strong></p>
+<ol>
+<li>Film one unedited 20-second clip: about 10 seconds of idle with a blink, then two hops.</li>
+<li>The Product Owner watches it beside <code>concept-sheet-v1.png</code> and answers in the run file: <strong>Does this feel like Spriglet? Yes or no, and why.</strong></li>
+</ol>
+<h2 id="6-passfail-criteria">6. Pass/fail criteria</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Measure</th>
+<th>Pass</th>
+<th>Borderline</th>
+<th>Fail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>LI with all variants and one script</td>
+<td>2 or less</td>
+<td>3, needs a Producer waiver</td>
+<td>4 or more</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Animesh control LI</td>
+<td>15 or more, rejection confirmed</td>
+<td>6-14, Producer decides</td>
+<td>5 or less, decision reopens</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Links change LOD together</td>
+<td>Within 0.5 m of each other</td>
+<td>More than 0.5 m apart, nothing disappears</td>
+<td>A part disappears before the body</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Readable as Spriglet at 10 m</td>
+<td>Yes, at both LOD factors</td>
+<td>None</td>
+<td>No</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Average idle script time per creature</td>
+<td>0.01 ms or less</td>
+<td>Up to 0.02 ms</td>
+<td>Over 0.02 ms</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Scripted pose batches at idle</td>
+<td>1 per second or less</td>
+<td>Up to 2 per second</td>
+<td>Over 2 per second</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Hop duration</td>
+<td>0.8-1.2 s</td>
+<td>None</td>
+<td>Outside that range</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Distance from home after 50 hops</td>
+<td>2 cm or less</td>
+<td>Up to 5 cm</td>
+<td>Over 5 cm</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Recovery to exact rest pose and size</td>
+<td>10 of 10</td>
+<td>None</td>
+<td>Any stuck pose</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Trait display at 1 m</td>
+<td>27 of 27 correct, no gaps</td>
+<td>None</td>
+<td>Any gap or wrong part</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Time dilation with 20 creatures</td>
+<td>0.98 or more</td>
+<td>0.95-0.98</td>
+<td>Below 0.95</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Viewer FPS loss from the empty baseline</td>
+<td>10% or less</td>
+<td>Up to 20%</td>
+<td>Over 20%</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Product Owner charm verdict</td>
+<td>Approved</td>
+<td>None</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table></div>
+<p>For T4, only the chosen idle version needs to pass. The LI limits come from <a href="product-requirements.html">product-requirements.md</a>. The other limits are Gate 0 working values. Only the Producer may change them, and only before the run they apply to.</p>
+<h2 id="7-decision-rules">7. Decision rules</h2>
+<ol>
+<li><strong>Everything passes:</strong> the Producer closes Gate 0 and the four-link, one-script architecture is frozen.</li>
+<li><strong>T1 is 3 LI:</strong> check which weight is highest.
+<ul>
+<li>If it is download, reduce the Lowest LOD of <code>body</code>, re-upload, and retest.</li>
+<li>If it is server, geometry changes won't help. Go straight to the Producer.</li>
+<li>If it is still 3, the Producer may grant a waiver based on visible quality.</li>
+</ul>
+</li>
+<li><strong>T1 is 4 LI or more:</strong> stop. Revise once and restart from T1. A second failure means the architecture has failed.</li>
+<li><strong>T2 is below 15 LI:</strong> the expected cost is contradicted. Record it and send it to the Producer before any further architecture work. At 5 LI or less, the Animesh decision reopens.</li>
+<li><strong>Any other borderline or failed result:</strong> make one fix, then retest that measure plus T1. If it is still borderline, the Producer decides. If it still fails, Gate 0 fails.</li>
+<li><strong>Only T8 fails:</strong> make one revision, which may add a fifth link such as the forelegs. It needs an LI waiver and may not exceed 3 LI. If T8 fails again, the Product Owner chooses between accepting simpler motion and moving to Animesh at its measured cost.</li>
+<li><strong>The region is unhealthy during a test:</strong> the run is invalid, not failed. Repeat it in another region.</li>
+</ol>
+<p>All fixes share the one revision allowed in section 1. Claude agents may analyze results and recommend. They may not approve this gate.</p>
+<h2 id="8-evidence-recording">8. Evidence recording</h2>
+<p>The operator creates <code>docs/spriglet/gate-0-evidence/</code> with one results file per run (<code>run-01.md</code>, then <code>run-02.md</code> for the revision) and these captures:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>run-01-upload-body.png</code> (also <code>eyes</code>, <code>crest</code>, <code>tail</code>, <code>control</code>)</td>
+<td>Upload window with weights and breakdown</td>
+</tr>
+<tr>
+<td><code>run-01-t1-cost.png</code></td>
+<td>More info window with one script</td>
+</tr>
+<tr>
+<td><code>run-01-t2-control.png</code></td>
+<td>More info window for the control</td>
+</tr>
+<tr>
+<td><code>run-01-t3-lod-1125-10m.png</code> (one per factor and distance)</td>
+<td>LOD at that distance</td>
+</tr>
+<tr>
+<td><code>run-01-t4-idle-a.mp4</code>, <code>run-01-t4-idle-b.mp4</code></td>
+<td>Idle versions</td>
+</tr>
+<tr>
+<td><code>run-01-t5-hop.mp4</code></td>
+<td>Side view of one hop</td>
+</tr>
+<tr>
+<td><code>run-01-t6-traits.mp4</code></td>
+<td>All 27 combinations</td>
+</tr>
+<tr>
+<td><code>run-01-t7-stats.png</code></td>
+<td>Statistics Bar with 20 creatures hopping</td>
+</tr>
+<tr>
+<td><code>run-01-t8-charm.mp4</code></td>
+<td>Unedited charm clip</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Write down what the viewer shows, including failures. Do not round, estimate, or fill in a missing value. Write &quot;not measured&quot; and say why.</li>
+<li>Before saving, crop out balances, private messages, and other residents' names.</li>
+<li>Never edit a finished run file. Record corrections and retests in a new one.</li>
+<li>If a video is too large to keep here, store it elsewhere and put its location in the run file.</li>
+</ul>
+<h3 id="run-template">Run template</h3>
+<pre><code class="language-markdown"># Gate 0 run 01
+
+- Date and time:
+- Operator:
+- Delegated by the user? (yes/no, name, date):
+- Grid and region:
+- Viewer name and version:
+- Graphics preset, graphics card, window size:
+- Asset package version:
+- Creature script version / probe script version:
+
+## Upload
+
+| Mesh | LI | Download | Physics | Server | High | Medium | Low | Lowest |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| body | | | | | | | | |
+| eyes | | | | | | | | |
+| crest | | | | | | | | |
+| tail | | | | | | | | |
+| control | | | | | | | | |
+
+Face numbers match section 3.2? (yes/no, differences):
+
+## T1 and T2
+
+| Object | Scripts | LI | Download | Physics | Server | Probe agrees? |
+| --- | --- | --- | --- | --- | --- | --- |
+| Creature | 0 | | | | | |
+| Creature | 1 | | | | | |
+| Creature | 2 | | | | | |
+| Creature | 3 | | | | | |
+| Animesh control | 0 | | | | | |
+
+## T3
+
+| LOD factor | Change | body | eyes | crest | tail |
+| --- | --- | --- | --- | --- | --- |
+| 1.125 | High to Medium | | | | |
+| 1.125 | Medium to Low | | | | |
+| 1.125 | Low to Lowest | | | | |
+| 2.0 | High to Medium | | | | |
+| 2.0 | Medium to Low | | | | |
+| 2.0 | Low to Lowest | | | | |
+
+Readable at 10 m, factor 1.125 / 2.0:
+
+## T4
+
+| Idle | Minutes | Batches per second | Script time (ms) | Notes |
+| --- | --- | --- | --- | --- |
+| A | | | | |
+| B | | | | |
+
+Rock height and pitch used:
+Chosen idle and reason:
+
+## T5
+
+- Hop duration (s):
+- Distance from home after 50 hops (cm):
+- Largest landing error before correction (cm):
+- Script resets recovered (of 4):
+- Take and re-rez recovered (of 3):
+- Selections recovered (of 3):
+
+## T6
+
+- Correct combinations (of 27):
+- Correct accessories (of 3):
+- Problems seen:
+
+## T7
+
+| State | Viewer FPS | Time dilation | Sim FPS |
+| --- | --- | --- | --- |
+| Empty | | | |
+| 20 idle | | | |
+| 20 hopping | | | |
+
+## T8
+
+- Does this feel like Spriglet? (yes/no):
+- Why:
+- Product Owner and date:
+
+## Result
+
+| Test | Pass / borderline / fail | Note |
+| --- | --- | --- |
+| T1 | | |
+| T2 | | |
+| T3 | | |
+| T4 | | |
+| T5 | | |
+| T6 | | |
+| T7 | | |
+| T8 | | |
+
+- Problems or departures from the steps:
+</code></pre>
+<h2 id="9-after-the-spike">9. After the spike</h2>
+<ol>
+<li>Delete the test objects from the region.</li>
+<li>The 3D and systems leads write a short recommendation in <code>run-01-review.md</code>. They do not change the operator's results.</li>
+<li>The Producer records the Gate 0 decision in <a href="decision-log.html">decision-log.md</a>.</li>
+<li>Keep the evidence. Meshes and textures that pass may be refined and reused (D-011). Beta-grid assets do not transfer to the main grid, so upload them again there.</li>
+</ol>
+<h2 id="10-basis-for-the-expected-values">10. Basis for the expected values</h2>
+<p>None of these values has been measured in-world. The simulator's numbers replace them.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Expectation</th>
+<th>Source</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Animesh costs 15 LI plus 1.5 per 1,000 charged triangles</td>
+<td><a href="https://github.com/secondlife/viewer/blob/develop/indra/newview/llmeshrepository.h">Second Life viewer source</a></td>
+<td>High; T2 confirms it</td>
+</tr>
+<tr>
+<td>Links cannot be moved by script during keyframed motion</td>
+<td><a href="https://create.secondlife.com/script/lsl-reference/functions/llsetkeyframedmotion/">llSetKeyframedMotion reference</a></td>
+<td>High</td>
+</tr>
+<tr>
+<td>LODs are fitted to their own bounds; faces sort by material name</td>
+<td><a href="https://github.com/secondlife/viewer/blob/develop/indra/llprimitive/llmodel.cpp">Viewer upload source</a></td>
+<td>High</td>
+</tr>
+<tr>
+<td>Beta-grid upload needs no payment information</td>
+<td><a href="https://lindenlab.freshdesk.com/support/solutions/articles/31000156727-uploading-mesh-on-aditi">Linden Lab support</a></td>
+<td>High</td>
+</tr>
+<tr>
+<td>Server weight is 0.5 per link plus 0.25 per script, so 2.25 here</td>
+<td>Second Life wiki, read only through a search extract</td>
+<td>Medium; T1 checks it</td>
+</tr>
+<tr>
+<td>LI rounds to the nearest whole number</td>
+<td>Forum posts</td>
+<td>Low; T1 checks it</td>
+</tr>
+<tr>
+<td>Download weight of about 3.6, including 1.4 for accessories</td>
+<td>The 3D lead's calculation on the current draft files</td>
+<td>Low; T1 replaces it</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

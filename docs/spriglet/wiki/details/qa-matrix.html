@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test list, version 1</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/qa-matrix">
+<main>
+<article class="sheet">
+<h1>Test list, version 1</h1>
+<p>What has to pass before a release. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#gate-0-animation-architecture">Gate 0: animation architecture</a></li><li><a href="#gate-1-product-rules">Gate 1: product rules</a></li><li><a href="#gate-2-contracts">Gate 2: contracts</a></li><li><a href="#gate-3-vertical-slice">Gate 3: vertical slice</a></li><li><a href="#gate-4-content">Gate 4: content</a></li><li><a href="#gate-5-release">Gate 5: release</a></li><li><a href="#automatic-release-blockers">Automatic release blockers</a></li><li><a href="#what-to-measure-after-launch">What to measure after launch</a></li></ul></details>
+<p><small>Note “Spriglet genetics, economy and QA release matrix”, docs/spriglet/genetics/QA-RELEASE-MATRIX.md</small></p>
+<p>Release approval belongs to the ChatGPT Producer. This matrix is evidence and a recommendation only.</p>
+<p><strong>Current recommendation:</strong> the genetics and economy part of Gate 2 is complete under decision D-009. Gate 2 as a whole still needs a final asset manifest, which depends on Gate 0. The build isn't ready for release.</p>
+<p><strong>Status meanings</strong></p>
+<ul>
+<li><strong>Passed here:</strong> an automated test in this package passes. It proves the rules and reference model, not the live service or anything in Second Life.</li>
+<li><strong>Passed in service tests:</strong> the Systems lead's automated tests pass over HTTP on an embedded database. That is not a live deployment, and nothing was tested in Second Life.</li>
+<li><strong>Approved:</strong> the Producer decided it in the decision log.</li>
+<li><strong>Missing:</strong> required, but not built yet.</li>
+<li><strong>Waiting:</strong> not tested yet. The owner needs to supply the evidence.</li>
+</ul>
+<h2 id="gate-0-animation-architecture">Gate 0: animation architecture</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Owner</th>
+<th>Evidence needed</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G0-1</td>
+<td>Land impact of the four-part body with its script is 2 or less</td>
+<td>3D</td>
+<td>Beta-grid measurement. The published server-weight formula gives 2.25, so this depends on rounding.</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G0-2</td>
+<td>One script can show each eye, crest and tail shape and hide the others</td>
+<td>3D and Systems</td>
+<td>Beta-grid recording</td>
+<td>Waiting</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gate-1-product-rules">Gate 1: product rules</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1-1</td>
+<td>The registry and dominance order match decision D-003</td>
+<td>Genetics</td>
+<td><code>registry.test.mjs</code></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G1-2</td>
+<td>The eligibility rules match decisions D-004 and D-005</td>
+<td>Genetics</td>
+<td><code>breeding.test.mjs</code>, ELG-01 to ELG-16</td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G1-3</td>
+<td>The nine operational details and the meaning of the ceiling are settled</td>
+<td>Producer</td>
+<td>D-009</td>
+<td>Approved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gate-2-contracts">Gate 2: contracts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Owner</th>
+<th>Evidence</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G2-1</td>
+<td>All 48 allele pairs show the right allele</td>
+<td>Genetics</td>
+<td><code>genetics.test.mjs</code></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-2</td>
+<td>All 228 single-gene crosses are correct</td>
+<td>Genetics</td>
+<td><code>genetics.test.mjs</code></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-3</td>
+<td>Genes are independent across all 4,096 draws</td>
+<td>Genetics</td>
+<td><code>genetics.test.mjs</code></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-4</td>
+<td>A ruleset with mutations on is refused</td>
+<td>Genetics</td>
+<td><code>registry.test.mjs</code></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-5</td>
+<td>The service's contract and fixture copies match this package</td>
+<td>Genetics and Systems</td>
+<td><code>report.test.mjs</code></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-6</td>
+<td>Breed caps 2-6 and waits of 3-14 days are simulated, with the worst case reported</td>
+<td>Genetics</td>
+<td><a href="simulation-report.html">Simulation report</a></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-7</td>
+<td>The median population stays within 10x by generation 10 at the approved cap of 3</td>
+<td>Genetics</td>
+<td><a href="simulation-report.html">Simulation report</a>: 3.8x, or about 4.1x with the largest later founder release</td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-8</td>
+<td>Final cap, maturity, cooldown and founder plan are approved</td>
+<td>Producer</td>
+<td>D-009</td>
+<td>Approved</td>
+</tr>
+<tr>
+<td>G2-9</td>
+<td>The 600 launch founders carry exactly even allele copies</td>
+<td>Genetics</td>
+<td><code>simulator.test.mjs</code></td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G2-10</td>
+<td>Every allele has a face or texture rule in the asset manifest</td>
+<td>3D and Systems</td>
+<td><code>spriglet/test/contracts.test.ts</code></td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G2-11</td>
+<td>The asset manifest is final, with every asset ID filled in</td>
+<td>3D and Systems</td>
+<td><code>npm run check:release</code> in <code>spriglet/</code></td>
+<td>Waiting</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gate-3-vertical-slice">Gate 3: vertical slice</h2>
+<p>The reference model and the service run the same fixtures. Gate 3 also needs them to pass on a deployed service with a real Spriglet.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Fixtures</th>
+<th>Reference model</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G3-1</td>
+<td>A repeated request returns the same child</td>
+<td>TXN-01</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-2</td>
+<td>Truly simultaneous requests for one parent give one birth</td>
+<td>TXN-02</td>
+<td>One after another only</td>
+<td>Waiting: the six real-server concurrency tests were skipped</td>
+</tr>
+<tr>
+<td>G3-3</td>
+<td>A lost reply or script reset never creates a second child</td>
+<td>TXN-03</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-4</td>
+<td>Transfers before and after the birth give the right owner</td>
+<td>TXN-04, TXN-05</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-5</td>
+<td>A suspected duplicate can't breed</td>
+<td>TXN-06</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-6</td>
+<td>A region rollback can't repeat a birth</td>
+<td>TXN-07</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-7</td>
+<td>An outage costs nothing, and waits keep running</td>
+<td>TXN-08, TXN-09</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-8</td>
+<td>A failure before the save changes nothing</td>
+<td>TXN-10</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-9</td>
+<td>A request ID can't be reused for another pair</td>
+<td>TXN-11</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-10</td>
+<td>Maturity and the breed cap are enforced</td>
+<td>TXN-12, TXN-13</td>
+<td>Passed here</td>
+<td>Passed in service tests</td>
+</tr>
+<tr>
+<td>G3-11</td>
+<td>Production draws use a cryptographic generator and are fair over 100,000 births</td>
+<td>None</td>
+<td>Seeded generator only</td>
+<td>One-off check passed: within 0.5 points of 50%. Not automated.</td>
+</tr>
+<tr>
+<td>G3-12</td>
+<td>The traits shown in-world match the stored genotype after a rez and a script reset</td>
+<td>None</td>
+<td>Not applicable</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G3-13</td>
+<td>The service refuses founders beyond the launch batch of 600 and the later-release limits</td>
+<td>None</td>
+<td>Not covered</td>
+<td><strong>Missing</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gate-4-content">Gate 4: content</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Owner</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G4-1</td>
+<td>All 16 color and pattern bodies, 12 eye combinations, 3 crests and 3 tails look right</td>
+<td>3D</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G4-2</td>
+<td>Every pair of traits appears together in at least one checked animal</td>
+<td>3D and QA</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G4-3</td>
+<td>Look-alike traits can be told apart at normal distance: spots and freckles, cocoa and midnight eyes</td>
+<td>3D and QA</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G4-4</td>
+<td>Accessories don't clip through any crest or tail in the eight animations</td>
+<td>3D and QA</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G4-5</td>
+<td>Adding or removing an accessory never changes the stored genotype</td>
+<td>Systems and QA</td>
+<td>Waiting</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gate-5-release">Gate 5: release</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Owner</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G5-1</td>
+<td>Every test in this package and in the service passes on the release build</td>
+<td>QA</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G5-2</td>
+<td>The release build has mutations off and uses the approved ruleset version</td>
+<td>QA</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G5-3</td>
+<td>The simulation has been rerun with the final numbers and founder plan</td>
+<td>Genetics</td>
+<td>Passed here</td>
+</tr>
+<tr>
+<td>G5-4</td>
+<td>No critical defect is open</td>
+<td>QA</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>G5-5</td>
+<td>The Producer has signed off</td>
+<td>Producer</td>
+<td>Waiting</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="automatic-release-blockers">Automatic release blockers</h2>
+<p>Any one of these stops the release (D-007):</p>
+<ul>
+<li>A duplicate birth</li>
+<li>A lost identity</li>
+<li>An unauthorized breeding</li>
+<li>Incorrect inheritance</li>
+<li>A shown trait that doesn't match the genotype</li>
+<li>Any mutation</li>
+</ul>
+<h2 id="what-to-measure-after-launch">What to measure after launch</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Why</th>
+<th>Act when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Share of lifetime breeds used, by birth month</td>
+<td>This is the simulation's biggest unknown</td>
+<td>It goes above 65%, the safe level for a cap of 3</td>
+</tr>
+<tr>
+<td>Total animals as a multiple of founders</td>
+<td>This is the release ceiling itself</td>
+<td>It is on course to pass 10x by generation 10</td>
+</tr>
+<tr>
+<td>Copies of each allele in animals that can still breed</td>
+<td>A lost allele can't return without new founders</td>
+<td>Any allele falls below 5% of its gene</td>
+</tr>
+<tr>
+<td>Share of breedable animals held by the top 10 owners</td>
+<td>Shows supply concentrating</td>
+<td>The Producer sets the limit</td>
+</tr>
+<tr>
+<td>Refused breedings by code</td>
+<td>Shows confusing rules or abuse</td>
+<td>One code rises suddenly</td>
+</tr>
+<tr>
+<td>Animals frozen as duplicates</td>
+<td>Shows copying or rollback problems</td>
+<td>Any case</td>
+</tr>
+</tbody>
+</table></div>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,2295 @@
+{
+ "schema": "spriglet.motion/1",
+ "status": "Design proposal. Not played back in Second Life.",
+ "rest_size_m": [
+  0.44,
+  0.46,
+  0.45
+ ],
+ "pivot_m": [
+  -0.035,
+  0.0,
+  0.225
+ ],
+ "frame_s": 0.022222,
+ "clips": [
+  {
+   "name": "idle_breathe",
+   "loop": true,
+   "source": "gate-0-spike.md, idle A",
+   "eyes": "blink",
+   "segments": [
+    {
+     "type": "keyframed",
+     "keys": [
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00044
+       ],
+       "pitch": 0.71,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        -0.006196,
+        0.0,
+        0.999981
+       ]
+      },
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0015
+       ],
+       "pitch": 1.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        -0.008727,
+        0.0,
+        0.999962
+       ]
+      },
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00256
+       ],
+       "pitch": 0.71,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        -0.006196,
+        0.0,
+        0.999981
+       ]
+      },
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.003
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00256
+       ],
+       "pitch": -0.71,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.006196,
+        0.0,
+        0.999981
+       ]
+      },
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0015
+       ],
+       "pitch": -1.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.008727,
+        0.0,
+        0.999962
+       ]
+      },
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00044
+       ],
+       "pitch": -0.71,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.006196,
+        0.0,
+        0.999981
+       ]
+      },
+      {
+       "frames": 28,
+       "seconds": 0.62222,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Gate 0 chooses between this and idle_breathe_b.",
+   "duration_s": 4.978,
+   "scripted_pose_batches": 0,
+   "preview": [
+    {
+     "label": "key 1",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00044
+     ],
+     "rotation": [
+      0.0,
+      -0.006196,
+      0.0,
+      0.999981
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 3",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00256
+     ],
+     "rotation": [
+      0.0,
+      -0.006196,
+      0.0,
+      0.999981
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 5",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00256
+     ],
+     "rotation": [
+      0.0,
+      0.006196,
+      0.0,
+      0.999981
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 7",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00044
+     ],
+     "rotation": [
+      0.0,
+      0.006196,
+      0.0,
+      0.999981
+     ],
+     "eyes": "blink"
+    }
+   ]
+  },
+  {
+   "name": "idle_breathe_b",
+   "loop": true,
+   "source": "gate-0-spike.md, idle B",
+   "eyes": "blink",
+   "segments": [
+    {
+     "type": "poses",
+     "steps": [
+      {
+       "hold": 0.2,
+       "size": [
+        1.005,
+        1.005,
+        1.01
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00225
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.2,
+       "size": [
+        1.01,
+        1.01,
+        1.02
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0045
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.2,
+       "size": [
+        1.0125,
+        1.0125,
+        1.025
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00562
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.2,
+       "size": [
+        1.006,
+        1.006,
+        1.012
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0027
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 5.2,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Alternative to idle_breathe, not a ninth behavior.",
+   "duration_s": 6.0,
+   "scripted_pose_batches": 5,
+   "preview": [
+    {
+     "label": "pose 1",
+     "size": [
+      1.005,
+      1.005,
+      1.01
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00225
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "pose 3",
+     "size": [
+      1.0125,
+      1.0125,
+      1.025
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00562
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "pose 5",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    }
+   ]
+  },
+  {
+   "name": "idle_blink",
+   "loop": true,
+   "source": "gate-0-spike.md, blink",
+   "eyes": "blink",
+   "segments": [],
+   "note": "Texture animation only: 8 x 4 frames at 4 fps on the visible eye face. Frames 12 and 31 are closed.",
+   "duration_s": 8.0,
+   "scripted_pose_batches": 0,
+   "preview": [
+    {
+     "label": "frame 0",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "frame 12",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "closed"
+    }
+   ]
+  },
+  {
+   "name": "idle_look",
+   "loop": true,
+   "source": "proposal",
+   "eyes": "blink",
+   "segments": [
+    {
+     "type": "keyframed",
+     "keys": [
+      {
+       "frames": 30,
+       "seconds": 0.66667,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00377
+       ],
+       "pitch": 0.0,
+       "yaw": 16,
+       "roll": 1.5,
+       "rotation": [
+        0.012962,
+        0.001822,
+        0.139161,
+        0.990183
+       ]
+      },
+      {
+       "frames": 62,
+       "seconds": 1.37778,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00377
+       ],
+       "pitch": 0.0,
+       "yaw": 16,
+       "roll": 1.5,
+       "rotation": [
+        0.012962,
+        0.001822,
+        0.139161,
+        0.990183
+       ]
+      },
+      {
+       "frames": 44,
+       "seconds": 0.97778,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00378
+       ],
+       "pitch": 0.0,
+       "yaw": -13,
+       "roll": -1.5,
+       "rotation": [
+        -0.013005,
+        0.001482,
+        -0.113194,
+        0.993487
+       ]
+      },
+      {
+       "frames": 62,
+       "seconds": 1.37778,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00378
+       ],
+       "pitch": 0.0,
+       "yaw": -13,
+       "roll": -1.5,
+       "rotation": [
+        -0.013005,
+        0.001482,
+        -0.113194,
+        0.993487
+       ]
+      },
+      {
+       "frames": 30,
+       "seconds": 0.66667,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "frames": 45,
+       "seconds": 1.0,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Turns the whole body. Pauses carry the curiosity; keep them.",
+   "duration_s": 6.067,
+   "scripted_pose_batches": 0,
+   "preview": [
+    {
+     "label": "key 1",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00377
+     ],
+     "rotation": [
+      0.012962,
+      0.001822,
+      0.139161,
+      0.990183
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 3",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.00378
+     ],
+     "rotation": [
+      -0.013005,
+      0.001482,
+      -0.113194,
+      0.993487
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 5",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    }
+   ]
+  },
+  {
+   "name": "hop_forward",
+   "loop": false,
+   "source": "gate-0-spike.md, hop",
+   "eyes": "blink",
+   "segments": [
+    {
+     "type": "poses",
+     "steps": [
+      {
+       "hold": 0.15,
+       "size": [
+        1.06,
+        1.06,
+        0.9
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.0225
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.0,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "keyframed",
+     "keys": [
+      {
+       "frames": 7,
+       "seconds": 0.15556,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0625,
+        0.0,
+        0.075
+       ],
+       "pitch": 8,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        -0.069756,
+        0.0,
+        0.997564
+       ]
+      },
+      {
+       "frames": 7,
+       "seconds": 0.15556,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.125,
+        0.0,
+        0.1
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "frames": 7,
+       "seconds": 0.15556,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.1875,
+        0.0,
+        0.075
+       ],
+       "pitch": -8,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.069756,
+        0.0,
+        0.997564
+       ]
+      },
+      {
+       "frames": 7,
+       "seconds": 0.15556,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.25,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "poses",
+     "steps": [
+      {
+       "hold": 0.1,
+       "size": [
+        1.08,
+        1.08,
+        0.86
+       ],
+       "offset": [
+        0.25,
+        0.0,
+        -0.0315
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.1,
+       "size": [
+        0.98,
+        0.98,
+        1.04
+       ],
+       "offset": [
+        0.25,
+        0.0,
+        0.009
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.0,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.25,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The only behavior that travels. Its end position becomes the new rest position.",
+   "duration_s": 0.972,
+   "scripted_pose_batches": 5,
+   "preview": [
+    {
+     "label": "pose 1",
+     "size": [
+      1.06,
+      1.06,
+      0.9
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.0225
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 3",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0625,
+      0.0,
+      0.075
+     ],
+     "rotation": [
+      0.0,
+      -0.069756,
+      0.0,
+      0.997564
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 4",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.125,
+      0.0,
+      0.1
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 5",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.1875,
+      0.0,
+      0.075
+     ],
+     "rotation": [
+      0.0,
+      0.069756,
+      0.0,
+      0.997564
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "pose 7",
+     "size": [
+      1.08,
+      1.08,
+      0.86
+     ],
+     "offset": [
+      0.25,
+      0.0,
+      -0.0315
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    }
+   ]
+  },
+  {
+   "name": "eat",
+   "loop": false,
+   "source": "proposal",
+   "eyes": "blink",
+   "segments": [
+    {
+     "type": "poses",
+     "steps": [
+      {
+       "hold": 0.14,
+       "size": [
+        1.024,
+        1.024,
+        0.96
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.009
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.0,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "keyframed",
+     "keys": [
+      {
+       "frames": 20,
+       "seconds": 0.44444,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.012,
+        0.0,
+        0.02623
+       ],
+       "pitch": -11,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.095846,
+        0.0,
+        0.995396
+       ]
+      },
+      {
+       "frames": 11,
+       "seconds": 0.24444,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.008,
+        0.0,
+        0.01279
+       ],
+       "pitch": -5,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.043619,
+        0.0,
+        0.999048
+       ]
+      },
+      {
+       "frames": 11,
+       "seconds": 0.24444,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.012,
+        0.0,
+        0.02623
+       ],
+       "pitch": -11,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.095846,
+        0.0,
+        0.995396
+       ]
+      },
+      {
+       "frames": 11,
+       "seconds": 0.24444,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.008,
+        0.0,
+        0.01279
+       ],
+       "pitch": -5,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.043619,
+        0.0,
+        0.999048
+       ]
+      },
+      {
+       "frames": 11,
+       "seconds": 0.24444,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.012,
+        0.0,
+        0.02623
+       ],
+       "pitch": -11,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.095846,
+        0.0,
+        0.995396
+       ]
+      },
+      {
+       "frames": 22,
+       "seconds": 0.48889,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "poses",
+     "steps": [
+      {
+       "hold": 0.14,
+       "size": [
+        1.018,
+        1.018,
+        0.97
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.00675
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.12,
+       "size": [
+        0.9910000000000001,
+        0.9910000000000001,
+        1.015
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00337
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.0,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Three nibbles and a satisfied settle.",
+   "duration_s": 2.311,
+   "scripted_pose_batches": 5,
+   "preview": [
+    {
+     "label": "pose 1",
+     "size": [
+      1.024,
+      1.024,
+      0.96
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.009
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 3",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.012,
+      0.0,
+      0.02623
+     ],
+     "rotation": [
+      0.0,
+      0.095846,
+      0.0,
+      0.995396
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 4",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.008,
+      0.0,
+      0.01279
+     ],
+     "rotation": [
+      0.0,
+      0.043619,
+      0.0,
+      0.999048
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "pose 9",
+     "size": [
+      1.018,
+      1.018,
+      0.97
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.00675
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    }
+   ]
+  },
+  {
+   "name": "sleep",
+   "loop": true,
+   "source": "proposal",
+   "eyes": "closed",
+   "segments": [
+    {
+     "type": "keyframed",
+     "keys": [
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01531
+       ],
+       "pitch": 0.568,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        -0.004957,
+        0.0,
+        0.999988
+       ]
+      },
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01425
+       ],
+       "pitch": 0.8,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        -0.006981,
+        0.0,
+        0.999976
+       ]
+      },
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01319
+       ],
+       "pitch": 0.568,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        -0.004957,
+        0.0,
+        0.999988
+       ]
+      },
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01275
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01319
+       ],
+       "pitch": -0.568,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.004957,
+        0.0,
+        0.999988
+       ]
+      },
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01425
+       ],
+       "pitch": -0.8,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.006981,
+        0.0,
+        0.999976
+       ]
+      },
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01531
+       ],
+       "pitch": -0.568,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.004957,
+        0.0,
+        0.999988
+       ]
+      },
+      {
+       "frames": 35,
+       "seconds": 0.77778,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01575
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Enter with sizes 0.98, 0.955, 0.93 held 0.25 s each, set the eye texture to frame 12, then start the loop. Size stays constant while the loop runs. Leave with 0.955, 0.98, 1.0 and restart the blink.",
+   "duration_s": 6.222,
+   "scripted_pose_batches": 0,
+   "preview": [
+    {
+     "label": "key 1",
+     "size": [
+      1.042,
+      1.042,
+      0.93
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.01531
+     ],
+     "rotation": [
+      0.0,
+      -0.004957,
+      0.0,
+      0.999988
+     ],
+     "eyes": "closed"
+    },
+    {
+     "label": "key 4",
+     "size": [
+      1.042,
+      1.042,
+      0.93
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.01275
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "closed"
+    },
+    {
+     "label": "key 6",
+     "size": [
+      1.042,
+      1.042,
+      0.93
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.01425
+     ],
+     "rotation": [
+      0.0,
+      0.006981,
+      0.0,
+      0.999976
+     ],
+     "eyes": "closed"
+    }
+   ]
+  },
+  {
+   "name": "happy",
+   "loop": false,
+   "source": "proposal",
+   "eyes": "blink",
+   "segments": [
+    {
+     "type": "poses",
+     "steps": [
+      {
+       "hold": 0.12,
+       "size": [
+        1.042,
+        1.042,
+        0.93
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.01575
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.0,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "keyframed",
+     "keys": [
+      {
+       "frames": 9,
+       "seconds": 0.2,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.034
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 7,
+       "rotation": [
+        0.061049,
+        0.0,
+        0.0,
+        0.998135
+       ]
+      },
+      {
+       "frames": 9,
+       "seconds": 0.2,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "frames": 9,
+       "seconds": 0.2,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.034
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": -7,
+       "rotation": [
+        -0.061049,
+        0.0,
+        0.0,
+        0.998135
+       ]
+      },
+      {
+       "frames": 9,
+       "seconds": 0.2,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "frames": 9,
+       "seconds": 0.2,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.034
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 7,
+       "rotation": [
+        0.061049,
+        0.0,
+        0.0,
+        0.998135
+       ]
+      },
+      {
+       "frames": 9,
+       "seconds": 0.2,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    },
+    {
+     "type": "poses",
+     "steps": [
+      {
+       "hold": 0.12,
+       "size": [
+        1.048,
+        1.048,
+        0.92
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        -0.018
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.12,
+       "size": [
+        0.982,
+        0.982,
+        1.03
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.00675
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      },
+      {
+       "hold": 0.0,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Three small bounces that tip side to side.",
+   "duration_s": 1.56,
+   "scripted_pose_batches": 5,
+   "preview": [
+    {
+     "label": "pose 1",
+     "size": [
+      1.042,
+      1.042,
+      0.93
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.01575
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 3",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.034
+     ],
+     "rotation": [
+      0.061049,
+      0.0,
+      0.0,
+      0.998135
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 5",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.034
+     ],
+     "rotation": [
+      -0.061049,
+      0.0,
+      0.0,
+      0.998135
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "pose 9",
+     "size": [
+      1.048,
+      1.048,
+      0.92
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      -0.018
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    }
+   ]
+  },
+  {
+   "name": "breed_nuzzle",
+   "loop": false,
+   "source": "proposal",
+   "eyes": "blink",
+   "segments": [
+    {
+     "type": "keyframed",
+     "keys": [
+      {
+       "frames": 24,
+       "seconds": 0.53333,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.02,
+        0.0,
+        0.01514
+       ],
+       "pitch": -6,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.052336,
+        0.0,
+        0.99863
+       ]
+      },
+      {
+       "frames": 24,
+       "seconds": 0.53333,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.022,
+        0.0,
+        0.02568
+       ],
+       "pitch": -6,
+       "yaw": 4,
+       "roll": 5,
+       "rotation": [
+        0.041708,
+        0.053775,
+        0.032537,
+        0.997151
+       ]
+      },
+      {
+       "frames": 32,
+       "seconds": 0.71111,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.022,
+        0.0,
+        0.02568
+       ],
+       "pitch": -6,
+       "yaw": -4,
+       "roll": -5,
+       "rotation": [
+        -0.041708,
+        0.053775,
+        -0.032537,
+        0.997151
+       ]
+      },
+      {
+       "frames": 32,
+       "seconds": 0.71111,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.022,
+        0.0,
+        0.02568
+       ],
+       "pitch": -6,
+       "yaw": 4,
+       "roll": 5,
+       "rotation": [
+        0.041708,
+        0.053775,
+        0.032537,
+        0.997151
+       ]
+      },
+      {
+       "frames": 18,
+       "seconds": 0.4,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.02,
+        0.0,
+        0.01514
+       ],
+       "pitch": -6,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.052336,
+        0.0,
+        0.99863
+       ]
+      },
+      {
+       "frames": 26,
+       "seconds": 0.57778,
+       "size": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "offset": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "pitch": 0.0,
+       "yaw": 0.0,
+       "roll": 0.0,
+       "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Both partners face each other and start together, about 0.34 m apart centre to centre. Gentle lean and sway only.",
+   "duration_s": 3.467,
+   "scripted_pose_batches": 0,
+   "preview": [
+    {
+     "label": "key 1",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.02,
+      0.0,
+      0.01514
+     ],
+     "rotation": [
+      0.0,
+      0.052336,
+      0.0,
+      0.99863
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 2",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.022,
+      0.0,
+      0.02568
+     ],
+     "rotation": [
+      0.041708,
+      0.053775,
+      0.032537,
+      0.997151
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 3",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.022,
+      0.0,
+      0.02568
+     ],
+     "rotation": [
+      -0.041708,
+      0.053775,
+      -0.032537,
+      0.997151
+     ],
+     "eyes": "blink"
+    },
+    {
+     "label": "key 6",
+     "size": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "rotation": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "eyes": "blink"
+    }
+   ]
+  }
+ ]
+}

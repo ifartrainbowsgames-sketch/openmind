@@ -1,0 +1,18 @@
+{
+  "status": "Pre-alpha preview colors for registry 2.0.0-alpha.1. The first four body colors are the approved ones.",
+  "body": {
+    "lavender": {"main": "#a893cc", "top": "#b5a2d6", "low": "#d9b9c8", "back": "#8872b0", "mark": "#e6d6f2", "ink": "#4a356b"},
+    "bubblegum": {"main": "#ec8fb0", "top": "#f3a2be", "low": "#f7c0b8", "back": "#d3708f", "mark": "#ffdbe6", "ink": "#8a3355"},
+    "snow": {"main": "#e6e3dd", "top": "#f3f0ea", "low": "#efdcc9", "back": "#c4c9d2", "mark": "#a9bfd8", "ink": "#6b6a78"},
+    "midnight": {"main": "#4a4d78", "top": "#575b8a", "low": "#8a7aa0", "back": "#363a60", "mark": "#a9b4ea", "ink": "#1c1d3a"}
+  },
+  "belly": {"cream": ["#f6d2a0", "#fbdcae"], "peach": ["#f7b295", "#fcc6ac"], "mint": ["#b9dcb4", "#cfeac6"], "sky": ["#b2d3ea", "#cbe3f4"]},
+  "eyes": {
+    "ocean": {"main": "#25506f", "glow": "#4fa3cf"},
+    "rose": {"main": "#9a3a60", "glow": "#f084ad"},
+    "violet": {"main": "#52348a", "glow": "#a67fe8"},
+    "gold": {"main": "#a07a14", "glow": "#ffdc55"},
+    "rainbow": {"main": "#6a6a6a", "glow": "#d8d8d8"}
+  },
+  "glitter": {"none": "#e8f0ff", "gold": "#ffd45e", "pearl": "#fff2fb", "rainbow": "hue"}
+}

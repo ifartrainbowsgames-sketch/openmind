@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_door_f0_door-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_door_f0_door" name="sg_door_f0_door"><instance_effect url="#sg_door_f0_door-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_door-mesh" name="sg_door"><mesh>
+<source id="sg_door-positions"><float_array id="sg_door-positions-array" count="36">-0.1938906 -0.45494154 -0.220112745 -0.1938906 -0.45394154 -0.220112745 -0.1928906 -0.45494154 -0.220112745 -0.000703105 0.001751179 0.000413609 0.04167049 -0.103786015 0.190945314 0.045201623 -0.112580781 -0.182496828 0.13701108 -0.341244702 0.190945314 0.140542213 -0.350039469 -0.197739364 0.179384676 -0.446781897 0.000413609 0.1928906 0.45494154 0.220112745 0.1938906 0.45394154 0.220112745 0.1938906 0.45494154 0.220112745</float_array><technique_common><accessor source="#sg_door-positions-array" count="12" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_door-normals"><float_array id="sg_door-normals-array" count="6">0 0 -1 0 0 0</float_array><technique_common><accessor source="#sg_door-normals-array" count="2" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_door-map-0"><float_array id="sg_door-map-0-array" count="4">0 0 0.22265625 0.01171875</float_array><technique_common><accessor source="#sg_door-map-0-array" count="2" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_door-vertices"><input semantic="POSITION" source="#sg_door-positions"/></vertices>
+<triangles material="sg_door_f0_door" count="10"><input semantic="VERTEX" source="#sg_door-vertices" offset="0"/><input semantic="NORMAL" source="#sg_door-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_door-map-0" offset="2" set="0"/><p>3 1 1 4 1 1 6 1 1 3 1 1 6 1 1 8 1 1 3 1 1 8 1 1 7 1 1 3 1 1 7 1 1 5 1 1 3 1 1 6 1 1 4 1 1 3 1 1 8 1 1 6 1 1 3 1 1 7 1 1 8 1 1 3 1 1 5 1 1 7 1 1 0 0 0 1 0 0 2 0 0 11 0 0 10 0 0 9 0 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_door" name="sg_door" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_door-mesh" name="sg_door"><bind_material><technique_common><instance_material symbol="sg_door_f0_door" target="#sg_door_f0_door"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

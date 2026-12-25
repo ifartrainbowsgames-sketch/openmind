@@ -1,0 +1,87 @@
+{
+ "schema": "spriglet.art.faces/1",
+ "rule": "One face per link is opaque. All others, and every bounds face, stay transparent. An accessory replaces the crest.",
+ "bounds_size_m": [
+  0.44,
+  0.46,
+  0.45
+ ],
+ "pivot_m": [
+  -0.035,
+  0.0,
+  0.225
+ ],
+ "faces": {
+  "spriglet_body": [
+   "f0_body",
+   "f1_bounds"
+  ],
+  "spriglet_eyes": [
+   "f0_round",
+   "f1_oval",
+   "f2_teardrop",
+   "f3_bounds"
+  ],
+  "spriglet_crest": [
+   "f0_petal",
+   "f1_scallop",
+   "f2_twinleaf",
+   "f3_bounds",
+   "f4_mushroomcap",
+   "f5_rainhood",
+   "f6_flowercrown"
+  ],
+  "spriglet_tail": [
+   "f0_leaf",
+   "f1_heartleaf",
+   "f2_sprout",
+   "f3_bounds"
+  ]
+ },
+ "always_hidden": {
+  "spriglet_body": 1,
+  "spriglet_eyes": 3,
+  "spriglet_crest": 3,
+  "spriglet_tail": 3
+ },
+ "traits": {
+  "ES": {
+   "link": "spriglet_eyes",
+   "faces": {
+    "ES01": 0,
+    "ES02": 1,
+    "ES03": 2
+   }
+  },
+  "CR": {
+   "link": "spriglet_crest",
+   "faces": {
+    "CR01": 0,
+    "CR02": 1,
+    "CR03": 2
+   }
+  },
+  "TL": {
+   "link": "spriglet_tail",
+   "faces": {
+    "TL01": 0,
+    "TL02": 1,
+    "TL03": 2
+   }
+  }
+ },
+ "accessories": {
+  "mushroom-cap": {
+   "link": "spriglet_crest",
+   "face": 4
+  },
+  "rain-hood": {
+   "link": "spriglet_crest",
+   "face": 5
+  },
+  "flower-crown": {
+   "link": "spriglet_crest",
+   "face": 6
+  }
+ }
+}

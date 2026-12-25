@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First 3D plan</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/3d-production-spec">
+<main>
+<article class="sheet">
+<h1>First 3D plan</h1>
+<p>The model with four parts. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#product-goal">Product goal</a></li><li><a href="#visual-identity">Visual identity</a></li><li><a href="#in-world-scale">In-world scale</a></li><li><a href="#in-world-architecture">In-world architecture</a></li><li><a href="#mesh-structure">Mesh structure</a></li><li><a href="#geometry-budget">Geometry budget</a></li><li><a href="#materials-and-uvs">Materials and UVs</a></li><li><a href="#genetics-ready-trait-system">Genetics-ready trait system</a></li><li><a href="#skeleton">Skeleton</a></li><li><a href="#mvp-animation-set">MVP animation set</a></li><li><a href="#accessory-system">Accessory system</a></li><li><a href="#blender-delivery-setup">Blender delivery setup</a></li><li><a href="#acceptance-checklist">Acceptance checklist</a></li><li><a href="#production-sequence">Production sequence</a></li><li><a href="#deferred-until-after-mvp-validation">Deferred until after MVP validation</a></li></ul></details>
+<p><small>Note “Spriglet 3D Production Specification”, docs/spriglet/3d-production-spec.md</small></p>
+<p>Status: approved concept, MVP production target. The architecture is approved: four linked, unrigged mesh parts and one resident LSL script. In-world proof is pending in <a href="gate-0-spike.html">gate-0-spike.md</a>.</p>
+<h2 id="product-goal">Product goal</h2>
+<p>Spriglet is a small, round, breedable fantasy companion for Second Life. The production model must preserve the approved soft storybook silhouette while remaining lightweight, animation-friendly, and modular enough to express inherited traits without replacing the entire body mesh.</p>
+<p>The first release contains one species and one life stage (adult). Baby and egg stages may be added after the adult pipeline is proven in-world.</p>
+<h2 id="visual-identity">Visual identity</h2>
+<ul>
+<li>Squat pear-shaped body with a cream belly.</li>
+<li>Wide-set glossy eyes and a very small smiling mouth.</li>
+<li>Small folded forelegs and tiny webbed feet.</li>
+<li>Short back crest and leaf-shaped tail nub.</li>
+<li>Soft, hand-painted color transitions; no photoreal skin.</li>
+<li>Accessories sit over the base creature and never permanently alter it.</li>
+</ul>
+<p>Proportions, palette, and pattern intent are defined in <a href="visual-direction.html">visual-direction.md</a>.</p>
+<p>The attached references establish mood only. The production model must follow the original Spriglet concept and must not reproduce another artist's exact character, markings, or costumes.</p>
+<h2 id="in-world-scale">In-world scale</h2>
+<ul>
+<li>Adult height: 0.34 m without crest or accessory.</li>
+<li>Adult width: approximately 0.36 m.</li>
+<li>Adult depth: approximately 0.30 m.</li>
+<li>Authoring origin: centered between the feet at Z = 0. Second Life ignores this origin and pivots each mesh around the center of its bounding box, so scripts must keep the feet on the floor.</li>
+<li>Forward direction: local +X.</li>
+<li>Neutral pose: seated, facing forward, forelegs relaxed against the belly.</li>
+</ul>
+<p>Create and test at real Second Life scale. Do not compensate for scale during upload.</p>
+<h2 id="in-world-architecture">In-world architecture</h2>
+<ul>
+<li>One linked object made of exactly four unrigged mesh links.</li>
+<li>One resident LSL script in the root link.</li>
+<li>No Animesh, skeleton, or skin weights.</li>
+</ul>
+<p>Animesh carries an expected fixed cost of about 15 land impact, far above the MVP limit. The decision reopens only if the Gate 0 control test contradicts that cost.</p>
+<p>Each extra link or script adds land impact. Adding either one needs a Producer waiver.</p>
+<h2 id="mesh-structure">Mesh structure</h2>
+<p>Every variant is already in the object, because a script cannot change the shape of a mesh link. The script shows one variant per trait link and hides the others with transparency.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Contents</th>
+<th>Faces in order</th>
+<th>Genetic or swappable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spriglet_body</code> (root)</td>
+<td>Body, belly, forelegs, feet</td>
+<td>body, bounds</td>
+<td>Texture only</td>
+</tr>
+<tr>
+<td><code>spriglet_eyes</code></td>
+<td>Left and right eye together</td>
+<td>round, oval, teardrop, bounds</td>
+<td>Eye shape</td>
+</tr>
+<tr>
+<td><code>spriglet_crest</code></td>
+<td>Back crest</td>
+<td>petal, scallop, twin-leaf, bounds</td>
+<td>Crest shape; also holds accessories</td>
+</tr>
+<tr>
+<td><code>spriglet_tail</code></td>
+<td>Tail tip</td>
+<td>leaf, heart-leaf, sprout, bounds</td>
+<td>Tail shape</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules:</p>
+<ul>
+<li><strong>Shared bounds:</strong> all four links have the same bounding box in every LOD, set by two tiny triangles on an always-hidden <code>bounds</code> face. This makes the links change LOD together and squash with one size value.</li>
+<li><strong>Complete materials:</strong> every LOD of a mesh contains every material of that mesh. If one is missing, face numbers can shift.</li>
+<li><strong>Face order:</strong> the uploader sorts faces by material name. Prefix the names <code>f0_</code>, <code>f1_</code>, and so on, as shown in <a href="gate-0-spike.html">gate-0-spike.md</a>.</li>
+<li><strong>Overlap:</strong> eyes, crest, and tail sit at least 10 mm inside the body, so squash never opens a gap.</li>
+<li>The forelegs, feet, and head do not move separately from the body in the MVP.</li>
+</ul>
+<p>Keep the mouth and nostril details in the texture unless animation tests prove that geometry is necessary.</p>
+<h2 id="geometry-budget">Geometry budget</h2>
+<p>Targets apply to the complete naked adult and count every hidden eye, crest, and tail variant.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>LOD</th>
+<th class="n">Target triangles</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High</td>
+<td class="n">5,000-7,500</td>
+<td>Close view and product photography</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td class="n">2,000-3,000</td>
+<td>Normal nearby view</td>
+</tr>
+<tr>
+<td>Low</td>
+<td class="n">500-900</td>
+<td>Parcel-scale view</td>
+</tr>
+<tr>
+<td>Lowest</td>
+<td class="n">60 or fewer</td>
+<td>Distant silhouette</td>
+</tr>
+</tbody>
+</table></div>
+<p>Starting split per mesh, not counting the two <code>bounds</code> triangles in each LOD:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Mesh</th>
+<th class="n">High</th>
+<th class="n">Medium</th>
+<th class="n">Low</th>
+<th class="n">Lowest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spriglet_body</code></td>
+<td class="n">3,000</td>
+<td class="n">1,200</td>
+<td class="n">300</td>
+<td class="n">32</td>
+</tr>
+<tr>
+<td><code>spriglet_eyes</code></td>
+<td class="n">1,200</td>
+<td class="n">450</td>
+<td class="n">120</td>
+<td class="n">6</td>
+</tr>
+<tr>
+<td><code>spriglet_crest</code></td>
+<td class="n">1,200</td>
+<td class="n">450</td>
+<td class="n">120</td>
+<td class="n">6</td>
+</tr>
+<tr>
+<td><code>spriglet_tail</code></td>
+<td class="n">1,200</td>
+<td class="n">450</td>
+<td class="n">120</td>
+<td class="n">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>At this size the Lowest LOD drives almost all of the download cost, so its limit matters most. Adjust the split after the Gate 0 measurement.</p>
+<p>Additional requirements:</p>
+<ul>
+<li>Build every LOD intentionally; do not rely on automatic upload-generated LODs.</li>
+<li>Preserve the body, eye, crest, and leaf-tail silhouette at all distances.</li>
+<li>Remove toes, finger separations, and small surface forms first.</li>
+<li>Use one simple convex hull or a purpose-built low-poly physics mesh on the body. Set the physics shape of the other three links to None.</li>
+<li>Land impact for the complete adult at the approved scale, with all variants and the resident script: 2 is the target, 3 needs an explicit Producer waiver, and 4 or more fails.</li>
+<li>Wearing an accessory must not add a link or raise the land impact.</li>
+</ul>
+<h2 id="materials-and-uvs">Materials and UVs</h2>
+<p>Use no more than three textures and four visible faces on the naked adult:</p>
+<ol>
+<li>Body and limbs</li>
+<li>Eyes</li>
+<li>Crest and tail accents, shared by both links</li>
+</ol>
+<p>Hidden variant faces and <code>bounds</code> faces do not count toward the visible limit. One mesh can have at most eight faces.</p>
+<p>Use classic diffuse materials on trait faces, not glTF/PBR. The usual transparency call has no visible effect on PBR faces.</p>
+<p>Texture targets:</p>
+<ul>
+<li>One 1024 x 1024 body atlas for production masters.</li>
+<li>One 512 x 512 eye atlas. It must also hold the blink frames, so confirm its size and layout after Gate 0.</li>
+<li>Downscale common variants to 512 x 512 when visual testing allows it.</li>
+<li>Use mirrored UVs only where inherited markings do not require asymmetry.</li>
+<li>Keep at least 16 px padding at 1024 resolution.</li>
+<li>Place the cream belly, cheeks, back, and limb regions in clearly separated UV islands.</li>
+<li>Deliver layered source files plus flattened PNG exports.</li>
+</ul>
+<p>The MVP should use diffuse/base-color textures first. Add normal or specular maps only when they create a visible benefit in Second Life and do not materially increase download cost.</p>
+<h2 id="genetics-ready-trait-system">Genetics-ready trait system</h2>
+<p>Each trait uses stable internal IDs. Display names may change later without breaking saved animals.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gene family</th>
+<th>MVP alleles</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base color</td>
+<td>moss, butter, coral, pond-blue</td>
+<td>Baked body texture</td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>spots, clear, freckles, bands</td>
+<td>Baked body texture</td>
+</tr>
+<tr>
+<td>Eye shape</td>
+<td>round, oval, teardrop</td>
+<td>Visible face on <code>spriglet_eyes</code></td>
+</tr>
+<tr>
+<td>Eye color</td>
+<td>cocoa, amber, jade, midnight</td>
+<td>Eye texture variant</td>
+</tr>
+<tr>
+<td>Crest</td>
+<td>petal, scallop, twin-leaf</td>
+<td>Visible face on <code>spriglet_crest</code></td>
+</tr>
+<tr>
+<td>Tail</td>
+<td>leaf, heart-leaf, sprout</td>
+<td>Visible face on <code>spriglet_tail</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Crest and tail colors are fixed by shape and are not separate genes.</p>
+<p>Second Life has no texture overlay layer. Base color and pattern are therefore baked together: 4 colors x 4 patterns = 16 body textures. A creature uses only one at a time.</p>
+<p>Pattern definitions:</p>
+<ul>
+<li><code>spots</code> is the canonical first pattern: a small number of large, soft-edged, blotchy shapes. Paint and approve it before the other patterns.</li>
+<li><code>freckles</code> is a separate approved allele: fine marks that stay visible after downscaling. It is not a small version of <code>spots</code>, and the two must be easy to tell apart.</li>
+<li><code>bands</code> are broad and follow the body volume.</li>
+<li><code>clear</code> has no markings.</li>
+</ul>
+<p>Rare mutation slots reserved for later releases, and disabled at launch:</p>
+<ul>
+<li>Subtle bioluminescent freckles.</li>
+<li>Seasonal blossom crest.</li>
+</ul>
+<p>Do not model size as a genetic trait in the MVP. Variable physical scale complicates animation, accessories, collision, and pairing.</p>
+<h2 id="skeleton">Skeleton</h2>
+<p>The MVP has no skeleton, skin weights, or animation files.</p>
+<p>If Animesh is ever reopened, the rig must use joints from Second Life's own skeleton. The uploader rejects custom joint names.</p>
+<h2 id="mvp-animation-set">MVP animation set</h2>
+<p>The eight names below are scripted behaviors. The 3D lead delivers a pose and timing table for each one, and the systems lead plays it back in LSL.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Animation</th>
+<th>Loop</th>
+<th class="n">Suggested duration</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>idle_breathe</td>
+<td>Yes</td>
+<td class="n">4-6 s</td>
+<td>Tiny keyframed rock or short squash bursts; Gate 0 chooses one</td>
+</tr>
+<tr>
+<td>idle_blink</td>
+<td>Yes, sparse</td>
+<td class="n">3-5 s between blinks</td>
+<td>Texture animation with unevenly spaced blinks</td>
+</tr>
+<tr>
+<td>idle_look</td>
+<td>Yes</td>
+<td class="n">5-8 s</td>
+<td>Small turns of the whole body, with pauses</td>
+</tr>
+<tr>
+<td>hop_forward</td>
+<td>No</td>
+<td class="n">0.8-1.2 s</td>
+<td>Crouch, keyframed arc, landing squash</td>
+</tr>
+<tr>
+<td>eat</td>
+<td>No</td>
+<td class="n">2-3 s</td>
+<td>Forward tilts with light squash</td>
+</tr>
+<tr>
+<td>sleep</td>
+<td>Yes</td>
+<td class="n">5-8 s</td>
+<td>Closed eyes, lowered pose, slow breathing</td>
+</tr>
+<tr>
+<td>happy</td>
+<td>No</td>
+<td class="n">1.5-2.5 s</td>
+<td>Small bounces with a side tilt</td>
+</tr>
+<tr>
+<td>breed_nuzzle</td>
+<td>No</td>
+<td class="n">3-4 s</td>
+<td>Lean and slow sway toward the partner</td>
+</tr>
+</tbody>
+</table></div>
+<p>Animations should be gentle and readable rather than physically realistic. Movement scripts control in-world displacement.</p>
+<p>Motion rules:</p>
+<ul>
+<li>A looping animation may move the root slightly, but each loop must end exactly where it began.</li>
+<li>Second Life does not let a script move or resize any link while keyframed motion is running. Squash happens before and after the hop arc, never during it.</li>
+<li>Apply each squash pose to all four links in one batched call.</li>
+<li>Average no more than one scripted pose update per second while idle.</li>
+<li>Every behavior must return to the exact rest pose and size, including after a script reset, a re-rez, or an interruption.</li>
+</ul>
+<h2 id="accessory-system">Accessory system</h2>
+<p>First accessory set:</p>
+<ul>
+<li>Mushroom cap</li>
+<li>Rain hood</li>
+<li>Flower crown</li>
+</ul>
+<p>Rezzed objects have no attachment points, so accessories are built into the crest link. All three designs cover the crest, so the script shows either the crest or one accessory. This layout is provisional until Gate 2.</p>
+<p>Every accessory must:</p>
+<ul>
+<li>Be a separate face on <code>spriglet_crest</code>, placed after the <code>bounds</code> face so the crest face numbers do not change.</li>
+<li>Avoid clipping throughout idle, hop, eat, sleep, and nuzzle animations.</li>
+<li>Be removable without changing the inherited genotype. Removing it shows the inherited crest again.</li>
+<li>Have its own triangles in all four LODs. It needs no physics.</li>
+<li>Use one material face. Three crests, three accessories, and <code>bounds</code> use seven of the eight faces.</li>
+</ul>
+<p>Accessories may need larger shared bounds on all four links. Repeat the cost and LOD tests whenever the bounds change.</p>
+<h2 id="blender-delivery-setup">Blender delivery setup</h2>
+<ul>
+<li>Units: Metric, unit scale 1.0.</li>
+<li>Apply object scale and rotation before export.</li>
+<li>Keep all mesh objects at scale 1,1,1.</li>
+<li>Triangulate only in a controlled export copy; retain editable quad-based masters.</li>
+<li>Keep modifiers non-destructive in the master file.</li>
+<li>Name meshes with the <code>spriglet_</code> prefix and lowercase snake case.</li>
+<li>Export each LOD and the physics mesh with unambiguous suffixes: <code>_high</code>, <code>_medium</code>, <code>_low</code>, <code>_lowest</code>, <code>_physics</code>.</li>
+<li>Export one mesh per file. Every file uses the shared bounds, and every LOD file contains all of the mesh's materials. The viewer matches LODs by the mesh object's name inside the file, using the suffixes <code>_LOD2</code> (medium), <code>_LOD1</code> (low), <code>_LOD0</code> (lowest), and <code>_PHYS</code>.</li>
+<li>Export Collada DAE for the Second Life upload pipeline; retain FBX or glTF only as interchange backups.</li>
+</ul>
+<h2 id="acceptance-checklist">Acceptance checklist</h2>
+<p>The adult asset is ready for production scripting only when all of the following pass:</p>
+<ul>
+<li>Silhouette matches the approved concept from front, side, back, and three-quarter views.</li>
+<li>No visible gaps, clipping, or stuck poses during all eight MVP animations.</li>
+<li>Eyes, crest, and tail variants can be swapped without gaps or intersections.</li>
+<li>All four links change LOD together, without any part disappearing or collapsing.</li>
+<li>Physics shape allows predictable placement and touch interaction.</li>
+<li>The complete adult with its resident script is 2 land impact at production scale, or 3 with a recorded Producer waiver.</li>
+<li>Texture memory, visible faces, and triangle counts meet the targets above.</li>
+<li>All source, export, and texture files follow stable names.</li>
+<li>The asset survives re-rezzing, copying in a test inventory, and script reset integration tests once scripting begins.</li>
+</ul>
+<h2 id="production-sequence">Production sequence</h2>
+<ol>
+<li>Pass Gate 0 with the throwaway blockout in <a href="gate-0-spike.html">gate-0-spike.md</a>. None of its assets are reused.</li>
+<li>Block out the high-LOD body and approve the silhouette.</li>
+<li>Upload the blockout with draft LODs to the Second Life beta grid and confirm its land impact before adding detail.</li>
+<li>Build the final high mesh, UVs, and the moss <code>spots</code> base texture.</li>
+<li>Create all eye, crest, and tail variants against the frozen body, then the remaining body textures.</li>
+<li>Hand-build medium, low, lowest, and physics meshes.</li>
+<li>Write the pose and timing tables for the eight MVP animations.</li>
+<li>Upload a naked adult to the beta grid and measure land impact.</li>
+<li>Correct LOD, seam, and material issues before making accessories.</li>
+<li>Build and validate the three accessories.</li>
+<li>The In-World Operator uploads the approved package to the main grid and repeats the land-impact check.</li>
+<li>Freeze the main-grid asset IDs and hand the package to the LSL systems developer. Beta-grid asset IDs do not carry over.</li>
+</ol>
+<h2 id="deferred-until-after-mvp-validation">Deferred until after MVP validation</h2>
+<ul>
+<li>Egg and baby life stages.</li>
+<li>Size genetics.</li>
+<li>All rare mutations. Two slots are reserved above.</li>
+<li>Complex facial morphs or lip-sync.</li>
+<li>Separate foreleg, foot, or head motion.</li>
+<li>Animesh, unless Gate 0 reopens the decision.</li>
+<li>Permanent death or sickness visuals.</li>
+<li>More than three launch accessories.</li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

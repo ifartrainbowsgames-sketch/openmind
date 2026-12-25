@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First 3D package</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/old-art-readme">
+<main>
+<article class="sheet">
+<h1>First 3D package</h1>
+<p>On hold, replaced by the mesh kit. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#what-is-here">What is here</a></li><li><a href="#rebuild-and-check">Rebuild and check</a></li><li><a href="#edit-the-model">Edit the model</a></li><li><a href="#limits">Limits</a></li></ul></details>
+<p><small>Note “Spriglet 3D art package”, spriglet/art/README.md</small></p>
+<p>Production candidate for the adult Spriglet: four linked, unrigged meshes with every eye, crest, and tail variant built in.</p>
+<p><strong>Status:</strong> ON HOLD. Do not upload these files. They are a stopped, half-finished D-011 draft: 14 checks fail, and the estimate is 4 land impact, which is a fail. Work resumes after the revised anatomy brief. Renders 01 to 10 still show the earlier model. Nothing has been uploaded to Second Life.</p>
+<p>Start with the renders in <code>renders/</code>, then read <a href="old-art-charter.html">EXECUTION_CHARTER.md</a> for open decisions and known risks.</p>
+<h2 id="what-is-here">What is here</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source/</code></td>
+<td><code>spriglet_master.blend</code>: every component at every LOD, physics box, anchors</td>
+</tr>
+<tr>
+<td><code>export/production/</code></td>
+<td>17 DAE files with the contract names</td>
+</tr>
+<tr>
+<td><code>export/gate0/</code></td>
+<td>21 DAE files, the blink texture, and a handoff note for the operator</td>
+</tr>
+<tr>
+<td><code>export/interchange/</code></td>
+<td>GLB backups. Do not upload these</td>
+</tr>
+<tr>
+<td><code>textures/</code></td>
+<td>16 body, 4 eye, and 1 accent texture</td>
+</tr>
+<tr>
+<td><code>motion/</code></td>
+<td>Pose and timing tables for the eight behaviors</td>
+</tr>
+<tr>
+<td><code>renders/</code></td>
+<td>Ten validation sheets, including a side-by-side with the concept</td>
+</tr>
+<tr>
+<td><code>reports/</code></td>
+<td>Validation report and a manifest with file hashes</td>
+</tr>
+<tr>
+<td><code>config/</code></td>
+<td>Art-only settings: sizes, budgets, palettes</td>
+</tr>
+<tr>
+<td><code>tools/</code>, <code>tests/</code></td>
+<td>Generators, validator, and tests</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rebuild-and-check">Rebuild and check</h2>
+<p>You need Blender 5.x and Python 3.11 with <code>numpy</code>, <code>Pillow</code>, and <code>scipy</code>. From <code>spriglet/art</code>:</p>
+<pre><code class="language-sh">python tools/run_all.py               # rebuild, render, validate, test: about 2.5 minutes
+python tools/run_all.py --no-render   # skip the renders
+python tools/validate_package.py      # checks only
+</code></pre>
+<p>Set <code>BLENDER</code> to the executable if the script does not find it. Exports and textures rebuild byte for byte. The <code>.blend</code> file does not, because Blender's save is not byte-stable.</p>
+<h2 id="edit-the-model">Edit the model</h2>
+<ul>
+<li><strong>By hand:</strong> edit a component in the <code>.blend</code>, then run <code>export_from_blend.py</code> and <code>validate_package.py</code>. Do not run <code>build_spriglet.py</code> or <code>run_all.py</code> afterwards, because both replace the <code>.blend</code>. Some checks and all textures use the generated shapes, so a large hand edit needs the matching change in <code>tools/sg_parts.py</code>.</li>
+<li><strong>By code:</strong> change <code>tools/sg_parts.py</code>, then run <code>run_all.py</code>.</li>
+</ul>
+<p>Link names, face names, texture names, and allele IDs come from <code>spriglet/contracts/</code>. Never repeat them in <code>config/</code>.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li>The DAE files come from a small writer in <code>tools/sg_dae.py</code>, because Blender 5.x removed Collada export. It is tested by reading files back, not by the Second Life uploader.</li>
+<li>The estimate leaves out physics weight.</li>
+<li>Texture sources are the painting code, not layered image files as the production spec asks.</li>
+<li>The motion tables have not been played back in LSL.</li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

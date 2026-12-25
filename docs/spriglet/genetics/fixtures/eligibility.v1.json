@@ -1,0 +1,27 @@
+{
+  "fixtureVersion": "1.1.0",
+  "origin": "Written by hand from the rules. Times are backend seconds.",
+  "settings": { "breedCap": 3, "maturityDays": 7, "cooldownDays": 7, "rulesetVersion": "fixture-ruleset" },
+  "now": 1800000000,
+  "animalA": { "id": "a", "ownerId": "owner-1", "maturesAt": 0, "cooldownUntil": 0, "breedsUsed": 0, "frozen": false },
+  "animalB": { "id": "b", "ownerId": "owner-1", "maturesAt": 0, "cooldownUntil": 0, "breedsUsed": 0, "frozen": false },
+  "request": { "ownerId": "owner-1", "rulesetVersion": "fixture-ruleset" },
+  "cases": [
+    { "id": "ELG-01", "description": "Two ready adults with one owner", "codes": [] },
+    { "id": "ELG-02", "description": "Matures one second from now", "a": { "maturesAt": 1800000001 }, "codes": ["IMMATURE"] },
+    { "id": "ELG-03", "description": "Matures exactly now", "a": { "maturesAt": 1800000000 }, "codes": [] },
+    { "id": "ELG-04", "description": "Matured one second ago", "a": { "maturesAt": 1799999999 }, "codes": [] },
+    { "id": "ELG-05", "description": "Cooldown ends one second from now, second parent", "b": { "cooldownUntil": 1800000001 }, "codes": ["ON_COOLDOWN"] },
+    { "id": "ELG-06", "description": "Cooldown ends exactly now", "b": { "cooldownUntil": 1800000000 }, "codes": [] },
+    { "id": "ELG-07", "description": "Cooldown ended one second ago", "b": { "cooldownUntil": 1799999999 }, "codes": [] },
+    { "id": "ELG-08", "description": "One breed left", "a": { "breedsUsed": 2 }, "codes": [] },
+    { "id": "ELG-09", "description": "No breeds left", "a": { "breedsUsed": 3 }, "codes": ["NO_BREEDS_LEFT"] },
+    { "id": "ELG-10", "description": "An animal paired with itself", "b": { "id": "a" }, "codes": ["SELF_PAIR"] },
+    { "id": "ELG-11", "description": "Parents have different owners", "b": { "ownerId": "owner-2" }, "codes": ["NOT_OWNER"] },
+    { "id": "ELG-12", "description": "The requester owns neither parent", "request": { "ownerId": "owner-2" }, "codes": ["NOT_OWNER"] },
+    { "id": "ELG-13", "description": "One parent is frozen as a suspected duplicate", "a": { "frozen": true }, "codes": ["FROZEN"] },
+    { "id": "ELG-14", "description": "The request was made under another ruleset", "request": { "rulesetVersion": "older" }, "codes": ["RULESET_MISMATCH"] },
+    { "id": "ELG-15", "description": "Related parents are allowed", "a": { "parents": ["p1", "p2"] }, "b": { "parents": ["p1", "p2"] }, "codes": [] },
+    { "id": "ELG-16", "description": "Every reason is reported, in a fixed order", "a": { "frozen": true, "ownerId": "owner-2", "maturesAt": 1800000001 }, "b": { "cooldownUntil": 1800000001, "breedsUsed": 3 }, "codes": ["FROZEN", "NOT_OWNER", "IMMATURE", "ON_COOLDOWN", "NO_BREEDS_LEFT"] }
+  ]
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coins and frogs over 26 weeks</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/economy">
+<main>
+<article class="sheet">
+<h1>Coins and frogs over 26 weeks</h1>
+<p>The calculation behind the prices. Back to the <a href="index.html">small print</a>.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#recommendation">Recommendation</a></li><li><a href="#results-with-the-prices-as-they-are">Results with the prices as they are</a></li><li><a href="#can-a-player-who-comes-once-or-twice-a-week-feed-two-frogs">Can a player who comes once or twice a week feed two frogs?</a></li><li><a href="#does-the-home-price-hold-frogs-back">Does the home price hold frogs back?</a></li><li><a href="#other-prices">Other prices</a></li><li><a href="#spare-accounts">Spare accounts</a></li><li><a href="#what-is-assumption">What is assumption</a></li><li><a href="#earlier-results-for-comparison">Earlier results, for comparison</a></li></ul></details>
+<p><small>Note “Pre-alpha economy”, docs/spriglet/genetics/pre-alpha-economy.md</small></p>
+<p>Date: 2026-12-24. Tests the coin budget of D-029 in <a href="game-rules.html">game-rules-v2.md</a> over 26 weeks. Medians of 11 seeded runs with 100 players each. Run again: <code>node spriglet/cloud/sim/economy.mjs</code> (about 7 seconds; add <code>homes</code>, <code>rooms</code> or <code>pond</code> for the earlier rules). No rule was changed.</p>
+<h2 id="recommendation">Recommendation</h2>
+<ol>
+<li><strong>Jar of food: 20 coins instead of 30.</strong> At 30, a player who comes once a week and likes the claw cannot feed two frogs. At 20 they can, and nobody else gets out of hand.</li>
+<li><strong>Next home: keep 300.</strong> It holds frogs back without stopping anyone who plays daily.</li>
+<li><strong>Boost hats: 50 coins each instead of 80 to 100</strong> (judgement, not simulated). 100 coins are a week of daily play for a boost of one week. A ducky hat saves about 2 meals, worth 3 coins.</li>
+<li><strong>Keep 15 coins a day, the claw at 5 coins, and no extra rule against spare accounts.</strong></li>
+</ol>
+<p>Rule of thumb: <strong>an awake frog eats 1 coin a day</strong> (two thirds of a coin with a jar at 20). So 15 coins a day feed at most 15 awake frogs, and food becomes the second brake after homes.</p>
+<h2 id="results-with-the-prices-as-they-are">Results with the prices as they are</h2>
+<p>Per player who stays all 26 weeks. &quot;Awake&quot; is the average over the time; &quot;frogs&quot; counts everyone at the end, also those asleep without a place.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Plays</th>
+<th class="n">Frogs</th>
+<th class="n">Awake</th>
+<th class="n">Homes</th>
+<th>Second home</th>
+<th>Third home</th>
+<th class="n">Days with an empty bowl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary</td>
+<td>daily</td>
+<td class="n">7.3</td>
+<td class="n">4.7</td>
+<td class="n">3.6</td>
+<td>about day 30</td>
+<td>day 72</td>
+<td class="n">0%</td>
+</tr>
+<tr>
+<td></td>
+<td>every 2nd day</td>
+<td class="n">5.3</td>
+<td class="n">3.0</td>
+<td class="n">2.2</td>
+<td>day 85</td>
+<td>26% get it</td>
+<td class="n">0%</td>
+</tr>
+<tr>
+<td></td>
+<td>twice a week</td>
+<td class="n">4.4</td>
+<td class="n">2.2</td>
+<td class="n">1.4</td>
+<td>38% get it</td>
+<td>nobody</td>
+<td class="n">0.1%</td>
+</tr>
+<tr>
+<td></td>
+<td>once a week</td>
+<td class="n">4.1</td>
+<td class="n">2.1</td>
+<td class="n">1.0</td>
+<td>nobody</td>
+<td>nobody</td>
+<td class="n">8%</td>
+</tr>
+<tr>
+<td>Keen</td>
+<td>daily</td>
+<td class="n">51</td>
+<td class="n">6.3</td>
+<td class="n">3.7</td>
+<td>day 37</td>
+<td>day 84</td>
+<td class="n">0.2%</td>
+</tr>
+<tr>
+<td></td>
+<td>every 2nd day</td>
+<td class="n">24</td>
+<td class="n">3.3</td>
+<td class="n">1.9</td>
+<td>day 105</td>
+<td>14% get it</td>
+<td class="n">0.1%</td>
+</tr>
+<tr>
+<td></td>
+<td>twice a week</td>
+<td class="n">15</td>
+<td class="n">2.4</td>
+<td class="n">1.2</td>
+<td>16% get it</td>
+<td>nobody</td>
+<td class="n">0.1%</td>
+</tr>
+<tr>
+<td></td>
+<td>once a week</td>
+<td class="n">10</td>
+<td class="n">2.2</td>
+<td class="n">1.0</td>
+<td>nobody</td>
+<td>nobody</td>
+<td class="n">15%</td>
+</tr>
+<tr>
+<td>All-out</td>
+<td>daily</td>
+<td class="n">70</td>
+<td class="n">7.6</td>
+<td class="n">4.1</td>
+<td>day 26</td>
+<td>day 62</td>
+<td class="n">0.7%</td>
+</tr>
+<tr>
+<td></td>
+<td>every 2nd day</td>
+<td class="n">30</td>
+<td class="n">4.1</td>
+<td class="n">2.3</td>
+<td>day 71</td>
+<td>26% get it</td>
+<td class="n">0%</td>
+</tr>
+<tr>
+<td></td>
+<td>twice a week</td>
+<td class="n">17</td>
+<td class="n">2.5</td>
+<td class="n">1.2</td>
+<td>20% get it</td>
+<td>nobody</td>
+<td class="n">0%</td>
+</tr>
+<tr>
+<td></td>
+<td>once a week</td>
+<td class="n">10</td>
+<td class="n">2.2</td>
+<td class="n">1.0</td>
+<td>nobody</td>
+<td>nobody</td>
+<td class="n">6%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The day is when half of the players have that home; if fewer than half get it, the table shows how many do. About 80% of keen and all-out frogs are asleep.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Coins, playing daily</th>
+<th class="n">Earned</th>
+<th class="n">Food</th>
+<th class="n">Claw</th>
+<th class="n">Boost hats</th>
+<th class="n">Homes</th>
+<th class="n">Left</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary</td>
+<td class="n">2,730</td>
+<td class="n">764</td>
+<td class="n">328</td>
+<td class="n">156</td>
+<td class="n">774</td>
+<td class="n">760</td>
+</tr>
+<tr>
+<td>Keen</td>
+<td class="n">2,730</td>
+<td class="n">1,333</td>
+<td class="n">330</td>
+<td class="n">147</td>
+<td class="n">816</td>
+<td class="n">111</td>
+</tr>
+<tr>
+<td>All-out (no claw, no hats)</td>
+<td class="n">2,730</td>
+<td class="n">1,731</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">942</td>
+<td class="n">52</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every second day earns 1,365 coins, twice a week 780, once a week 390. Claw and hats are averages: half of the ordinary and keen players use the claw and a quarter buy hats.</p>
+<p><strong>Claw:</strong> a player who uses it daily pays about 650 coins in 26 weeks, after the coins that come back. That brings 24 soups, 99 bugs and 3 boost hats. The soups are worth about one jar (24 meals), and bugs do not fill a frog. The claw is fun, not food.</p>
+<h2 id="can-a-player-who-comes-once-or-twice-a-week-feed-two-frogs">Can a player who comes once or twice a week feed two frogs?</h2>
+<p>Two frogs need 14 coins a week. No babies, no more catches:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Plays</th>
+<th class="n">Earns a week</th>
+<th>Jar 30, with claw</th>
+<th>Jar 30, no claw</th>
+<th>Jar 20, with claw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Twice a week</td>
+<td class="n">30</td>
+<td>Yes, bowl empty 0.1% of days</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Once a week</td>
+<td class="n">15</td>
+<td><strong>No: empty 14% of days, each owner sees a frog fall sick 7 times</strong></td>
+<td>Just enough</td>
+<td>Yes, never empty</td>
+</tr>
+</tbody>
+</table></div>
+<p>The free 20 meals last two frogs about two weeks. Frogs asleep without a place eat nothing.</p>
+<h2 id="does-the-home-price-hold-frogs-back">Does the home price hold frogs back?</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Playing daily</th>
+<th>Home 150</th>
+<th>Home 300</th>
+<th>Home 600</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary: frogs / awake / homes</td>
+<td>8.8 / 6.1 / 4.2</td>
+<td>7.3 / 4.7 / 3.6</td>
+<td>6.0 / 3.5 / 2.8</td>
+</tr>
+<tr>
+<td>Keen</td>
+<td>66 / 8.2 / 4.3</td>
+<td>51 / 6.3 / 3.7</td>
+<td>35 / 4.5 / 2.8</td>
+</tr>
+<tr>
+<td>All-out</td>
+<td>94 / 9.6 / 4.3</td>
+<td>70 / 7.6 / 4.1</td>
+<td>47 / 5.4 / 3.2</td>
+</tr>
+<tr>
+<td>Second home, ordinary</td>
+<td>day 14</td>
+<td>about day 30</td>
+<td>day 64</td>
+</tr>
+<tr>
+<td>Owners who ever had an empty bowl, keen / all-out</td>
+<td>46% / 83%</td>
+<td>11% / 32%</td>
+<td>0% / 0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Yes. At 150, eager players buy more homes than they can feed. At 600, a player who comes every second day waits 165 days for a second home. At 300 that wait is still long (85 days), and babies sleep meanwhile.</p>
+<h2 id="other-prices">Other prices</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th class="n">Jar 30, home 300</th>
+<th class="n"><strong>Jar 20, home 300</strong></th>
+<th class="n">Jar 30, home 200</th>
+<th class="n">Jar 20, home 200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frogs: ordinary / keen / all-out, daily</td>
+<td class="n">7.3 / 51 / 70</td>
+<td class="n">8.3 / 62 / 83</td>
+<td class="n">8.4 / 62 / 84</td>
+<td class="n">9.8 / 77 / 107</td>
+</tr>
+<tr>
+<td>Awake: ordinary / keen / all-out, daily</td>
+<td class="n">4.7 / 6.3 / 7.6</td>
+<td class="n">5.0 / 7.5 / 8.8</td>
+<td class="n">5.6 / 7.5 / 8.8</td>
+<td class="n">6.4 / 9.1 / 10.7</td>
+</tr>
+<tr>
+<td>Second home, ordinary every 2nd day</td>
+<td class="n">day 85</td>
+<td class="n">day 73</td>
+<td class="n">day 61</td>
+<td class="n">day 49</td>
+</tr>
+<tr>
+<td>Empty bowl, ordinary once a week</td>
+<td class="n">8%</td>
+<td class="n">0%</td>
+<td class="n">8%</td>
+<td class="n">0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>If waiting for the second home feels too long in testing, lower the home to 200 next.</p>
+<h2 id="spare-accounts">Spare accounts</h2>
+<p>Homes, food, hats and coins stay with the account, so only frogs can move.</p>
+<ul>
+<li><strong>What it can pass on in 26 weeks:</strong> the 2 starters with 3 babies each and up to 50 wild frogs with 1 baby each, without spending a coin. Or, run daily as a full second household, about 22 bred babies.</li>
+<li><strong>What the main account cannot do with them:</strong> keep more frogs awake. Every two grown-ups need a home for 300 coins of its own, and each eats 1 coin a day from its own purse.</li>
+<li><strong>So:</strong> a spare gives more choice, not a bigger family. The one real gain is a second free home with its own 15 coins a day, for the work of playing twice.</li>
+</ul>
+<h2 id="what-is-assumption">What is assumption</h2>
+<p>All behavior is guessed. Players take all three coin catches on every day they play. Spending order: food, claw, hats, home. Food is bought early enough to last past the next visit, all bowls of an owner count as one, and a bowl holds more than 20 meals. Frogs stay out all the time. Boosts are not modeled. Only frogs who are not friends yet get meals by hand. Giving every gift by hand costs a daily player 76% more food (1,348 coins).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th class="n">Breeds they mean to use</th>
+<th class="n">Go on catching</th>
+<th class="n">Catches landed</th>
+<th class="n">Gifts per frog and visit</th>
+<th>Claw / hats</th>
+<th>When homes are full</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary</td>
+<td class="n">50%</td>
+<td class="n">50%</td>
+<td class="n">60%</td>
+<td class="n">2</td>
+<td>50% / 25%, one hat in 4 weeks</td>
+<td>Everyone keeps his place</td>
+</tr>
+<tr>
+<td>Keen</td>
+<td class="n">75%</td>
+<td class="n">all</td>
+<td class="n">90%</td>
+<td class="n">3</td>
+<td>50% / 25%</td>
+<td>Frogs who are done make room after 7 days</td>
+</tr>
+<tr>
+<td>All-out</td>
+<td class="n">100%</td>
+<td class="n">all</td>
+<td class="n">100%</td>
+<td class="n">3</td>
+<td>none</td>
+<td>A rested pair moves in, places kept 7 days</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="earlier-results-for-comparison">Earlier results, for comparison</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Rules</th>
+<th>Frogs after 26 weeks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D-022: open pond, 600 founders</td>
+<td>4x the founders with 100 residents, 28x with 1,000, 170x with 3,000</td>
+</tr>
+<tr>
+<td>D-026: room for 2 wild frogs, no homes</td>
+<td>Per resident: ordinary 5.0, keen 33, all-out 1,510</td>
+</tr>
+<tr>
+<td>D-027: homes at no cost, player stops at 1 / 2 / 5 homes</td>
+<td>Ordinary 3.0 / 4.1 / 6.7, keen 8 / 18 / 72, all-out 25 / 45 / 145</td>
+</tr>
+<tr>
+<td>D-027, no limit on homes</td>
+<td>Ordinary 17.9, keen 173, all-out 1,901</td>
+</tr>
+<tr>
+<td>D-029: homes for coins, played daily</td>
+<td>Ordinary 7.3, keen 51, all-out 70</td>
+</tr>
+</tbody>
+</table></div>
+<p>D-027 also counts players who leave (1 to 3% a week). It settled the current numbers: starters 3 babies, wild 1, bred 3, tame frogs keep their place, and a new place is kept for 7 days. Without those 7 days one home was enough for 200 frogs. Hidden looks fell from 25% of genes with one home to 13% with five in ordinary play; coins were not tested for that.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

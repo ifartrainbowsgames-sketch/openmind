@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The rulebook</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/game-rules">
+<main>
+<article class="sheet">
+<h1>The rulebook</h1>
+<p>All rules of the game. It wins over every other note. Back to the <a href="index.html">small print</a>.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#the-players-first-week">The player&#x27;s first week</a></li><li><a href="#fixed-answers">Fixed answers</a></li><li><a href="#catching">Catching</a></li><li><a href="#coins">Coins</a></li><li><a href="#getting-a-frog-into-the-inventory">Getting a frog into the inventory</a></li><li><a href="#food-what-frogs-really-eat">Food: what frogs really eat</a></li><li><a href="#clothes">Clothes</a></li><li><a href="#the-home">The home</a></li><li><a href="#words">Words</a></li><li><a href="#links-8-so-the-land-impact-stays-5">Links: 8, so the land impact stays 5</a></li><li><a href="#scripts">Scripts</a></li><li><a href="#server">Server</a></li></ul></details>
+<p><small>Note “Game rules 2: catching, food, clothes and an easy home”, docs/spriglet/game-rules-v2.md</small></p>
+<p>Date: 2026-12-24. <strong>This file wins over <a href="pre-alpha-spec.html">pre-alpha-spec.md</a> and every older document.</strong> What it does not mention stays as it is. Items marked <em>(guess)</em> are starting values. Nothing here is deployed.</p>
+<p>The aim: a new player understands everything in one minute. <strong>Get a home. Catch with the worm. Win his trust. Make babies.</strong></p>
+<p><strong>Everything is free. There is no L$ anywhere in this game</strong>, not from us and not for coins (Product Owner, D-029). Where this file says &quot;cost&quot;, it means coins that people find in the grass.</p>
+<p>The idea, from the Product Owner: it is like an aquarium. First you get the home, then you catch the frogs for it. A wild frog lives inside until he trusts you. Then he comes out, is tame, and can have babies.</p>
+<h2 id="the-players-first-week">The player's first week</h2>
+<ol>
+<li>Get your free <strong>home</strong> at the <strong>Coin shop</strong> and put it down on land where you may leave things (home and two frogs: about 17 land impact, an estimate). The bowl already has 20 meals. Touch it: it gives you your <strong>worm stick</strong>.</li>
+<li>Wear the stick and touch a <strong>Frog spot</strong>. The worm flies into the grass on its cord. When something pulls, tap. The first two frogs are a grown-up boy and a grown-up girl.</li>
+<li>Each frog arrives in the inventory. Put him down near the home. He wakes up and goes inside.</li>
+<li>He is shy and stays inside. In chat he tells you once how to win his trust. Three gifts a day win his trust. All words appear above him.</li>
+<li>Day 4: he is your <strong>friend</strong>. He says so, comes out and is tame. When both are tame, choose Breed. A bubble arrives in the inventory.</li>
+<li>Coins come out of the grass too. Take them to the <strong>claw machine</strong> and win a hat.</li>
+<li>Two days after breeding: pop, a baby. Five days after that he is grown up and wants a home of his own.</li>
+</ol>
+<h2 id="fixed-answers">Fixed answers</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do they die?</td>
+<td>Never. Without food he only gets sad, then sick. Food or soup makes it good again</td>
+</tr>
+<tr>
+<td>How long until he can breed?</td>
+<td>When he is grown up <strong>and</strong> your friend. A starter: day 4 with three gifts a day. A bubble: 7 days (2 in the bubble, 5 growing up), and he can become a friend in that time</td>
+</tr>
+<tr>
+<td>How long between babies?</td>
+<td>7 days</td>
+</tr>
+<tr>
+<td>How many babies?</td>
+<td>3 in a lifetime. Later wild frogs: 1</td>
+</tr>
+<tr>
+<td>What happens after the last baby?</td>
+<td>He is a grandpa or she is a grandma. Lives on, still talks and wears clothes</td>
+</tr>
+<tr>
+<td>How long until he trusts me?</td>
+<td>Three gifts a day count for each frog. With all three: Curious on day 1, Friend on day 4, Best friend on day 9, Family on day 17</td>
+</tr>
+<tr>
+<td>Does trust block breeding?</td>
+<td>Yes. Both parents must be at least Friend. With a new owner he has to become a friend again</td>
+</tr>
+<tr>
+<td>Can a caught frog have babies?</td>
+<td>Yes, also with a new owner, as long as he has babies left</td>
+</tr>
+<tr>
+<td>Do I need the home?</td>
+<td>Yes. No home, no worm stick and no place for a frog</td>
+</tr>
+<tr>
+<td>How many frogs in a home?</td>
+<td>2 grown-up ones. Little ones stay with their parents until they are grown up</td>
+</tr>
+<tr>
+<td>Do I need to pay?</td>
+<td>No, never. The first home is free. More homes, food and boost clothes cost coins, and coins are found in the grass</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="catching">Catching</h2>
+<ul>
+<li><strong>Worm stick:</strong> a stick with a cord and a worm. No hook: he simply never lets go of a worm. Comes with the home, one per person, not for transfer. The home hands it out from its menu, also again if it is lost. The spot looks whether the avatar wears it. Without it the spot says: &quot;You need a worm stick. It comes with your free home from the Coin shop.&quot;</li>
+<li><strong>Frog spot:</strong> creator-owned patch of grass, <code>sg.catch</code>. No pond. Nothing changes the luck of a catch.</li>
+<li><strong>The game, two touches:</strong> touch the grass, and the worm flies in on its cord. Now and then a croak. After a few seconds two eyes peek out and the cord pulls. Tap in time, and the catch flies out on the cord. Too early or too late: he lets go and hides, try again. A miss costs nothing. No menu and no choice before.</li>
+<li><strong>What bites:</strong> every pull gives something. The server draws from what this avatar still has left: the frogs of this week, 3 bugs and 3 coin catches a day <em>(guess)</em>. Who plays on gets all of it, so luck only decides the order. The first two pulls ever are always the two starters. No frog bites while two <strong>caught</strong> ones are still waiting to be put down (babies do not count), or while the account is too young.</li>
+<li><strong>Two frogs a week</strong> per avatar over all spots, Monday 00:00 UTC.</li>
+<li><strong>Starters:</strong> the first two frogs an avatar ever catches are adults, one boy and one girl, order random. They have 3 babies. Their genes are drawn like a founder's, so every look can turn up, also hidden.</li>
+<li><strong>After that:</strong> a wild frog in a bubble, <code>born_at</code> = catch time. Common looks only, as in the spec. 1 baby.</li>
+<li><strong>Room:</strong> the homes are the limit. There is no separate limit for wild frogs.</li>
+<li><strong>Bugs and coins</strong> are per person, not per frog. Flies, crickets and worms 30% each, the moth 10%.</li>
+<li><strong>Spare accounts</strong> each need a home of their own, and a frog who changes owner has to be tamed again. No other rule against them.</li>
+<li><strong>What to watch:</strong> frogs per active resident. If it runs away, bred frogs go from 3 babies to 2 first. In the <a href="economy.html">simulation</a> ordinary players end with 3 to 7 frogs in 1 to 5 homes; its player behaviour is assumed. This replaces the 10x ceiling.</li>
+<li>An avatar account must be 30 days old <em>(guess)</em> to catch frogs. Bugs and coins are for everyone. The spot checks this.</li>
+<li><strong>Let go:</strong> in the frog's menu, with a second question. He hops away for good. Works for every frog.</li>
+<li>A second home costs coins, so a big family needs time and not money.</li>
+</ul>
+<h2 id="coins">Coins</h2>
+<ul>
+<li>One coin catch brings <strong>5 coins</strong>, so 15 a day <em>(guess)</em>. A leaf coin with a frog face.</li>
+<li>Coins are only a number at the server for each avatar, no object in the inventory. <strong>They can never be bought, sold, given away or turned into L$.</strong> They do not run out.</li>
+<li>They are for two things: the Coin shop and the claw machine.</li>
+</ul>
+<h3 id="coin-shop">Coin shop</h3>
+<p>Creator-owned object, <code>sg.shop</code>. Touch it, choose, done. Everything it hands out cannot be given to other people and cannot be copied.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th><code>item_code</code></th>
+<th class="n">Coins <em>(guess)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First home, with 20 meals and the worm stick</td>
+<td><code>home</code></td>
+<td class="n">0</td>
+</tr>
+<tr>
+<td>Every further home</td>
+<td><code>home</code></td>
+<td class="n">300</td>
+</tr>
+<tr>
+<td>Jar of crickets or worms, 20 meals</td>
+<td><code>jar_cricket</code>, <code>jar_worm</code></td>
+<td class="n">20</td>
+</tr>
+<tr>
+<td>Worm soup</td>
+<td><code>soup</code></td>
+<td class="n">10</td>
+</tr>
+<tr>
+<td>Strawberry hat, garden hat</td>
+<td><code>strawberry_hat</code>, <code>garden_hat</code></td>
+<td class="n">20</td>
+</tr>
+<tr>
+<td>Propeller cap</td>
+<td><code>propeller_cap</code></td>
+<td class="n">50</td>
+</tr>
+<tr>
+<td>Ducky hat</td>
+<td><code>ducky_hat</code></td>
+<td class="n">50</td>
+</tr>
+<tr>
+<td>Little wizard, sheriff frog</td>
+<td><code>wizard_hat</code>, <code>sheriff_hat</code></td>
+<td class="n">50</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Lost worm stick:</strong> the shop and every home hand out a new one for free, to everybody who has had the first home.</li>
+<li><strong>Lost first home:</strong> an operator can allow one more free home for that avatar, with a reason in the audit log. Everything else that is lost is lost.</li>
+</ul>
+<p>Jars at 20 and homes at 300 come from the <a href="economy.html">economy simulation</a>: who plays once a week can feed two frogs, and a second home takes about a month of daily play. The bowl holds up to 200 meals.</p>
+<h3 id="claw-machine">Claw machine</h3>
+<ul>
+<li>Creator-owned object, <code>sg.claw</code>, stands next to the Frog spots. One game costs 5 coins.</li>
+<li><strong>The game, two touches:</strong> touch to start, and the claw glides back and forth over the gifts. Touch again, and it goes down. Three tries for each game. Whoever misses three times still gets a bug.</li>
+<li>The script judges the hit. The server takes the coins and picks the gift. Nothing is taken when the server does not answer.</li>
+<li><strong>Gifts, first guess, written on the machine:</strong> a bug 50%, worm soup 15%, strawberry or garden hat 33%, one of the four boost hats 2%. The first game ever always gives the strawberry or the garden hat. Of these two he gets the one he has not won yet; who has won both gets the 5 coins back instead. Prizes cannot be given to other people.</li>
+<li>Never in the shop or the machine: frogs, L$, more catches, more babies, better looks.</li>
+<li><strong>Rules of Second Life:</strong> the <a href="https://wiki.secondlife.com/wiki/Linden_Lab_Official:Policy_Regarding_Wagering_in_Second_Life">wagering policy</a> is about games of chance that somebody pays for and that pay out L$ or something of value. Here nobody pays and nothing pays out. This holds only as long as nothing of ours is sold for L$.</li>
+</ul>
+<h2 id="getting-a-frog-into-the-inventory">Getting a frog into the inventory</h2>
+<ul>
+<li>Everything that is born or caught waits at the server as <strong>pending</strong> for its owner.</li>
+<li>The spot hands over one blank after a catch. For babies the <strong>Frog post</strong> does it: a creator-owned object with <code>sg.post</code> asks the server every 30 seconds who is waiting and gives each one blank with <code>llGiveInventory</code>. This works across the grid.</li>
+<li>A blank that is put down <strong>claims</strong> the oldest pending frog of its owner. No parent, spot or token has to be near.</li>
+<li>Lost blank: &quot;Send again&quot; in the parent's menu and at the post. Tokens stay for operators only.</li>
+</ul>
+<h2 id="food-what-frogs-really-eat">Food: what frogs really eat</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fruit_fly</code></td>
+<td>Fruit flies</td>
+<td>Caught</td>
+</tr>
+<tr>
+<td><code>cricket</code></td>
+<td>Cricket</td>
+<td>Caught, or a jar from the Coin shop</td>
+</tr>
+<tr>
+<td><code>worm</code></td>
+<td>Earthworm</td>
+<td>Caught, or a jar from the Coin shop</td>
+</tr>
+<tr>
+<td><code>moth</code></td>
+<td>Moth</td>
+<td>Caught. The favourite: starry reaction</td>
+</tr>
+<tr>
+<td><code>soup</code></td>
+<td>Worm soup</td>
+<td>Coin shop, claw machine. Heals</td>
+</tr>
+</tbody>
+</table></div>
+<p>Berries are gone. The snail is a friend and never food.</p>
+<ul>
+<li><strong>Caught bugs are treats:</strong> they win trust but do not fill him up (<code>treat</code>). Real food comes from the Coin shop.</li>
+<li><strong>Bowl:</strong> a jar holds 20 meals. Put it near the home, and the bowl takes it. The bowl feeds the frogs of this home within 20 m when they drop below 50. That is one meal in about 36 hours, so a jar lasts one frog about 30 days. These meals (<code>meal</code>) fill him up but do not raise trust.</li>
+<li><strong>Feed by hand:</strong> in the frog's menu. He takes one meal out of the bowl. It fills him up and counts as a gift (<code>food</code>). So trust never depends on luck at the spot.</li>
+<li><strong>Sick:</strong> soup heals at once. Bowl food on two different days heals too <em>(guess)</em>.</li>
+<li>Nobody dies. Without food he is sad, then sick, and waits.</li>
+</ul>
+<h2 id="clothes">Clothes</h2>
+<p>Put it near him, he takes it into his wardrobe and wears it. Change it in his menu. Clothes stay with him, also when he is given away. Getting new clothes, or changing them once a day, counts as one gift.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>How</th>
+<th>Boost for 7 days after first wearing it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strawberry_hat</code></td>
+<td>Strawberry hat</td>
+<td>Claw machine, Coin shop</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>garden_hat</code></td>
+<td>Garden hat</td>
+<td>Claw machine, Coin shop</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>ducky_hat</code></td>
+<td>Ducky hat</td>
+<td>Coin shop</td>
+<td><strong>Big belly:</strong> full lasts 5 days instead of 3</td>
+</tr>
+<tr>
+<td><code>wizard_hat</code></td>
+<td>Little wizard</td>
+<td>Coin shop</td>
+<td><strong>Big heart:</strong> 4 gifts a day count instead of 3</td>
+</tr>
+<tr>
+<td><code>sheriff_hat</code></td>
+<td>Sheriff frog</td>
+<td>Coin shop</td>
+<td><strong>Short rest:</strong> 5 days instead of 7, if worn while breeding</td>
+</tr>
+<tr>
+<td><code>propeller_cap</code></td>
+<td>Propeller cap</td>
+<td>Coin shop</td>
+<td><strong>Jumpy:</strong> hops and wiggles more. Only fun</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A boost works only while he wears that thing. One at a time. Afterwards the thing stays as a look. A second copy starts 7 new days.</li>
+<li><strong>Coins never change:</strong> looks, odds, number of babies, number of catches.</li>
+</ul>
+<h2 id="the-home">The home</h2>
+<p>One object, one script <code>sg.home</code>. It never talks to the server and never talks to people in bubbles. Like an aquarium: <strong>2 places for grown-up frogs.</strong> More frogs need another home. No copy, no transfer. A new home comes with 20 meals in the bowl.</p>
+<ol>
+<li><strong>Worm stick:</strong> hands it out.</li>
+<li><strong>Places:</strong> a frog who wakes up near a home of his owner gets a free place and keeps it. The home tells him where it is. &quot;Make room&quot; in the menu frees a place, but only 7 days after that frog moved in; the board says how long. This also holds when he was given away, let go or is simply not there. Without it one home could serve a new pair every day (economy test). One exception: two homes side by side both offer him a place when he wakes up. The one he does not take is free again at once. Little ones (bubble, baby, kid) take none and stay beside the home.</li>
+<li><strong>Bowl:</strong> stores meals, feeds its frogs, shows how full it is.</li>
+<li><strong>Board:</strong> touch the home and see each frog: name, tummy, trust, gifts left today, can breed or when.</li>
+<li><strong>Door:</strong> nearly shut while the frogs are shy. Opens with trust.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Frog</th>
+<th>What he does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shy or Curious</td>
+<td>Sits inside at his place, looks out, does not hop</td>
+</tr>
+<tr>
+<td>Friend and more</td>
+<td>Comes out by himself, hops around, may go anywhere, is tame</td>
+</tr>
+<tr>
+<td>Grown up, no place</td>
+<td>Falls asleep and says he needs a home. No food, no gifts, no babies, but he stays well</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Breed needs both parents grown up, Friend or more, and with a place in a home nearby. The server checks trust. The frogs check the home.</li>
+<li><strong>No animesh, also not inside</strong> (lead's choice, replaces D-025): he is the same normal mesh object inside and outside, so nothing has to be swapped and he stays near 5 land impact. He still blinks, breathes and waves in there.</li>
+</ul>
+<h2 id="words">Words</h2>
+<p><strong>All bubbles are above the frog, never at the house.</strong> The frog picks his own line after a counted gift, now and then a small sign (hungry, sick), and the owner gets the two answers. Lines: those of the old home script with berry changed to bug, plus lines for bubble, pop, new clothes, new friend, last baby. His owner alone reads in chat what a new trust level brings and what to do with a new baby. The name comes first at Family. The bubble picture is a face on <code>sg_leaf</code>; the words are floating text in front of it. Without the picture the words still show.</p>
+<h2 id="links-8-so-the-land-impact-stays-5">Links: 8, so the land impact stays 5</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Faces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg_body</code></td>
+<td>0 to 4 as before, <strong>5 feet round, 6 feet webbed, 7 feet sticky</strong>. The link <code>sg_feet</code> is gone</td>
+</tr>
+<tr>
+<td><code>sg_eyes</code>, <code>sg_arm_l</code>, <code>sg_arm_r</code>, <code>sg_tail</code>, <code>sg_young</code></td>
+<td>As before</td>
+</tr>
+<tr>
+<td><code>sg_leaf</code></td>
+<td>0 lily leaf, <strong>1 speech bubble</strong></td>
+</tr>
+<tr>
+<td><code>sg_wear</code></td>
+<td><strong>0 strawberry, 1 garden, 2 ducky, 3 wizard, 4 sheriff, 5 propeller.</strong> One picture <code>wear.png</code> for all</td>
+</tr>
+</tbody>
+</table></div>
+<p>What is not in use is a speck inside the body. Goal: adult download weight below 5.5 without clothes, and below 6.5 with a hat or while talking.</p>
+<h2 id="scripts">Scripts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Script</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frog: bubble, baby, kid and adult are the same object</td>
+<td><code>sg.net</code>, <code>sg.life</code>, <code>sg.look</code>, <code>sg.menu</code></td>
+<td>The baby needs no script of its own</td>
+</tr>
+<tr>
+<td>Home</td>
+<td><code>sg.home</code></td>
+<td>Worm stick, 2 places, bowl, board, door. Contains the stick</td>
+</tr>
+<tr>
+<td>Worm stick</td>
+<td><code>sg.stick</code></td>
+<td>Worn in the hand. Draws the cord to the worm in the grass. Nothing else</td>
+</tr>
+<tr>
+<td>Bug, hat, jar</td>
+<td><code>sg.item</code></td>
+<td>Description <code>treat|cricket</code>, <code>food|soup</code>, <code>wear|ducky_hat</code>, <code>jar|cricket|20</code></td>
+</tr>
+<tr>
+<td>Frog spot</td>
+<td><code>sg.catch</code></td>
+<td>Worm, eyes, catch</td>
+</tr>
+<tr>
+<td>Claw machine</td>
+<td><code>sg.claw</code></td>
+<td>Coins and gifts</td>
+</tr>
+<tr>
+<td>Frog post</td>
+<td><code>sg.post</code></td>
+<td>Replaces <code>sg.dispense</code>; keeps the operator token entry</td>
+</tr>
+<tr>
+<td>Coin shop</td>
+<td><code>sg.shop</code></td>
+<td>Coins for homes, food and clothes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="server">Server</h2>
+<p>Same envelope and signature. <code>pond</code> is renamed <code>spot</code> everywhere; nothing is deployed, so no old names stay. Switch <code>SPOTS_ENABLED</code>, on.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Send</th>
+<th>Receive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/claim</code></td>
+<td><code>region</code>, <code>sent_at</code>; signed with the blank key</td>
+<td>As <code>/v1/bind</code>, for the owner's oldest pending frog. <code>NOTHING_PENDING</code> if there is none</td>
+</tr>
+<tr>
+<td><code>/v1/spot/quota</code></td>
+<td><code>avatar_id</code></td>
+<td><code>frogs_left</code>, <code>bugs_left</code>, <code>coins_left</code> (today), <code>coins</code> (saved), <code>resets_at</code>, <code>pending</code></td>
+</tr>
+<tr>
+<td><code>/v1/spot/catch</code></td>
+<td><code>avatar_id</code>, <code>request_id</code>, <code>frogs</code> (false when the account is too young)</td>
+<td><code>got</code> = <code>frog</code> (<code>animal_id</code>, <code>name</code>, <code>sex</code>, <code>stage</code>, <code>look</code>), <code>bug</code> (<code>kind</code> <code>treat</code>, <code>item_code</code>) or <code>coin</code> (<code>coins</code>), always with the three <code>_left</code> numbers. <code>CATCH_LIMIT</code> with <code>resets_at</code> when nothing is left</td>
+</tr>
+<tr>
+<td><code>/v1/shop/buy</code></td>
+<td><code>avatar_id</code>, <code>request_id</code>, <code>item_code</code></td>
+<td><code>kind</code>, <code>item_code</code>, <code>coins</code>. <code>NO_COINS</code> (422) takes nothing. Same identity as a spot</td>
+</tr>
+<tr>
+<td><code>/v1/claw/play</code></td>
+<td><code>avatar_id</code>, <code>request_id</code>, <code>hit</code></td>
+<td><code>kind</code> (<code>treat</code>, <code>food</code>, <code>wear</code>, or <code>coins</code> when the coins come back), <code>item_code</code>, <code>coins</code>. <code>NO_COINS</code> (422). Same identity as a spot</td>
+</tr>
+<tr>
+<td><code>/v1/post/next</code></td>
+<td>Nothing more</td>
+<td><code>waiting</code>: up to 5 of <code>avatar_id</code>, <code>animal_id</code>. Each is listed once; <code>sent</code> in the next call confirms</td>
+</tr>
+<tr>
+<td><code>/v1/resend</code> (frog)</td>
+<td><code>child_id</code></td>
+<td>Puts the child back into the post queue</td>
+</tr>
+<tr>
+<td><code>/v1/gift</code></td>
+<td>As before; <code>kind</code> is <code>food</code> (fills and counts), <code>treat</code> (only counts), <code>meal</code> (only fills), <code>wear</code></td>
+<td>As before. New reason <code>HAVE_IT</code> for clothes he owns whose boost still runs</td>
+</tr>
+<tr>
+<td><code>/v1/wear</code></td>
+<td><code>request_id</code>, <code>item_code</code> or empty</td>
+<td><code>wearing</code>, <code>boost_until</code>, <code>counted</code>, <code>trust</code>, <code>trust_level</code>, <code>gifts_left</code></td>
+</tr>
+<tr>
+<td><code>/v1/release</code></td>
+<td><code>request_id</code></td>
+<td><code>released</code>. The frog is gone for good</td>
+</tr>
+</tbody>
+</table></div>
+<p>State adds <code>wearing</code>, <code>boost_until</code>, <code>wardrobe</code> (list of codes), <code>gifts_left</code>; <code>origin</code> adds <code>starter</code>. New refusals: <code>NOT_TAME</code> (422, breeding below Friend), <code>NO_COINS</code> (422), <code>NOT_IN_WARDROBE</code> (422).</p>
+<p><strong>Blank key:</strong> one secret per build, set by the operator in the blank frog's script in-world and in the server's secrets. Never in the source. The server accepts a list, so it can be changed. With a leaked key somebody could at worst take a waiting frog; an operator can redeliver it. Claims are rate limited per owner.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

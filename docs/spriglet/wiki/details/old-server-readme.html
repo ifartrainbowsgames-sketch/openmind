@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First server</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/old-server-readme">
+<main>
+<article class="sheet">
+<h1>First server</h1>
+<p>The server before Cloudflare. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#run-it">Run it</a></li><li><a href="#rules-in-force">Rules in force</a></li><li><a href="#read-next">Read next</a></li><li><a href="#shared-files">Shared files</a></li></ul></details>
+<p><small>Note “Spriglet backend”, spriglet/README.md</small></p>
+<p>The authoritative service for Spriglet, a breedable companion in Second Life. It decides identity, genes, pedigree, births and which in-world object may act for each animal. It is independent of the rest of this repository.</p>
+<p><strong>Status:</strong> backend and protocol for the first vertical slice, plus the Gate 0 test scripts. The resident pet script is not written yet, and Gate 0 is still open.</p>
+<h2 id="run-it">Run it</h2>
+<p>You need Node 22.18 or newer. The tests start their own in-process Postgres.</p>
+<pre><code class="language-sh">npm ci
+npm run typecheck
+npm test
+npm run check:release -- agni   # lists what still blocks a launch
+</code></pre>
+<p>To deploy it, or to run the race tests on a real server, follow the <a href="runbook.html">runbook</a>.</p>
+<h2 id="rules-in-force">Rules in force</h2>
+<p>Frozen by decision D-009: three breeds per animal, seven days to mature, seven days of cooldown, and one launch batch of 600 adult founders with alleles split evenly. Later batches need 90 days of live data and their own approval, and may add at most 60 founders in any 90 days.</p>
+<h2 id="read-next">Read next</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Document</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="old-architecture.html">Architecture</a></td>
+<td>Who decides what, how duplicates are caught, and the vertical slice</td>
+</tr>
+<tr>
+<td><a href="old-protocol.html">Protocol</a></td>
+<td>Writing the in-world script</td>
+</tr>
+<tr>
+<td><a href="threat-model.html">Threat model</a></td>
+<td>Reviewing security</td>
+</tr>
+<tr>
+<td><a href="runbook.html">Runbook</a></td>
+<td>Operating the service</td>
+</tr>
+<tr>
+<td><a href="old-gate0-scripts.html">Gate 0 scripts</a></td>
+<td>Running the in-world animation test</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="shared-files">Shared files</h2>
+<ul>
+<li><code>contracts/genetics</code> and <code>test/fixtures</code> are exact copies of the Genetics lead's files in <code>docs/spriglet/genetics</code>. Change them there first. A test fails if they differ.</li>
+<li><code>contracts/asset-manifest.v1.json</code> is also read by the 3D tools in <code>art/</code>.</li>
+<li><code>art/</code> belongs to the 3D lead.</li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "registryVersion": "1.0.0",
+  "status": "Frozen by decision D-009. IDs are never renamed or reused. Display names may change.",
+  "idPolicy": "An ID is a gene code plus the order the allele was registered in. It does not encode the display name or the dominance rank.",
+  "loci": [
+    {
+      "id": "BC",
+      "name": "Base color",
+      "alleles": [
+        { "id": "BC01", "displayName": "moss" },
+        { "id": "BC02", "displayName": "butter" },
+        { "id": "BC03", "displayName": "coral" },
+        { "id": "BC04", "displayName": "pond-blue" }
+      ]
+    },
+    {
+      "id": "PT",
+      "name": "Pattern",
+      "alleles": [
+        { "id": "PT01", "displayName": "clear" },
+        { "id": "PT02", "displayName": "spots" },
+        { "id": "PT03", "displayName": "bands" },
+        { "id": "PT04", "displayName": "freckles" }
+      ]
+    },
+    {
+      "id": "ES",
+      "name": "Eye shape",
+      "alleles": [
+        { "id": "ES01", "displayName": "round" },
+        { "id": "ES02", "displayName": "oval" },
+        { "id": "ES03", "displayName": "teardrop" }
+      ]
+    },
+    {
+      "id": "EC",
+      "name": "Eye color",
+      "alleles": [
+        { "id": "EC01", "displayName": "cocoa" },
+        { "id": "EC02", "displayName": "amber" },
+        { "id": "EC03", "displayName": "jade" },
+        { "id": "EC04", "displayName": "midnight" }
+      ]
+    },
+    {
+      "id": "CR",
+      "name": "Crest",
+      "alleles": [
+        { "id": "CR01", "displayName": "petal", "fixedColor": "coral red" },
+        { "id": "CR02", "displayName": "scallop", "fixedColor": "pale yellow" },
+        { "id": "CR03", "displayName": "twin-leaf", "fixedColor": "leaf green" }
+      ]
+    },
+    {
+      "id": "TL",
+      "name": "Tail",
+      "alleles": [
+        { "id": "TL01", "displayName": "leaf", "fixedColor": "leaf green" },
+        { "id": "TL02", "displayName": "heart-leaf", "fixedColor": "coral red" },
+        { "id": "TL03", "displayName": "sprout", "fixedColor": "leaf green" }
+      ]
+    }
+  ]
+}

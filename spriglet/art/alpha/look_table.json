@@ -1,0 +1,883 @@
+{
+ "note": "Tints are LSL colors (0 to 1). Second Life multiplies them with the texture. Upload each texture once.",
+ "BC": {
+  "BC01": {
+   "name": "moss",
+   "skin_tint": [
+    0.7527,
+    0.6998,
+    0.2943
+   ],
+   "outline_tint": [
+    0.3725,
+    0.2902,
+    0.0941
+   ],
+   "pattern_tint": [
+    0.9255,
+    0.7608,
+    0.3725
+   ]
+  },
+  "BC02": {
+   "name": "butter",
+   "skin_tint": [
+    0.9708,
+    0.8212,
+    0.3979
+   ],
+   "outline_tint": [
+    0.5412,
+    0.3529,
+    0.1255
+   ],
+   "pattern_tint": [
+    0.9804,
+    0.9137,
+    0.6902
+   ]
+  },
+  "BC03": {
+   "name": "coral",
+   "skin_tint": [
+    0.9232,
+    0.5551,
+    0.4554
+   ],
+   "outline_tint": [
+    0.4784,
+    0.1961,
+    0.1333
+   ],
+   "pattern_tint": [
+    0.9647,
+    0.7882,
+    0.6431
+   ]
+  },
+  "BC04": {
+   "name": "pond-blue",
+   "skin_tint": [
+    0.5542,
+    0.7593,
+    0.7496
+   ],
+   "outline_tint": [
+    0.1843,
+    0.3333,
+    0.3765
+   ],
+   "pattern_tint": [
+    0.7765,
+    0.8784,
+    0.8157
+   ]
+  },
+  "BC05": {
+   "name": "lavender",
+   "skin_tint": [
+    0.7247,
+    0.6472,
+    0.875
+   ],
+   "outline_tint": [
+    0.2902,
+    0.2078,
+    0.4196
+   ],
+   "pattern_tint": [
+    0.902,
+    0.8392,
+    0.949
+   ]
+  },
+  "BC06": {
+   "name": "bubblegum",
+   "skin_tint": [
+    0.9996,
+    0.6399,
+    0.7577
+   ],
+   "outline_tint": [
+    0.5412,
+    0.2,
+    0.3333
+   ],
+   "pattern_tint": [
+    1.0,
+    0.8588,
+    0.902
+   ]
+  },
+  "BC07": {
+   "name": "snow",
+   "skin_tint": [
+    0.9709,
+    0.9822,
+    0.958
+   ],
+   "outline_tint": [
+    0.4196,
+    0.4157,
+    0.4706
+   ],
+   "pattern_tint": [
+    0.6627,
+    0.749,
+    0.8471
+   ]
+  },
+  "BC08": {
+   "name": "midnight",
+   "skin_tint": [
+    0.3343,
+    0.3526,
+    0.5386
+   ],
+   "outline_tint": [
+    0.1098,
+    0.1137,
+    0.2275
+   ],
+   "pattern_tint": [
+    0.6627,
+    0.7059,
+    0.9176
+   ]
+  }
+ },
+ "BL": {
+  "BL01": {
+   "name": "cream",
+   "tint": [
+    0.9843,
+    0.8627,
+    0.6824
+   ]
+  },
+  "BL02": {
+   "name": "peach",
+   "tint": [
+    0.9882,
+    0.7765,
+    0.6745
+   ]
+  },
+  "BL03": {
+   "name": "mint",
+   "tint": [
+    0.8118,
+    0.9176,
+    0.7765
+   ]
+  },
+  "BL04": {
+   "name": "sky",
+   "tint": [
+    0.7961,
+    0.8902,
+    0.9569
+   ]
+  }
+ },
+ "PT": {
+  "PT01": {
+   "name": "spots",
+   "texture": "pattern_spots"
+  },
+  "PT02": {
+   "name": "clear",
+   "texture": "pattern_clear"
+  },
+  "PT03": {
+   "name": "freckles",
+   "texture": "pattern_freckles"
+  },
+  "PT04": {
+   "name": "bands",
+   "texture": "pattern_bands"
+  },
+  "PT05": {
+   "name": "hearts",
+   "texture": "pattern_hearts"
+  },
+  "PT06": {
+   "name": "stars",
+   "texture": "pattern_stars"
+  },
+  "PT07": {
+   "name": "strawberry",
+   "texture": "pattern_strawberry"
+  },
+  "PT08": {
+   "name": "galaxy",
+   "texture": "pattern_galaxy"
+  }
+ },
+ "ES": {
+  "ES01": {
+   "name": "round",
+   "eye_face": 0,
+   "lid_face": 3
+  },
+  "ES02": {
+   "name": "oval",
+   "eye_face": 1,
+   "lid_face": 4
+  },
+  "ES03": {
+   "name": "teardrop",
+   "eye_face": 2,
+   "lid_face": 5
+  }
+ },
+ "EC": {
+  "EC01": {
+   "name": "cocoa",
+   "texture": "eyes_a",
+   "column": 0
+  },
+  "EC02": {
+   "name": "amber",
+   "texture": "eyes_a",
+   "column": 1
+  },
+  "EC03": {
+   "name": "jade",
+   "texture": "eyes_a",
+   "column": 2
+  },
+  "EC04": {
+   "name": "ocean",
+   "texture": "eyes_a",
+   "column": 3
+  },
+  "EC05": {
+   "name": "rose",
+   "texture": "eyes_b",
+   "column": 0
+  },
+  "EC06": {
+   "name": "violet",
+   "texture": "eyes_b",
+   "column": 1
+  },
+  "EC07": {
+   "name": "gold",
+   "texture": "eyes_b",
+   "column": 2
+  },
+  "EC08": {
+   "name": "rainbow",
+   "texture": "eyes_b",
+   "column": 3
+  }
+ },
+ "PU": {
+  "PU01": {
+   "name": "round",
+   "row": 0
+  },
+  "PU02": {
+   "name": "star",
+   "row": 1
+  },
+  "PU03": {
+   "name": "heart",
+   "row": 2
+  },
+  "PU04": {
+   "name": "moon",
+   "row": 3
+  }
+ },
+ "FT": {
+  "FT01": {
+   "name": "round",
+   "face": 5
+  },
+  "FT02": {
+   "name": "webbed",
+   "face": 6
+  },
+  "FT03": {
+   "name": "sticky",
+   "face": 7
+  }
+ },
+ "TL": {
+  "TL01": {
+   "name": "leaf",
+   "face": 0
+  },
+  "TL02": {
+   "name": "heart-leaf",
+   "face": 1
+  },
+  "TL03": {
+   "name": "sprout",
+   "face": 2
+  },
+  "TL04": {
+   "name": "flower",
+   "face": 3
+  },
+  "TL05": {
+   "name": "shell",
+   "face": 4
+  },
+  "TL06": {
+   "name": "star",
+   "face": 5
+  }
+ },
+ "GL": {
+  "GL01": {
+   "name": "none",
+   "body_glitter": null,
+   "tail_sparkle": "young_sparkle",
+   "tint": [
+    0.9098,
+    0.9412,
+    1.0
+   ]
+  },
+  "GL02": {
+   "name": "gold",
+   "body_glitter": "glitter",
+   "tail_sparkle": "young_sparkle",
+   "tint": [
+    1.0,
+    0.8314,
+    0.3686
+   ]
+  },
+  "GL03": {
+   "name": "pearl",
+   "body_glitter": "glitter",
+   "tail_sparkle": "young_sparkle",
+   "tint": [
+    1.0,
+    0.949,
+    0.9843
+   ]
+  },
+  "GL04": {
+   "name": "rainbow",
+   "body_glitter": "glitter_rainbow",
+   "tail_sparkle": "young_sparkle_rainbow",
+   "tint": [
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "WEAR": {
+  "strawberry_hat": {
+   "name": "strawberry",
+   "face": 0
+  },
+  "garden_hat": {
+   "name": "garden",
+   "face": 1
+  },
+  "ducky_hat": {
+   "name": "ducky",
+   "face": 2
+  },
+  "wizard_hat": {
+   "name": "wizard",
+   "face": 3
+  },
+  "sheriff_hat": {
+   "name": "sheriff",
+   "face": 4
+  },
+  "propeller_cap": {
+   "name": "propeller",
+   "face": 5
+  }
+ },
+ "eye_cells": {
+  "repeats": [
+   0.25,
+   0.25
+  ],
+  "offset_by_EC_PU": {
+   "EC01_PU01": [
+    -0.375,
+    0.375
+   ],
+   "EC01_PU02": [
+    -0.375,
+    0.125
+   ],
+   "EC01_PU03": [
+    -0.375,
+    -0.125
+   ],
+   "EC01_PU04": [
+    -0.375,
+    -0.375
+   ],
+   "EC02_PU01": [
+    -0.125,
+    0.375
+   ],
+   "EC02_PU02": [
+    -0.125,
+    0.125
+   ],
+   "EC02_PU03": [
+    -0.125,
+    -0.125
+   ],
+   "EC02_PU04": [
+    -0.125,
+    -0.375
+   ],
+   "EC03_PU01": [
+    0.125,
+    0.375
+   ],
+   "EC03_PU02": [
+    0.125,
+    0.125
+   ],
+   "EC03_PU03": [
+    0.125,
+    -0.125
+   ],
+   "EC03_PU04": [
+    0.125,
+    -0.375
+   ],
+   "EC04_PU01": [
+    0.375,
+    0.375
+   ],
+   "EC04_PU02": [
+    0.375,
+    0.125
+   ],
+   "EC04_PU03": [
+    0.375,
+    -0.125
+   ],
+   "EC04_PU04": [
+    0.375,
+    -0.375
+   ],
+   "EC05_PU01": [
+    -0.375,
+    0.375
+   ],
+   "EC05_PU02": [
+    -0.375,
+    0.125
+   ],
+   "EC05_PU03": [
+    -0.375,
+    -0.125
+   ],
+   "EC05_PU04": [
+    -0.375,
+    -0.375
+   ],
+   "EC06_PU01": [
+    -0.125,
+    0.375
+   ],
+   "EC06_PU02": [
+    -0.125,
+    0.125
+   ],
+   "EC06_PU03": [
+    -0.125,
+    -0.125
+   ],
+   "EC06_PU04": [
+    -0.125,
+    -0.375
+   ],
+   "EC07_PU01": [
+    0.125,
+    0.375
+   ],
+   "EC07_PU02": [
+    0.125,
+    0.125
+   ],
+   "EC07_PU03": [
+    0.125,
+    -0.125
+   ],
+   "EC07_PU04": [
+    0.125,
+    -0.375
+   ],
+   "EC08_PU01": [
+    0.375,
+    0.375
+   ],
+   "EC08_PU02": [
+    0.375,
+    0.125
+   ],
+   "EC08_PU03": [
+    0.375,
+    -0.125
+   ],
+   "EC08_PU04": [
+    0.375,
+    -0.375
+   ]
+  }
+ },
+ "eyelids": {
+  "texture": "eyelids",
+  "tint": "BC skin_tint",
+  "columns": 8,
+  "rows": 4,
+  "blink_loop": {
+   "start": 0,
+   "length": 24,
+   "fps": 8
+  },
+  "still_frames": {
+   "sleeping": 24,
+   "happy": 25,
+   "sleepy": 26,
+   "shy": 27,
+   "grumpy": 28,
+   "sad": 29,
+   "squint": 30,
+   "peek": 31
+  }
+ },
+ "tail_sparkle_anim": {
+  "columns": 2,
+  "rows": 2,
+  "fps": 5
+ },
+ "faces": {
+  "sg_body": [
+   {
+    "texture": "skin",
+    "tint": "BC skin_tint",
+    "alpha_mode": "none"
+   },
+   {
+    "texture": "belly",
+    "tint": "BL tint",
+    "alpha_mode": "blend"
+   },
+   {
+    "texture": "PT texture",
+    "tint": "BC pattern_tint",
+    "alpha_mode": "blend"
+   },
+   {
+    "texture": "blank",
+    "tint": "BC outline_tint",
+    "alpha_mode": "none",
+    "fullbright": false
+   },
+   {
+    "texture": "GL body_glitter",
+    "tint": "GL tint",
+    "alpha_mode": "blend",
+    "fullbright": true,
+    "hidden_when": "GL01"
+   },
+   {
+    "texture": "feet",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "FT"
+   },
+   {
+    "texture": "feet",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "FT"
+   },
+   {
+    "texture": "feet",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "FT"
+   }
+  ],
+  "sg_eyes": [
+   {
+    "texture": "EC texture",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cell": "eye_cells",
+    "alpha_mode": "none",
+    "shown_when": "ES"
+   },
+   {
+    "texture": "EC texture",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cell": "eye_cells",
+    "alpha_mode": "none",
+    "shown_when": "ES"
+   },
+   {
+    "texture": "EC texture",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cell": "eye_cells",
+    "alpha_mode": "none",
+    "shown_when": "ES"
+   },
+   {
+    "texture": "eyelids",
+    "tint": "BC skin_tint",
+    "alpha_mode": "mask 128",
+    "shown_when": "ES"
+   },
+   {
+    "texture": "eyelids",
+    "tint": "BC skin_tint",
+    "alpha_mode": "mask 128",
+    "shown_when": "ES"
+   },
+   {
+    "texture": "eyelids",
+    "tint": "BC skin_tint",
+    "alpha_mode": "mask 128",
+    "shown_when": "ES"
+   }
+  ],
+  "sg_arm_l": [
+   {
+    "texture": "skin",
+    "tint": "BC skin_tint",
+    "alpha_mode": "none"
+   },
+   {
+    "texture": "blank",
+    "tint": "BC outline_tint",
+    "alpha_mode": "none"
+   }
+  ],
+  "sg_arm_r": [
+   {
+    "texture": "skin",
+    "tint": "BC skin_tint",
+    "alpha_mode": "none"
+   },
+   {
+    "texture": "blank",
+    "tint": "BC outline_tint",
+    "alpha_mode": "none"
+   }
+  ],
+  "sg_tail": [
+   {
+    "texture": "tails",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "TL"
+   },
+   {
+    "texture": "tails",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "TL"
+   },
+   {
+    "texture": "tails",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "TL"
+   },
+   {
+    "texture": "tails",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "TL"
+   },
+   {
+    "texture": "tails",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "TL"
+   },
+   {
+    "texture": "tails",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "TL"
+   }
+  ],
+  "sg_young": [
+   {
+    "texture": "young_tail",
+    "tint": "BC skin_tint",
+    "alpha_mode": "none"
+   },
+   {
+    "texture": "blank",
+    "tint": "BC outline_tint",
+    "alpha_mode": "none"
+   },
+   {
+    "texture": "jelly",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "blend",
+    "shown_when": "jelly"
+   },
+   {
+    "texture": "GL tail_sparkle",
+    "tint": "GL tint",
+    "alpha_mode": "blend",
+    "fullbright": true
+   },
+   {
+    "texture": "young_tail",
+    "tint": "BC skin_tint",
+    "alpha_mode": "blend"
+   }
+  ],
+  "sg_leaf": [
+   {
+    "texture": "tails",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "jelly, baby"
+   },
+   {
+    "texture": "speech",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "fullbright": true,
+    "shown_when": "talking"
+   }
+  ],
+  "sg_wear": [
+   {
+    "texture": "wear",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "WEAR"
+   },
+   {
+    "texture": "wear",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "WEAR"
+   },
+   {
+    "texture": "wear",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "WEAR"
+   },
+   {
+    "texture": "wear",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "WEAR"
+   },
+   {
+    "texture": "wear",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "WEAR"
+   },
+   {
+    "texture": "wear",
+    "tint": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "alpha_mode": "none",
+    "shown_when": "WEAR"
+   }
+  ]
+ }
+}
