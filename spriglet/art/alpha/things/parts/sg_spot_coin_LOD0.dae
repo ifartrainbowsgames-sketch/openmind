@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_spot_coin_f0_coin-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_spot_coin_f0_coin" name="sg_spot_coin_f0_coin"><instance_effect url="#sg_spot_coin_f0_coin-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_spot_coin-mesh" name="sg_spot_coin"><mesh>
+<source id="sg_spot_coin-positions"><float_array id="sg_spot_coin-positions-array" count="60">-0.011199744 -0.08245 -0.095934295 -0.011199744 -0.08145 -0.095934295 -0.010199744 -0.08245 -0.095934295 -0.0075 -0.07125 -0.012274407 -0.0075 -0.034926471 -0.075188605 -0.0075 -0.034926471 0.048220015 -0.0075 0.001397059 -0.012274407 -0.0075 0.034926471 -0.075188605 -0.0075 0.034926471 0.048220015 -0.0075 0.07125 -0.012274407 0.0075 -0.07125 -0.012274407 0.0075 -0.034926471 -0.075188605 0.0075 -0.034926471 0.048220015 0.0075 0.001397059 -0.012274407 0.0075 0.034926471 -0.075188605 0.0075 0.034926471 0.048220015 0.0075 0.07125 -0.012274407 0.010199744 0.08245 0.095934295 0.011199744 0.08145 0.095934295 0.011199744 0.08245 0.095934295</float_array><technique_common><accessor source="#sg_spot_coin-positions-array" count="20" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_spot_coin-normals"><float_array id="sg_spot_coin-normals-array" count="9">-1 0 0 0 0 -1 1 0 0</float_array><technique_common><accessor source="#sg_spot_coin-normals-array" count="3" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_spot_coin-map-0"><float_array id="sg_spot_coin-map-0-array" count="16">0 0 0.011686523 0.750384833 0.068565445 0.651867651 0.068565445 0.848132349 0.124555633 0.750384833 0.181434555 0.651867651 0.181434555 0.848132349 0.238313477 0.750384833</float_array><technique_common><accessor source="#sg_spot_coin-map-0-array" count="8" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_spot_coin-vertices"><input semantic="POSITION" source="#sg_spot_coin-positions"/></vertices>
+<triangles material="sg_spot_coin_f0_coin" count="14"><input semantic="VERTEX" source="#sg_spot_coin-vertices" offset="0"/><input semantic="NORMAL" source="#sg_spot_coin-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_spot_coin-map-0" offset="2" set="0"/><p>16 2 7 15 2 6 13 2 4 15 2 6 12 2 3 13 2 4 12 2 3 10 2 1 13 2 4 10 2 1 11 2 2 13 2 4 11 2 2 14 2 5 13 2 4 14 2 5 16 2 7 13 2 4 6 0 4 8 0 6 9 0 7 6 0 4 5 0 3 8 0 6 6 0 4 3 0 1 5 0 3 6 0 4 4 0 2 3 0 1 6 0 4 7 0 5 4 0 2 6 0 4 9 0 7 7 0 5 0 1 0 1 1 0 2 1 0 19 1 0 18 1 0 17 1 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_spot_coin" name="sg_spot_coin" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_spot_coin-mesh" name="sg_spot_coin"><bind_material><technique_common><instance_material symbol="sg_spot_coin_f0_coin" target="#sg_spot_coin_f0_coin"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

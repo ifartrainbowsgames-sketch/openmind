@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripts</title>
+<meta name="keywords" content="lsl script sg.net sg.life sg.look sg.menu command demo permissions memory">
+<link rel="stylesheet" href="assets/wiki.css">
+</head>
+<body data-page="scripts">
+<main>
+<article class="sheet">
+<h1>Scripts</h1>
+<p class="lead">Eleven scripts, written and checked on the PC. They are in <code>spriglet\lsl\alpha</code>.</p>
+
+<h2 id="which">Which script goes where</h2>
+<div class="scroll"><table>
+<thead><tr><th>Object</th><th>Scripts</th><th>What they do</th></tr></thead>
+<tbody>
+<tr><th rowspan="4">Frog</th><td><code>sg.net</code></td><td>Talks to the server</td></tr>
+<tr><td><code>sg.life</code></td><td>Size, hopping, his place in the home</td></tr>
+<tr><td><code>sg.look</code></td><td>Colors, eyes, hats, sounds. All picture numbers go in here. Also tells the owner what is new: trust, a baby</td></tr>
+<tr><td><code>sg.menu</code></td><td>Menus and everything he says</td></tr>
+<tr><th>Home</th><td><code>sg.home</code></td><td>Worm stick, places, bowl, board, door</td></tr>
+<tr><th>Worm stick</th><td><code>sg.stick</code></td><td>The cord to the worm</td></tr>
+<tr><th>Frog spot</th><td><code>sg.catch</code></td><td>Catching</td></tr>
+<tr><th>Claw machine</th><td><code>sg.claw</code></td><td>Three tries, one prize</td></tr>
+<tr><th>Coin shop</th><td><code>sg.shop</code></td><td>Things for coins</td></tr>
+<tr><th>Frog post</th><td><code>sg.post</code></td><td>Sends babies to their owners</td></tr>
+<tr><th>Bug, food, hat, jar</th><td><code>sg.item</code></td><td>Offers itself to the nearest frog or bowl</td></tr>
+</tbody></table></div>
+<p>The bubble, the baby, the kid and the grown-up are the same object, so the four frog scripts are enough for all of them.</p>
+
+<h2 id="rules">Rules when you put them in</h2>
+<ul>
+<li>One avatar makes everything. All parts of the game must have the same creator.</li>
+<li>Save every script with <strong>Mono</strong> ticked.</li>
+<li>The body is the root of the frog: select it last when you link.</li>
+<li>The blank frog and his scripts: next owner <strong>no modify, no copy</strong>. Otherwise somebody could read his key.</li>
+<li>Never give an object to a group.</li>
+</ul>
+
+<h2 id="names">Names of the things inside</h2>
+<p>The grass, the claw machine and the shop hand out what is inside them. They find it by its name, and players see the same name in their inventory. It is always “Spriglet” and the thing:</p>
+<div class="scroll"><table>
+<thead><tr><th>In the</th><th>Put in</th></tr></thead>
+<tbody>
+<tr><th>Frog spot</th><td>One blank frog, <code>Spriglet fruit fly</code>, <code>Spriglet cricket</code>, <code>Spriglet worm</code>, <code>Spriglet moth</code></td></tr>
+<tr><th>Claw machine</th><td>The same four bugs, <code>Spriglet soup</code>, and the six hats, for example <code>Spriglet ducky hat</code></td></tr>
+<tr><th>Coin shop</th><td><code>Spriglet home</code>, <code>Spriglet jar cricket</code>, <code>Spriglet jar worm</code>, <code>Spriglet soup</code>, the six hats, <code>Spriglet worm stick</code></td></tr>
+<tr><th>Home</th><td><code>Spriglet worm stick</code></td></tr>
+<tr><th>Frog post</th><td>One blank frog. The post has no model yet, a plain box is enough</td></tr>
+</tbody></table></div>
+<p>The hats: strawberry hat, garden hat, ducky hat, wizard hat, sheriff hat, propeller cap.</p>
+
+<h2 id="commands">Commands in chat</h2>
+<div class="scroll"><table>
+<thead><tr><th>Say</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><th><code>/7340 demo adult f BC05 PT03 GL02 ducky_hat</code></th><td>A blank frog shows this look without a server. A reset ends it</td></tr>
+<tr><th><code>/7340 rest</code></th><td>He stands still. Say it again and he goes on</td></tr>
+<tr><th><code>/7340 checkin</code></th><td>He asks the server now</td></tr>
+<tr><th><code>/7340 selftest</code></th><td>Checks his signature: PASS or FAIL</td></tr>
+</tbody></table></div>
+<p>For the demo write the age (<code>jelly</code>, <code>baby</code>, <code>kid</code> or <code>adult</code>), <code>m</code> or <code>f</code>, then as many codes as you like, and a hat if you want one.</p>
+
+<h3 id="codes">Codes of all looks</h3>
+<div class="scroll"><table>
+<thead><tr><th>Trait</th><th>Codes</th></tr></thead>
+<tbody>
+<tr><th>Body color</th><td><code>BC01</code> moss, <code>BC02</code> butter, <code>BC03</code> coral, <code>BC04</code> pond blue, <code>BC05</code> lavender, <code>BC06</code> bubblegum, <code>BC07</code> snow, <code>BC08</code> midnight</td></tr>
+<tr><th>Belly</th><td><code>BL01</code> cream, <code>BL02</code> peach, <code>BL03</code> mint, <code>BL04</code> sky</td></tr>
+<tr><th>Pattern</th><td><code>PT01</code> spots, <code>PT02</code> clear, <code>PT03</code> freckles, <code>PT04</code> bands, <code>PT05</code> hearts, <code>PT06</code> stars, <code>PT07</code> strawberry, <code>PT08</code> galaxy</td></tr>
+<tr><th>Glitter</th><td><code>GL01</code> none, <code>GL02</code> gold, <code>GL03</code> pearl, <code>GL04</code> rainbow</td></tr>
+<tr><th>Eye color</th><td><code>EC01</code> cocoa, <code>EC02</code> amber, <code>EC03</code> jade, <code>EC04</code> ocean, <code>EC05</code> rose, <code>EC06</code> violet, <code>EC07</code> gold, <code>EC08</code> rainbow</td></tr>
+<tr><th>Pupil</th><td><code>PU01</code> round, <code>PU02</code> star, <code>PU03</code> heart, <code>PU04</code> moon</td></tr>
+<tr><th>Eye shape</th><td><code>ES01</code> round, <code>ES02</code> oval, <code>ES03</code> teardrop</td></tr>
+<tr><th>Feet</th><td><code>FT01</code> round, <code>FT02</code> webbed, <code>FT03</code> sticky</td></tr>
+<tr><th>Tail</th><td><code>TL01</code> leaf, <code>TL02</code> heart leaf, <code>TL03</code> sprout, <code>TL04</code> flower, <code>TL05</code> shell, <code>TL06</code> star</td></tr>
+</tbody></table></div>
+<p>Hats: <code>strawberry_hat</code>, <code>garden_hat</code>, <code>ducky_hat</code>, <code>wizard_hat</code>, <code>sheriff_hat</code>, <code>propeller_cap</code>.</p>
+
+<h2 id="more">Exact steps</h2>
+<ul>
+<li><a href="details/scripts-readme.html">Building every object, permissions and messages</a></li>
+<li><a href="details/server-protocol.html">What scripts and server say to each other</a></li>
+<li><a href="details/mesh-kit.html">Parts, faces, pictures and sizes of the frog</a></li>
+</ul>
+</article>
+</main>
+<script src="assets/wiki.js"></script>
+</body>
+</html>

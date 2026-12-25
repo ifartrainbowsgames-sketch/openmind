@@ -1,0 +1,40 @@
+{
+  "fixtureVersion": "1.0.0",
+  "origin": "Written by hand from the approved order. Not produced by the engine.",
+  "meaning": "[first allele, second allele, allele shown]. Reversing the first two must give the same result.",
+  "cases": {
+    "BC": [
+      ["BC01", "BC01", "BC01"], ["BC01", "BC02", "BC01"], ["BC01", "BC03", "BC01"], ["BC01", "BC04", "BC01"],
+      ["BC02", "BC02", "BC02"], ["BC02", "BC03", "BC02"], ["BC02", "BC04", "BC02"],
+      ["BC03", "BC03", "BC03"], ["BC03", "BC04", "BC03"],
+      ["BC04", "BC04", "BC04"]
+    ],
+    "PT": [
+      ["PT01", "PT01", "PT01"], ["PT01", "PT02", "PT02"], ["PT01", "PT03", "PT01"], ["PT01", "PT04", "PT01"],
+      ["PT02", "PT02", "PT02"], ["PT02", "PT03", "PT02"], ["PT02", "PT04", "PT02"],
+      ["PT03", "PT03", "PT03"], ["PT03", "PT04", "PT04"],
+      ["PT04", "PT04", "PT04"]
+    ],
+    "ES": [
+      ["ES01", "ES01", "ES01"], ["ES01", "ES02", "ES01"], ["ES01", "ES03", "ES01"],
+      ["ES02", "ES02", "ES02"], ["ES02", "ES03", "ES02"],
+      ["ES03", "ES03", "ES03"]
+    ],
+    "EC": [
+      ["EC01", "EC01", "EC01"], ["EC01", "EC02", "EC01"], ["EC01", "EC03", "EC01"], ["EC01", "EC04", "EC01"],
+      ["EC02", "EC02", "EC02"], ["EC02", "EC03", "EC02"], ["EC02", "EC04", "EC02"],
+      ["EC03", "EC03", "EC03"], ["EC03", "EC04", "EC03"],
+      ["EC04", "EC04", "EC04"]
+    ],
+    "CR": [
+      ["CR01", "CR01", "CR01"], ["CR01", "CR02", "CR01"], ["CR01", "CR03", "CR01"],
+      ["CR02", "CR02", "CR02"], ["CR02", "CR03", "CR02"],
+      ["CR03", "CR03", "CR03"]
+    ],
+    "TL": [
+      ["TL01", "TL01", "TL01"], ["TL01", "TL02", "TL01"], ["TL01", "TL03", "TL01"],
+      ["TL02", "TL02", "TL02"], ["TL02", "TL03", "TL02"],
+      ["TL03", "TL03", "TL03"]
+    ]
+  }
+}

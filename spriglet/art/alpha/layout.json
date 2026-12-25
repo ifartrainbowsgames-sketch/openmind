@@ -1,0 +1,297 @@
+{
+ "note": "Metres and link-local axes: +X forward, +Y his left, +Z up. offset = llSetLinkPrimitiveParams PRIM_POS_LOCAL at adult boy size; multiply offset and size by the growth scale. Rotation is zero for every link.",
+ "ground_below_root": 0.17095,
+ "links": {
+  "sg_body": {
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.38,
+    0.4038,
+    0.3419
+   ],
+   "faces": [
+    "skin",
+    "belly",
+    "pattern",
+    "outline",
+    "glitter",
+    "feet_round",
+    "feet_webbed",
+    "feet_sticky"
+   ]
+  },
+  "sg_eyes": {
+   "offset": [
+    0.10757,
+    0.0,
+    0.07623
+   ],
+   "size": [
+    0.33,
+    0.39,
+    0.39
+   ],
+   "faces": [
+    "round",
+    "oval",
+    "teardrop",
+    "lid_round",
+    "lid_oval",
+    "lid_teardrop"
+   ]
+  },
+  "sg_arm_l": {
+   "offset": [
+    0.12002,
+    0.1191,
+    -0.02998
+   ],
+   "size": [
+    0.37,
+    0.37,
+    0.37
+   ],
+   "faces": [
+    "skin",
+    "outline"
+   ]
+  },
+  "sg_arm_r": {
+   "offset": [
+    0.12002,
+    -0.1191,
+    -0.02998
+   ],
+   "size": [
+    0.37,
+    0.37,
+    0.37
+   ],
+   "faces": [
+    "skin",
+    "outline"
+   ]
+  },
+  "sg_tail": {
+   "offset": [
+    -0.15418,
+    0.0,
+    -0.11695
+   ],
+   "size": [
+    0.37,
+    0.37,
+    0.37
+   ],
+   "faces": [
+    "leaf",
+    "heart_leaf",
+    "sprout",
+    "flower",
+    "shell",
+    "star"
+   ]
+  },
+  "sg_young": {
+   "offset": [
+    -0.14215,
+    -0.1421,
+    -0.03487
+   ],
+   "size": [
+    0.97209,
+    0.81619,
+    0.99583
+   ],
+   "faces": [
+    "glitter_tail",
+    "tail_outline",
+    "jelly",
+    "sparkle",
+    "collar"
+   ]
+  },
+  "sg_leaf": {
+   "offset": [
+    0.0059,
+    0.013,
+    -0.09895
+   ],
+   "size": [
+    0.768,
+    0.828,
+    0.144
+   ],
+   "faces": [
+    "leaf",
+    "speech"
+   ]
+  },
+  "sg_wear": {
+   "offset": [
+    0.00052,
+    0.0,
+    0.20922
+   ],
+   "size": [
+    0.338,
+    0.347,
+    0.176
+   ],
+   "faces": [
+    "strawberry",
+    "garden",
+    "ducky",
+    "wizard",
+    "sheriff",
+    "propeller"
+   ]
+  }
+ },
+ "growth": {
+  "jelly": 0.46,
+  "baby": 0.6,
+  "kid": 0.78,
+  "adult": 1.0,
+  "adult_girl": 0.94
+ },
+ "baby_sg_young": {
+  "note": "At baby, sg_young is smaller than in the bubble: size times factor, same offset. The growth scale comes on top, as for all links.",
+  "offset": [
+   -0.14215,
+   -0.1421,
+   -0.03487
+  ],
+  "size": [
+   0.81656,
+   0.6856,
+   0.8365
+  ],
+  "factor": 0.84
+ },
+ "talk": {
+  "note": "While he talks: sg_leaf at full size, face 0 hidden, face 1 shown, this PRIM_ROT_LOCAL and PRIM_POS_LOCAL. The words are the hover text of sg_leaf: it begins 0.6 x the local Z size above the middle. Offsets are for the adult boy; keep the size of sg_leaf at every stage, and take growth x (offset.z - rise) + rise for others.",
+  "rotation": [
+   0.0,
+   -0.70711,
+   0.0,
+   0.70711
+  ],
+  "size": [
+   0.768,
+   0.828,
+   0.144
+  ],
+  "rise": 0.252,
+  "offset": [
+   -0.00588,
+   0.0,
+   0.41722
+  ],
+  "offset_with_hat": [
+   -0.00588,
+   0.0,
+   0.51722
+  ]
+ },
+ "home": {
+  "ground_below_root": 0.60095,
+  "places": [
+   {
+    "name": "door",
+    "floor": [
+     0.03821,
+     0.24399,
+     -0.55095
+    ],
+    "yaw": 5.0
+   },
+   {
+    "name": "window",
+    "floor": [
+     0.03821,
+     -0.24601,
+     -0.55095
+    ],
+    "yaw": -5.0
+   }
+  ],
+  "front": {
+   "floor": [
+    0.98821,
+    0.33899,
+    -0.60095
+   ],
+   "yaw": 0.0
+  },
+  "front_window": {
+   "floor": [
+    1.04821,
+    -0.36101,
+    -0.60095
+   ],
+   "yaw": 0.0
+  },
+  "note_places": "floor = point under the frog's feet, relative to the middle of the home's root link; his root sits ground_below_root x size above it. yaw in degrees around +Z, added to the home's own rotation.",
+  "door": {
+   "shut_yaw": 0.0,
+   "opens": "positive degrees around +Z",
+   "nearly_shut": 20,
+   "wide_open": 110
+  },
+  "links": {
+   "sg_home": {
+    "offset": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     1.9136,
+     2.06618,
+     1.20629
+    ]
+   },
+   "sg_door": {
+    "offset": [
+     0.3484,
+     0.52831,
+     -0.32595
+    ],
+    "size": [
+     0.38778,
+     0.90988,
+     0.44023
+    ]
+   },
+   "sg_bowl": {
+    "offset": [
+     0.66821,
+     -0.18101,
+     -0.54975
+    ],
+    "size": [
+     0.19958,
+     0.19813,
+     0.10619
+    ]
+   },
+   "sg_board": {
+    "offset": [
+     0.46918,
+     -0.93077,
+     -0.35845
+    ],
+    "size": [
+     0.1074,
+     0.33696,
+     0.4888
+    ]
+   }
+  }
+ }
+}

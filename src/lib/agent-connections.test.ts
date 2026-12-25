@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  CONNECTION_IDS, CONNECTION_TOOLS, reviewCode, runEmployee, simulatedBrain,
+  CONNECTION_IDS, CONNECTION_TOOLS, normalizeToolResult, reviewCode, runEmployee, simulatedBrain,
   type Employee,
 } from './agent'
 
@@ -16,15 +16,15 @@ const emp = (over: Partial<Employee> = {}): Employee => ({
 })
 
 describe('connection tools', () => {
-  it('every connection has a callable tool that returns data', () => {
+  it('every connection has a callable tool that returns data', async () => {
     for (const id of CONNECTION_IDS) {
-      const out = CONNECTION_TOOLS[id].run('status')
+      const out = normalizeToolResult(await CONNECTION_TOOLS[id].run('status')).content
       expect(out.length, id).toBeGreaterThan(0)
     }
   })
 
-  it('filters by query keywords', () => {
-    const out = CONNECTION_TOOLS.gmail.run('any refund emails?')
+  it('filters by query keywords', async () => {
+    const out = normalizeToolResult(await CONNECTION_TOOLS.gmail.run('any refund emails?')).content
     expect(out.toLowerCase()).toContain('refund')
   })
 })
@@ -67,5 +67,16 @@ describe('runEmployee with connections', () => {
     const noConns = emp({ connections: [] })
     const r = await runEmployee(simulatedBrain(), noConns, 'What is on my calendar?')
     expect(r.toolCalls.map((c) => c.tool)).not.toContain('gcal')
+  })
+
+  it('routes automation and delegation tasks only through attached plugins', async () => {
+    const automationEmployee = emp({ connections: ['n8n', 'openclaw'] })
+    const n8nRun = await runEmployee(simulatedBrain(), automationEmployee, 'Run the n8n lead workflow')
+    expect(n8nRun.toolCalls.map((c) => c.tool)).toContain('n8n')
+    const delegated = await runEmployee(simulatedBrain(), automationEmployee, 'Delegate this research to OpenClaw')
+    expect(delegated.toolCalls.map((c) => c.tool)).toContain('openclaw')
+
+    const noPlugins = await runEmployee(simulatedBrain(), emp({ connections: [] }), 'Run the n8n workflow')
+    expect(noPlugins.toolCalls.map((c) => c.tool)).not.toContain('n8n')
   })
 })

@@ -1,0 +1,132 @@
+{
+  "fixtureVersion": "1.1.0",
+  "origin": "Written by hand from the rules. 'at' is seconds after the start. One day is 86400.",
+  "settings": { "breedCap": 3, "maturityDays": 7, "cooldownDays": 7, "rulesetVersion": "fixture-ruleset" },
+  "founders": [
+    { "id": "f1", "ownerId": "owner-1" },
+    { "id": "f2", "ownerId": "owner-1" },
+    { "id": "f3", "ownerId": "owner-1" }
+  ],
+  "scenarios": [
+    {
+      "id": "TXN-01", "description": "Replaying a request returns the same child and draws nothing new",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 5, "expect": { "born": "child-1", "replayed": true } },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 864000, "expect": { "born": "child-1", "replayed": true } }
+      ],
+      "final": { "births": 1, "draws": 1, "breedsUsed": { "f1": 1, "f2": 1 } }
+    },
+    {
+      "id": "TXN-02", "description": "Two requests for one parent at the same second: the first wins",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f3"], "by": "owner-1", "at": 0, "expect": { "rejected": ["ON_COOLDOWN"] } }
+      ],
+      "final": { "births": 1, "draws": 1, "breedsUsed": { "f1": 1, "f2": 1, "f3": 0 } }
+    },
+    {
+      "id": "TXN-03", "description": "The reply is lost and a script reset loses the request ID: the birth is found through the parent, and no second child is made",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f2"], "by": "owner-1", "at": 30, "expect": { "rejected": ["ON_COOLDOWN"] } },
+        { "op": "birthsOf", "parent": "f1", "expect": ["child-1"] }
+      ],
+      "final": { "births": 1, "draws": 1, "breedsUsed": { "f1": 1, "f2": 1 } }
+    },
+    {
+      "id": "TXN-04", "description": "A parent is transferred before the commit: the pairing is refused and costs nothing",
+      "steps": [
+        { "op": "transfer", "animal": "f2", "to": "owner-2" },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "rejected": ["NOT_OWNER"] } }
+      ],
+      "final": { "births": 0, "draws": 0, "breedsUsed": { "f1": 0, "f2": 0 } }
+    },
+    {
+      "id": "TXN-05", "description": "A parent is transferred after the commit: the child stays with the owner at commit, and the cooldown moves with the parent",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "transfer", "animal": "f1", "to": "owner-2" },
+        { "op": "transfer", "animal": "f2", "to": "owner-2" },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f2"], "by": "owner-2", "at": 604799, "expect": { "rejected": ["ON_COOLDOWN"] } },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f2"], "by": "owner-2", "at": 604800, "expect": { "born": "child-2" } }
+      ],
+      "final": { "births": 2, "draws": 2, "breedsUsed": { "f1": 2, "f2": 2 }, "owners": { "child-1": "owner-1", "child-2": "owner-2" } }
+    },
+    {
+      "id": "TXN-06", "description": "A suspected duplicate is frozen and cannot breed until it is released",
+      "steps": [
+        { "op": "freeze", "animal": "f1" },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "rejected": ["FROZEN"] } },
+        { "op": "unfreeze", "animal": "f1" },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 60, "expect": { "born": "child-1" } }
+      ],
+      "final": { "births": 1, "draws": 1, "breedsUsed": { "f1": 1, "f2": 1 } }
+    },
+    {
+      "id": "TXN-07", "description": "A region rollback brings back an object from before the birth: backend state decides, so nothing is bred twice",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 3600, "expect": { "born": "child-1", "replayed": true } },
+        { "op": "breed", "request": "after-rollback", "pair": ["f1", "f2"], "by": "owner-1", "at": 3600, "expect": { "rejected": ["ON_COOLDOWN"] } }
+      ],
+      "final": { "births": 1, "draws": 1, "breedsUsed": { "f1": 1, "f2": 1 } }
+    },
+    {
+      "id": "TXN-08", "description": "The cooldown keeps running through an outage, and the outage costs nothing",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "backend", "up": false },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f2"], "by": "owner-1", "at": 604800, "expect": { "rejected": ["BACKEND_UNAVAILABLE"] } },
+        { "op": "backend", "up": true },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f2"], "by": "owner-1", "at": 604801, "expect": { "born": "child-2" } }
+      ],
+      "final": { "births": 2, "draws": 2, "breedsUsed": { "f1": 2, "f2": 2 } }
+    },
+    {
+      "id": "TXN-09", "description": "Missed cooldowns do not add up: a long wait still gives one breed, then a full cooldown",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f2"], "by": "owner-1", "at": 8640000, "expect": { "born": "child-2" } },
+        { "op": "breed", "request": "r3", "pair": ["f1", "f2"], "by": "owner-1", "at": 8640001, "expect": { "rejected": ["ON_COOLDOWN"] } }
+      ],
+      "final": { "births": 2, "draws": 2, "breedsUsed": { "f1": 2, "f2": 2 } }
+    },
+    {
+      "id": "TXN-10", "description": "The draw fails before the commit: nothing changes, and the same request can succeed later",
+      "steps": [
+        { "op": "failNextDraw" },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "throws": true } },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 1, "expect": { "born": "child-1" } }
+      ],
+      "final": { "births": 1, "draws": 1, "breedsUsed": { "f1": 1, "f2": 1 } }
+    },
+    {
+      "id": "TXN-11", "description": "One request ID cannot be reused for a different pair",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r1", "pair": ["f1", "f3"], "by": "owner-1", "at": 864000, "expect": { "rejected": ["REQUEST_ID_REUSED"] } }
+      ],
+      "final": { "births": 1, "draws": 1, "breedsUsed": { "f1": 1, "f2": 1, "f3": 0 } }
+    },
+    {
+      "id": "TXN-12", "description": "A newborn waits the full maturity period, then can breed with its own parent",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r2", "pair": ["child-1", "f1"], "by": "owner-1", "at": 604799, "expect": { "rejected": ["IMMATURE", "ON_COOLDOWN"] } },
+        { "op": "breed", "request": "r2", "pair": ["child-1", "f1"], "by": "owner-1", "at": 604800, "expect": { "born": "child-2" } }
+      ],
+      "final": { "births": 2, "draws": 2, "breedsUsed": { "f1": 2, "f2": 1, "child-1": 1 } }
+    },
+    {
+      "id": "TXN-13", "description": "The third breed is the last one",
+      "steps": [
+        { "op": "breed", "request": "r1", "pair": ["f1", "f2"], "by": "owner-1", "at": 0, "expect": { "born": "child-1" } },
+        { "op": "breed", "request": "r2", "pair": ["f1", "f2"], "by": "owner-1", "at": 604800, "expect": { "born": "child-2" } },
+        { "op": "breed", "request": "r3", "pair": ["f1", "f2"], "by": "owner-1", "at": 1209600, "expect": { "born": "child-3" } },
+        { "op": "breed", "request": "r4", "pair": ["f1", "f2"], "by": "owner-1", "at": 1814400, "expect": { "rejected": ["NO_BREEDS_LEFT"] } }
+      ],
+      "final": { "births": 3, "draws": 3, "breedsUsed": { "f1": 3, "f2": 3 } }
+    }
+  ]
+}

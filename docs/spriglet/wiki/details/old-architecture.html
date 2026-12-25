@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the first server works</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/old-architecture">
+<main>
+<article class="sheet">
+<h1>How the first server works</h1>
+<p>Who decides what, with diagrams. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#who-decides-what">Who decides what</a></li><li><a href="#four-ideas-behind-the-design">Four ideas behind the design</a></li><li><a href="#states-of-an-animal">States of an animal</a></li><li><a href="#code-map">Code map</a></li><li><a href="#limits-of-the-design">Limits of the design</a></li><li><a href="#first-vertical-slice">First vertical slice</a></li></ul></details>
+<p><small>Note “Spriglet backend architecture”, spriglet/docs/ARCHITECTURE.md</small></p>
+<h2 id="who-decides-what">Who decides what</h2>
+<figure class="diagram"><img src="../pictures/old-architecture-1.svg" alt="Diagram, its text is below"></figure>
+<details class="toc"><summary>The diagram as text</summary><pre><code>flowchart LR
+  subgraph SL[&quot;Second Life (not trusted)&quot;]
+    Shell[&quot;Pet object&lt;br/&gt;one script, linkset data&quot;]
+    Owner[&quot;Owner's inventory&quot;]
+  end
+  subgraph BE[&quot;Spriglet backend (trusted)&quot;]
+    API[&quot;HTTP API&quot;]
+    DB[(&quot;Postgres&quot;)]
+  end
+  Operator[&quot;Operator&quot;]
+  Shell &lt;--&gt;|&quot;signed HTTPS&quot;| API
+  Owner --&gt;|&quot;rez, take, transfer&quot;| Shell
+  Operator --&gt;|&quot;bearer token&quot;| API
+  API --&gt; DB
+</code></pre></details>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Who decides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which animal this is, its genes, pedigree, limits and births</td>
+<td>Backend</td>
+</tr>
+<tr>
+<td>Which object may act for an animal</td>
+<td>Backend, through the lease</td>
+</tr>
+<tr>
+<td>Who owns the object</td>
+<td>Second Life. The backend records what the object reports</td>
+</tr>
+<tr>
+<td>Which traits show</td>
+<td>Backend. The script only displays them</td>
+</tr>
+<tr>
+<td>Movement, sound, food and care</td>
+<td>Script. None of it affects breeding</td>
+</tr>
+<tr>
+<td>Rules and allele IDs</td>
+<td>Genetics lead's files, copied unchanged into <code>contracts/genetics</code></td>
+</tr>
+<tr>
+<td>Links and faces</td>
+<td><code>contracts/asset-manifest.v1.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="four-ideas-behind-the-design">Four ideas behind the design</h2>
+<p><strong>1. One lease per animal.</strong> Second Life gives an object a new key each time it is rezzed. A copy carries the same linkset data, including the key that signs requests, so no secret can tell two copies apart. Instead, each rez moves a single lease forward by one <em>epoch</em>. Only the object holding the current epoch can breed or request a delivery. If a replaced object speaks again after 60 seconds, or an object shows an epoch older than one already confirmed, a second copy exists and the animal is frozen.</p>
+<p><strong>2. A birth and its delivery are separate.</strong> Second Life cannot confirm that an item arrived. The birth is saved once, in one transaction. Delivery can be repeated, because each attempt cancels the earlier ones and only one shell can bind.</p>
+<p><strong>3. The database enforces the rules that must never break.</strong> Even if the service has a bug, Postgres refuses:</p>
+<ul>
+<li>a second active object for one animal</li>
+<li>an allele that neither parent has</li>
+<li>a change to a pedigree or birth</li>
+<li>an epoch or breed count that goes down</li>
+<li>a founder beyond an approved batch, or a later batch that breaks the D-009 limits</li>
+<li>an edit to the audit log</li>
+</ul>
+<p><strong>4. Every draw can be repeated.</strong> A cryptographic seed is stored with each birth and with each founder batch. An audit can recompute the genes from it.</p>
+<h2 id="states-of-an-animal">States of an animal</h2>
+<figure class="diagram"><img src="../pictures/old-architecture-2.svg" alt="Diagram, its text is below"></figure>
+<details class="toc"><summary>The diagram as text</summary><pre><code>stateDiagram-v2
+  [*] --&gt; pending_delivery: birth or founder release
+  pending_delivery --&gt; active: a shell binds
+  pending_delivery --&gt; pending_delivery: new token, older ones cancelled
+  active --&gt; active: re-rez or transfer, epoch + 1
+  active --&gt; pending_delivery: operator redelivers, or a parent replaces an unconfirmed shell
+  active --&gt; quarantined: second copy seen
+  quarantined --&gt; active: operator picks the survivor
+  quarantined --&gt; pending_delivery: operator redelivers
+</code></pre></details>
+<h2 id="code-map">Code map</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/http.ts</code></td>
+<td>Routes, input checks, signatures and operator login</td>
+</tr>
+<tr>
+<td><code>src/lease.ts</code></td>
+<td>Check-in, lease and quarantine</td>
+</tr>
+<tr>
+<td><code>src/breeding.ts</code></td>
+<td>The birth transaction</td>
+</tr>
+<tr>
+<td><code>src/delivery.ts</code></td>
+<td>Bind tokens and shells</td>
+</tr>
+<tr>
+<td><code>src/founders.ts</code></td>
+<td>Approved founder batches</td>
+</tr>
+<tr>
+<td><code>src/admin.ts</code></td>
+<td>Redelivery, quarantine decisions and support view</td>
+</tr>
+<tr>
+<td><code>src/genetics.ts</code></td>
+<td>Inheritance, dominance and eligibility, as pure functions</td>
+</tr>
+<tr>
+<td><code>src/contracts.ts</code>, <code>src/check-release.ts</code></td>
+<td>Contract checks and release blockers</td>
+</tr>
+<tr>
+<td><code>migrations/</code></td>
+<td>Schema and database rules</td>
+</tr>
+<tr>
+<td><code>lsl/gate0/</code></td>
+<td>Gate 0 creature, probe and filler scripts. They never contact the backend</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every write to an animal happens while its row is locked. Rows are locked in ID order, so births that share parents cannot deadlock.</p>
+<h2 id="limits-of-the-design">Limits of the design</h2>
+<ul>
+<li>A same-owner duplicate looks exactly like the original. An operator has to choose which one survives.</li>
+<li>Someone who keeps an old copy can freeze the animal until an operator resolves it. They cannot breed with it or profit from it.</li>
+<li>If a rollback ever left two objects with the <em>same</em> key in different regions, the backend would see one object. We have not checked whether Second Life allows this.</li>
+<li>A sale is recorded only when the buyer rezzes the pet. Until then the backend shows the seller as owner.</li>
+<li>Groups cannot own Spriglets (D-010), but only the script can check it. The backend cannot tell a group from an avatar.</li>
+</ul>
+<h2 id="first-vertical-slice">First vertical slice</h2>
+<p>One owner, two founders, one birth, on the beta grid.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Owner</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend, schema, protocol and tests</td>
+<td>Systems</td>
+<td>In this package</td>
+</tr>
+<tr>
+<td>Frozen rules and fixtures</td>
+<td>Genetics</td>
+<td>Done (D-009)</td>
+</tr>
+<tr>
+<td>Gate 0 creature, probe and filler scripts</td>
+<td>Systems</td>
+<td>Written and tested offline. Never run in Second Life</td>
+</tr>
+<tr>
+<td>Gate 0 measurements</td>
+<td>Human operator</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>Link and face contract at 1.0.0</td>
+<td>3D and Systems</td>
+<td>Draft until Gate 0 passes</td>
+</tr>
+<tr>
+<td>Signature vectors reproduced in LSL</td>
+<td>Systems and operator</td>
+<td>Waiting</td>
+</tr>
+<tr>
+<td>Resident pet script</td>
+<td>Systems</td>
+<td>Waiting for Gate 0</td>
+</tr>
+<tr>
+<td>Newborn shell dispenser</td>
+<td>Systems</td>
+<td>Design decided (D-010). Not started</td>
+</tr>
+<tr>
+<td>Beta deployment with HTTPS</td>
+<td>Systems and Product Owner</td>
+<td>Not started</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The slice passes when</strong>, on the beta grid:</p>
+<ol>
+<li>Two founders bind, show the correct traits, breed, and deliver one child.</li>
+<li>The child shows the traits the backend stored, after a re-rez and after a script reset.</li>
+<li>A reply lost on purpose returns the same child.</li>
+<li>A deliberate duplicate is frozen, and an operator resolves it.</li>
+<li>A transfer changes the owner and keeps cooldown and breeds used.</li>
+<li>An outage during breeding costs nothing.</li>
+</ol>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

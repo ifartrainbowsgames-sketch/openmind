@@ -1,0 +1,15 @@
+{
+  "dominanceVersion": "1.0.0",
+  "registryVersion": "1.0.0",
+  "status": "Order approved by decision D-003 and frozen by D-009.",
+  "model": "complete",
+  "orderMeaning": "Most dominant first. An animal shows whichever of its two alleles comes first in this list.",
+  "order": {
+    "BC": ["BC01", "BC02", "BC03", "BC04"],
+    "PT": ["PT02", "PT01", "PT04", "PT03"],
+    "ES": ["ES01", "ES02", "ES03"],
+    "EC": ["EC01", "EC02", "EC03", "EC04"],
+    "CR": ["CR01", "CR02", "CR03"],
+    "TL": ["TL01", "TL02", "TL03"]
+  }
+}

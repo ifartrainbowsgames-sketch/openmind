@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_leaf_f0_leaf-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_leaf_f0_leaf" name="sg_leaf_f0_leaf"><instance_effect url="#sg_leaf_f0_leaf-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_leaf-mesh" name="sg_leaf"><mesh>
+<source id="sg_leaf-positions"><float_array id="sg_leaf-positions-array" count="24">-0.384 -0.414 -0.072 -0.384 -0.414 0.072 -0.384 0.414 -0.072 -0.384 0.414 0.072 0.384 -0.414 -0.072 0.384 -0.414 0.072 0.384 0.414 -0.072 0.384 0.414 0.072</float_array><technique_common><accessor source="#sg_leaf-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_leaf-normals"><float_array id="sg_leaf-normals-array" count="24">-0.346558687 0.160722869 0.924156499 -0.181653813 -0.168490493 -0.968820337 -0.174379811 0.323487185 -0.930025657 -0.092992843 -0.086254231 0.991923656 0.092992843 0.086254231 -0.991923656 0.174379811 -0.323487185 0.930025657 0.181653813 0.168490493 0.968820337 0.346558687 -0.160722869 -0.924156499</float_array><technique_common><accessor source="#sg_leaf-normals-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_leaf-map-0"><float_array id="sg_leaf-map-0-array" count="8">0 0 0 1 1 0 1 1</float_array><technique_common><accessor source="#sg_leaf-map-0-array" count="4" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_leaf-vertices"><input semantic="POSITION" source="#sg_leaf-positions"/></vertices>
+<triangles material="sg_leaf_f0_leaf" count="12"><input semantic="VERTEX" source="#sg_leaf-vertices" offset="0"/><input semantic="NORMAL" source="#sg_leaf-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_leaf-map-0" offset="2" set="0"/><p>0 1 0 2 2 2 6 4 3 0 1 0 6 4 3 4 7 1 1 3 0 5 5 2 7 6 3 1 3 0 7 6 3 3 0 1 0 1 0 4 7 2 5 5 3 0 1 0 5 5 3 1 3 1 2 2 0 3 0 2 7 6 3 2 2 0 7 6 3 6 4 1 0 1 0 1 3 2 3 0 3 0 1 0 3 0 3 2 2 1 4 7 0 6 4 2 7 6 3 4 7 0 7 6 3 5 5 1</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_leaf" name="sg_leaf" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_leaf-mesh" name="sg_leaf"><bind_material><technique_common><instance_material symbol="sg_leaf_f0_leaf" target="#sg_leaf_f0_leaf"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server</title>
+<meta name="keywords" content="cloudflare worker database key secret master online deploy local operator token">
+<link rel="stylesheet" href="assets/wiki.css">
+</head>
+<body data-page="server">
+<main>
+<article class="sheet">
+<h1>Server</h1>
+<p class="lead">The server remembers every frog and decides everything that matters. It works on this PC and is not online yet.</p>
+<p class="note"><strong>Keep this page and the server notes on this PC.</strong> Notes about running and protecting the server do not go online (<a href="decisions.html#d-010">D-010</a>).</p>
+
+<h2 id="job">What it does</h2>
+<ul>
+<li>Knows every frog: looks, parents, age, trust, hats, owner.</li>
+<li>Draws the babies, the catches and the prizes.</li>
+<li>Counts coins, gifts and rest days.</li>
+<li>Makes sure that a copied frog does not work.</li>
+</ul>
+<p>The scripts in Second Life only show what the server says. So nobody can cheat by changing a script.</p>
+
+<h2 id="start">Start it on this PC</h2>
+<p>In the folder <code>spriglet\cloud</code>:</p>
+<pre><code>npm ci
+npm run setup
+npm run dev</code></pre>
+<p>It runs at <code>http://127.0.0.1:8799</code>. Second Life cannot reach it there. For that it has to go online.</p>
+
+<h2 id="online">Bring it online</h2>
+<ol>
+<li>You make a free Cloudflare account. The free plan is enough for a few hundred frogs.</li>
+<li>Claude makes the keys with you. You save them in a password manager.</li>
+<li>You say yes, and Claude puts it online.</li>
+<li>The address goes into the five scripts that talk to it.</li>
+</ol>
+<p class="note"><strong>Do not release the 600 first frogs for the first test.</strong> Nobody needs them, every player gets the first two from the grass. It cannot be undone, and your own test frogs would get mixed up with them.</p>
+<p class="note"><strong>The master key must never get lost.</strong> Without it every frog needs help from an operator to wake up again. Whoever steals it can play every frog. Never write it into a file of the project or into a chat.</p>
+
+<h2 id="more">Exact notes</h2>
+<ul>
+<li><a href="details/server-readme.html">Settings, going online, first steps as operator</a></li>
+<li><a href="details/server-protocol.html">Every request and answer</a></li>
+<li><a href="details/economy.html">How coins and frogs grow over 26 weeks</a></li>
+</ul>
+</article>
+</main>
+<script src="assets/wiki.js"></script>
+</body>
+</html>

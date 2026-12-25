@@ -1,0 +1,2 @@
+net    sg_net               tris [6164, 756, 234, 16, 12] bytes [63765, 8901, 3066, 303] dl 0.30 [0.05, 0.1, 0.1, 0.06] size [1.126 0.396 0.275]
+net net {'download': 0.3, 'server': 0.5, 'land_impact': 1}

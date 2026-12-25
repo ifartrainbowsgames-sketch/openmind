@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first test, exact</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/pre-alpha-spec">
+<main>
+<article class="sheet">
+<h1>The first test, exact</h1>
+<p>Looks, stages, trust and parts of the frog. Back to the <a href="index.html">small print</a>.</p>
+<p class="note">Newer rules are in the <a href="game-rules.html">rulebook</a>. Where the two differ, the rulebook is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#scope">Scope</a></li><li><a href="#genes-ruleset-200-alpha1">Genes: ruleset 2.0.0-alpha.1</a></li><li><a href="#life-stages">Life stages</a></li><li><a href="#care-trust-and-gifts">Care, trust and gifts</a></li><li><a href="#pond-parked-not-in-the-pre-alpha-d-024">Pond (parked, not in the pre-alpha, D-024)</a></li><li><a href="#server-interface">Server interface</a></li><li><a href="#objects-and-links">Objects and links</a></li><li><a href="#scripts-sprigletlslalpha">Scripts: spriglet/lsl/alpha/</a></li></ul></details>
+<p><small>Note “Pre-alpha specification”, docs/spriglet/pre-alpha-spec.md</small></p>
+<blockquote>
+<p>Catching, food, clothes, home, bubbles, links and delivery are replaced by <a href="game-rules.html">game-rules-v2.md</a> (D-026).</p>
+</blockquote>
+<p>Shared contract for everyone building the pre-alpha. Date: 2026-12-24. Where older documents disagree, this file wins for the pre-alpha. Items marked <em>(guess)</em> are starting values.</p>
+<h2 id="scope">Scope</h2>
+<p>A normal (unrigged) mesh frog moved by scripts, a jelly bubble instead of an egg, ten genes, gifts and trust, and a Cloudflare server that decides everything of value. No animesh in the first test; the animesh frog for the time in the house (D-025) comes after it. Nothing is deployed, committed or uploaded without the Product Owner.</p>
+<h2 id="genes-ruleset-200-alpha1">Genes: ruleset <code>2.0.0-alpha.1</code></h2>
+<ul>
+<li>Registry: <code>spriglet/contracts/genetics/alleles.v2-alpha.json</code>. Ten genes: BC, BL, PT, ES, EC, PU, FT, TL, GL, VO. List order is dominance, most dominant first.</li>
+<li>Two alleles per gene. Each parent passes one, 50/50. Complete dominance. No mutation.</li>
+<li>Founder draws use <code>seed + &quot;:F:&quot; + gene + &quot;:&quot; + copy</code>, wild draws <code>seed + &quot;:W:&quot; + gene + &quot;:&quot; + copy</code>, as in <code>genetics.ts</code>.</li>
+<li>Randomness: a 32-byte hex <code>seed</code> stored per birth. For parent <code>A</code> or <code>B</code> and gene <code>G</code>: <code>bit = sha256(seed + &quot;:&quot; + parent + &quot;:&quot; + G)[0] &amp; 1</code> picks allele 0 or 1. <code>sex = sha256(seed + &quot;:SEX&quot;)[0] &amp; 1</code>, 0 = <code>m</code>, 1 = <code>f</code>.</li>
+<li>Breeding needs one <code>m</code> and one <code>f</code>, both adult, same owner, both present. Three breeds for life, seven days of rest. Related pairs are allowed.</li>
+<li>Founders: equal numbers of each sex; allele copies split as evenly as possible within each gene and sex. The pre-alpha batch is 20 (10 of each).</li>
+<li><strong>Wild frogs</strong> (from the pond) only carry the most dominant half of each gene's alleles (rounded up), except GL, which is always <code>GL01</code>. They have <strong>one</strong> breed for life <em>(guess)</em>. This keeps bred and founder looks special.</li>
+</ul>
+<h2 id="life-stages">Life stages</h2>
+<p>The server derives the stage from <code>born_at</code>; the script only shows it. Days are multiplied by <code>TIME_SCALE</code> (1 in production; the test setup may use 0.01).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Days</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jelly</code></td>
+<td>0 to 2 <em>(guess)</em></td>
+<td>46% size. Sleeping in a jelly bubble on a lily leaf. Body color, glittering tail</td>
+</tr>
+<tr>
+<td><code>baby</code></td>
+<td>2 to 5</td>
+<td>60% size. The bubble pops and the finished baby frog sits on the lily leaf: eyes, feet, arms, pattern, small glitter tail</td>
+</tr>
+<tr>
+<td><code>kid</code></td>
+<td>5 to 7</td>
+<td>78% size. Adult tail replaces the glitter tail</td>
+</tr>
+<tr>
+<td><code>adult</code></td>
+<td>7 on</td>
+<td>100%, girls 94%</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are no steps between bubble and baby: the owner receives the baby when he is finished. The young one has a shiny glitter tail in his own body color, only lighter toward the tips, that grows out of his body without a visible seam. Gene GL02 to GL04 adds gold, pearl or rainbow sparkle to the skin. There is no water bowl; he lives on the leaf. Wild frogs arrive as <code>baby</code>: <code>born_at</code> = catch time minus 2 days.</p>
+<h2 id="care-trust-and-gifts">Care, trust and gifts</h2>
+<ul>
+<li>Gifts: kind <code>food</code> or <code>wear</code>, with an <code>item_code</code> such as <code>berry</code>, <code>cricket</code>, <code>soup</code>, <code>strawberry_hat</code>. Three gifts per UTC day count. The same <code>wear</code> code counts once per day. Food is always used up; a wearable that did not count is kept.</li>
+<li>Trust: 0 shy, 3 curious, 10 friend, 25 best friend, 50 family. Never falls. A new owner starts at 3 (or lower if it was lower).</li>
+<li><code>hunger</code> 0 to 100: full after food, drops to 0 in 72 hours <em>(guess)</em>. Hungry below 30. Sick at 0 for more than 48 hours; <code>soup</code> heals. He never dies. Hunger pauses when he has not checked in for more than two hours.</li>
+</ul>
+<h2 id="pond-parked-not-in-the-pre-alpha-d-024">Pond (parked, not in the pre-alpha, D-024)</h2>
+<p>The server keeps the pond routes switched off with <code>PONDS_ENABLED=false</code>. The script is in <code>spriglet/lsl/parked/</code>.</p>
+<ul>
+<li>An avatar can catch <strong>two frogs per week</strong>. The week starts Monday 00:00 UTC. A miss costs nothing. Catching and nets are always free: no payment may lead to a random frog.</li>
+<li>Play: touch the pond, choose Throw net, two eyes pop up somewhere for a moment, touch the pond while they are up. Three tries per cast. The pond judges the timing; the server judges the quota.</li>
+<li>Ponds belong to the creator or operators, are no-modify, and carry their own key.</li>
+</ul>
+<h2 id="server-interface">Server interface</h2>
+<p>Cloudflare Worker plus one SQLite Durable Object per grid (named by <code>X-SecondLife-Shard</code>: <code>Production</code> or <code>Testing</code>). Code: <code>spriglet/cloud/</code>. Keep every rule in <a href="old-protocol.html"><code>spriglet/docs/PROTOCOL.md</code></a> (sizes, headers, signature <code>SPRIGLET1</code>, leases, epochs, refusal codes, retry, delivery), with the changes below. Object routes use POST.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Send, besides the signed fields</th>
+<th>Receive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/bind</code></td>
+<td><code>bind_token</code>, <code>region</code></td>
+<td>state plus <code>animal_key</code></td>
+</tr>
+<tr>
+<td><code>/v1/check-in</code></td>
+<td>nothing</td>
+<td>state</td>
+</tr>
+<tr>
+<td><code>/v1/breed</code></td>
+<td><code>partner_id</code>, <code>request_id</code>, <code>ruleset_version</code></td>
+<td><code>child_id</code>, <code>child_name</code>, <code>child_sex</code>, <code>child_look</code>, <code>cooldown_until</code></td>
+</tr>
+<tr>
+<td><code>/v1/delivery</code></td>
+<td><code>child_id</code></td>
+<td><code>animal_id</code>, <code>bind_token</code>, <code>expires_at</code></td>
+</tr>
+<tr>
+<td><code>/v1/gift</code></td>
+<td><code>request_id</code>, <code>kind</code>, <code>item_code</code></td>
+<td><code>counted</code> (bool), <code>reason</code> (<code>DAILY_LIMIT</code>, <code>SAME_WEAR</code> or empty), <code>trust</code>, <code>trust_level</code>, <code>hunger</code>, <code>sick</code></td>
+</tr>
+<tr>
+<td><code>/v1/pond/bind</code></td>
+<td><code>bind_token</code>, <code>region</code> (unsigned)</td>
+<td><code>pond_id</code>, <code>pond_key</code></td>
+</tr>
+<tr>
+<td><code>/v1/pond/quota</code></td>
+<td><code>avatar_id</code></td>
+<td><code>left</code>, <code>resets_at</code>, <code>pending</code> (count of caught frogs not delivered)</td>
+</tr>
+<tr>
+<td><code>/v1/pond/catch</code></td>
+<td><code>avatar_id</code>, <code>request_id</code></td>
+<td><code>animal_id</code>, <code>name</code>, <code>sex</code>, <code>look</code>, <code>left</code></td>
+</tr>
+<tr>
+<td><code>/v1/pond/deliver</code></td>
+<td><code>avatar_id</code></td>
+<td><code>animal_id</code>, <code>bind_token</code>, <code>expires_at</code> for the oldest pending frog</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pond bodies use <code>pond_id</code> instead of <code>animal_id</code> and have no <code>epoch</code>; they are signed the same way with <code>pond_key</code>. New refusals: <code>SAME_SEX</code> (in <code>reasons</code>, after <code>SELF_PAIR</code>), <code>CATCH_LIMIT</code> (422, with <code>resets_at</code>), <code>NOTHING_PENDING</code> (404), <code>POND_INACTIVE</code> (410).</p>
+<p>State adds to the v1 fields: <code>sex</code>, <code>stage</code>, <code>born_at</code>, <code>next_stage_at</code> (0 for adults), <code>trust</code>, <code>trust_level</code> (0 to 4), <code>hunger</code>, <code>sick</code>, <code>origin</code> (<code>founder</code>, <code>bred</code>, <code>wild</code>). <code>look</code> maps gene to allele ID, for example <code>{&quot;BC&quot;:&quot;BC03&quot;}</code>.</p>
+<p>Admin routes keep <code>Authorization: Bearer</code>, plus <code>POST /v1/admin/pond</code> (<code>owner_id</code>, <code>reason</code>; returns a one-time <code>bind_token</code>) and <code>POST /v1/admin/pond/revoke</code>. Public: <code>GET /v1/founders</code>, <code>GET /health</code>.</p>
+<h3 id="genetics-module-used-by-the-server">Genetics module, used by the server</h3>
+<p><code>spriglet/cloud/src/genetics.ts</code> is pure TypeScript using <code>node:crypto</code>:</p>
+<pre><code class="language-ts">export type Genotype = Record&lt;string, [string, string]&gt;;
+export type Look = Record&lt;string, string&gt;;
+export type Sex = &quot;m&quot; | &quot;f&quot;;
+export const RULESET_VERSION: string;
+export const LOCI: readonly string[];
+export function look(g: Genotype): Look;
+export function inherit(a: Genotype, b: Genotype, seed: string): { genotype: Genotype; sex: Sex };
+export function founders(count: number, seed: string): { genotype: Genotype; sex: Sex }[];
+export function wild(seed: string): { genotype: Genotype; sex: Sex };
+</code></pre>
+<h2 id="objects-and-links">Objects and links</h2>
+<p>Scripts find links by name. Textures and tints are set per face, so colors need no extra uploads.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Link name</th>
+<th>Faces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg_body</code> (root)</td>
+<td>0 skin (tinted by BC), 1 belly (tinted by BL), 2 pattern shell (texture by PT, tinted), 3 outline</td>
+</tr>
+<tr>
+<td><code>sg_eyes</code></td>
+<td>0 round, 1 oval, 2 teardrop. Texture sheet by EC and PU, 8 x 4 frames for blinking</td>
+</tr>
+<tr>
+<td><code>sg_arm_l</code>, <code>sg_arm_r</code></td>
+<td>0 skin, 1 outline</td>
+</tr>
+<tr>
+<td><code>sg_feet</code></td>
+<td>0 round, 1 webbed, 2 sticky</td>
+</tr>
+<tr>
+<td><code>sg_tail</code></td>
+<td>0 leaf, 1 heart-leaf, 2 sprout, 3 flower, 4 shell, 5 star</td>
+</tr>
+<tr>
+<td><code>sg_young</code></td>
+<td>0 glitter tail (tinted by BC), 1 glitter tail outline, 2 jelly bubble. Bubble only for <code>jelly</code>, tail for <code>jelly</code> and <code>baby</code></td>
+</tr>
+<tr>
+<td><code>sg_leaf</code></td>
+<td>0 lily leaf. Shown for <code>jelly</code> and <code>baby</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Extra faces from the mesh kit: <code>sg_body</code> 4 glitter; <code>sg_eyes</code> 3 to 5 eyelids (round, oval, teardrop); <code>sg_young</code> 3 tail sparkle, 4 tail collar. <code>spriglet/art/alpha/look_table.json</code> is the source for textures, tints, alpha modes, eye cells and eyelid frames; the scripts follow it.</p>
+<p>The bubble stage uses the same body and eyes, eyes closed; feet and arms appear at <code>baby</code>, the adult tail at <code>kid</code>. Approved look: <code>spriglet/art/renders/22_baby.png</code>, source <code>spriglet/art/tools/preview_tadpole.py</code>. Pivots of arms, feet and tail sit at the joint. Land impact target: 5 for the adult, measured in world later. From <code>kid</code> on, <code>sg.life</code> shrinks the hidden <code>sg_young</code> and <code>sg_leaf</code> to 0.01 m inside the body, because a hidden mesh costs land impact by its size.</p>
+<h2 id="scripts-sprigletlslalpha">Scripts: <code>spriglet/lsl/alpha/</code></h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>In</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg.net.lsl</code></td>
+<td>frog</td>
+<td>Signing, bind, check-in, breed, delivery, gift, retry, storage</td>
+</tr>
+<tr>
+<td><code>sg.life.lsl</code></td>
+<td>frog</td>
+<td>Size and movement</td>
+</tr>
+<tr>
+<td><code>sg.look.lsl</code></td>
+<td>frog</td>
+<td>Colors, eyes, sparkle, sounds, asset IDs</td>
+</tr>
+<tr>
+<td><code>sg.menu.lsl</code></td>
+<td>frog</td>
+<td>Touch menu, name tag, messages to the home</td>
+</tr>
+<tr>
+<td><code>sg.item.lsl</code></td>
+<td>gift</td>
+<td>Offers itself to a frog of the same owner, dies when accepted</td>
+</tr>
+<tr>
+<td><code>sg.home.lsl</code></td>
+<td>mushroom home</td>
+<td>Door by trust level, speech bubble</td>
+</tr>
+<tr>
+<td><code>sg.dispense.lsl</code></td>
+<td>dispenser</td>
+<td>Hands out blank frogs; operator can enter a bind token</td>
+</tr>
+</tbody>
+</table></div>
+<p>Private channel: <code>SG_CH = -7340217</code>. Messages are pipe-separated, first field a verb: <code>SG1|BLANK</code> (blank frog, region say), <code>SG1|TOKEN|&lt;token&gt;</code>, <code>SG1|ITEM|&lt;kind&gt;|&lt;item_code&gt;</code>, <code>SG1|TAKEN|&lt;item_code&gt;</code>, <code>SG1|KEEP|&lt;item_code&gt;</code> (a wearable that did not count is not used up), <code>SG1|MOOD|&lt;trust_level&gt;|&lt;mood&gt;</code>, <code>SG1|SAY|&lt;line_id&gt;|&lt;text&gt;</code>, <code>SG1|PARTNER?</code>, <code>SG1|PARTNER|&lt;animal_id&gt;|&lt;sex&gt;|&lt;stage&gt;</code>. A receiver checks that the sender has the same owner (ponds and dispensers: same creator as the frog) and that gifts have the same creator.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

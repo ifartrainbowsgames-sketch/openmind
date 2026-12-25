@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First product plan</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/product-requirements">
+<main>
+<article class="sheet">
+<h1>First product plan</h1>
+<p>The small first version without babies. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#product-promise">Product promise</a></li><li><a href="#mvp-user-experience">MVP user experience</a></li><li><a href="#product-rules">Product rules</a></li><li><a href="#launch-content">Launch content</a></li><li><a href="#performance-requirements">Performance requirements</a></li><li><a href="#integrity-requirements">Integrity requirements</a></li><li><a href="#economy-requirements">Economy requirements</a></li><li><a href="#deferred-features">Deferred features</a></li><li><a href="#definition-of-done">Definition of done</a></li></ul></details>
+<p><small>Note “Spriglet MVP Product Requirements”, docs/spriglet/product-requirements.md</small></p>
+<h2 id="product-promise">Product promise</h2>
+<p>Spriglet is a small, charming Second Life companion whose visible traits are inherited through transparent breeding rules. It should feel alive without imposing the land-impact cost of Animesh, and it must never create uncertainty about identity, ownership, or whether a breeding transaction succeeded.</p>
+<h2 id="mvp-user-experience">MVP user experience</h2>
+<p>A player can:</p>
+<ol>
+<li>Rez a Spriglet and see its stable name, generation, parents, visible traits, and inherited alleles.</li>
+<li>Watch it idle, blink, look, hop, eat, sleep, celebrate, and nuzzle another eligible Spriglet.</li>
+<li>Pair two mature Spriglets they own.</li>
+<li>See eligibility, remaining breed uses, and cooldown before confirming.</li>
+<li>Receive exactly one recorded offspring from a successful transaction.</li>
+<li>Take, re-rez, reset, or recover a Spriglet without changing its identity or genes.</li>
+<li>Add or remove one of three cosmetic accessories without affecting inheritance.</li>
+</ol>
+<h2 id="product-rules">Product rules</h2>
+<ul>
+<li>Each Spriglet has an immutable backend-issued identity.</li>
+<li>The backend is authoritative for owner, genotype, phenotype mapping, pedigree, maturity, cooldown, breed uses, and birth history.</li>
+<li>The in-world object may cache presentation state but cannot create an authoritative birth or reroll genes.</li>
+<li>Genetic rules are public and versioned.</li>
+<li>Launch mutations are disabled.</li>
+<li>Pairing requires two distinct, mature, eligible Spriglets owned by the same Second Life account.</li>
+<li>Related pairings are allowed; pedigree remains visible.</li>
+<li>One valid request produces one child. Retrying the same request returns the same result.</li>
+<li>Food and care are expressive interactions only in the MVP.</li>
+</ul>
+<h2 id="launch-content">Launch content</h2>
+<h3 id="genetic-families">Genetic families</h3>
+<ul>
+<li>Four base colors.</li>
+<li>Four body patterns.</li>
+<li>Three eye shapes.</li>
+<li>Four eye colors.</li>
+<li>Three back crests.</li>
+<li>Three leaf-tail shapes.</li>
+</ul>
+<p>This produces 1,728 visible phenotype combinations before accessories.</p>
+<h3 id="accessories">Accessories</h3>
+<ul>
+<li>Mushroom cap.</li>
+<li>Rain hood.</li>
+<li>Flower crown.</li>
+</ul>
+<p>Accessories are removable cosmetics and never enter the genotype.</p>
+<h3 id="motion">Motion</h3>
+<ul>
+<li>Idle breathing/rock.</li>
+<li>Blink.</li>
+<li>Look.</li>
+<li>Hop.</li>
+<li>Eat.</li>
+<li>Sleep.</li>
+<li>Happy.</li>
+<li>Breeding nuzzle.</li>
+</ul>
+<p>The MVP uses four linked unrigged mesh parts and one resident LSL script. Animesh is rejected unless the beta-grid control test produces materially different measured cost.</p>
+<h2 id="performance-requirements">Performance requirements</h2>
+<ul>
+<li>Target land impact: 2.</li>
+<li>Land impact 3 requires an explicit producer waiver based on visible quality gain.</li>
+<li>Land impact 4 or more fails the MVP architecture.</li>
+<li>Only one resident script may ship in the base animal.</li>
+<li>Intentional High, Medium, Low, Lowest, and physics meshes are required.</li>
+<li>Twenty nearby Spriglets must remain usable under the Gate 0 load test.</li>
+<li>Trait parts must transition LOD together and never disappear before the body at normal settings.</li>
+</ul>
+<h2 id="integrity-requirements">Integrity requirements</h2>
+<p>Release is blocked by any of the following:</p>
+<ul>
+<li>Duplicate birth.</li>
+<li>Lost or changed identity after reset or re-rez.</li>
+<li>Unauthorized breeding or ownership mutation.</li>
+<li>A child allele not contributed by a parent.</li>
+<li>Mismatch between stored phenotype and displayed asset.</li>
+<li>Two duplicate object instances both able to transact.</li>
+<li>A mutation appearing in the launch build.</li>
+<li>A committed breeding operation consuming uses without allowing recovery of the same child.</li>
+</ul>
+<h2 id="economy-requirements">Economy requirements</h2>
+<ul>
+<li>Founder supply is finite and exactly counted.</li>
+<li>Traits and inherited alleles are visible before a sale.</li>
+<li>No launch rarity labels; publish counts instead.</li>
+<li>Version-1 values are frozen at three lifetime breeds, seven-day maturity, and seven-day cooldown.</li>
+<li>The median modeled population must remain at or below ten times founder population by generation ten.</li>
+<li>Worst-case growth is always reported, even when it exceeds the target.</li>
+</ul>
+<h2 id="deferred-features">Deferred features</h2>
+<ul>
+<li>Eggs and babies as separate objects.</li>
+<li>Sex or gender restrictions.</li>
+<li>Cross-owner breeding.</li>
+<li>Genetic size.</li>
+<li>Sickness, death, or consumable food economy.</li>
+<li>Mutations.</li>
+<li>Additional species.</li>
+<li>Marketplace, auction, or rarity-ranking UI.</li>
+</ul>
+<h2 id="definition-of-done">Definition of done</h2>
+<p>The workspace deliverable is complete when source assets, reproducible generation scripts, LSL, backend, schemas, fixtures, simulator, automated tests, QA matrix, deployment instructions, and operator runbooks are present and reviewed.</p>
+<p>The released product is complete only after the Product Owner performs the documented Second Life beta-grid and main-grid operations, records measured results, and approves the in-world charm test. Local tooling cannot substitute for those account-bound actions.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

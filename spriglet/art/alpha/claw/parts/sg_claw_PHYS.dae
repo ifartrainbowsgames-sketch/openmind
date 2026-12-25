@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_claw_f0_claw-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_claw_f0_claw" name="sg_claw_f0_claw"><instance_effect url="#sg_claw_f0_claw-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_claw-mesh" name="sg_claw"><mesh>
+<source id="sg_claw-positions"><float_array id="sg_claw-positions-array" count="24">-0.07819824 -0.086599018 -0.2823 -0.07819824 -0.086599018 0.2823 -0.07819824 0.086599018 -0.2823 -0.07819824 0.086599018 0.2823 0.07819824 -0.086599018 -0.2823 0.07819824 -0.086599018 0.2823 0.07819824 0.086599018 -0.2823 0.07819824 0.086599018 0.2823</float_array><technique_common><accessor source="#sg_claw-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_claw-normals"><float_array id="sg_claw-normals-array" count="24">-0.904234701 0.408258454 0.125238332 -0.726984163 -0.656461049 -0.201377548 -0.686427344 -0.619838557 0.380286292 -0.480108787 0.867069006 -0.132992072 0.480108787 -0.867069006 0.132992072 0.686427344 0.619838557 -0.380286292 0.726984163 0.656461049 0.201377548 0.904234701 -0.408258454 -0.125238332</float_array><technique_common><accessor source="#sg_claw-normals-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_claw-map-0"><float_array id="sg_claw-map-0-array" count="2">0 0</float_array><technique_common><accessor source="#sg_claw-map-0-array" count="1" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_claw-vertices"><input semantic="POSITION" source="#sg_claw-positions"/></vertices>
+<triangles material="sg_claw_f0_claw" count="12"><input semantic="VERTEX" source="#sg_claw-vertices" offset="0"/><input semantic="NORMAL" source="#sg_claw-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_claw-map-0" offset="2" set="0"/><p>0 1 0 2 3 0 6 5 0 0 1 0 6 5 0 4 7 0 1 2 0 5 4 0 7 6 0 1 2 0 7 6 0 3 0 0 0 1 0 4 7 0 5 4 0 0 1 0 5 4 0 1 2 0 2 3 0 3 0 0 7 6 0 2 3 0 7 6 0 6 5 0 0 1 0 1 2 0 3 0 0 0 1 0 3 0 0 2 3 0 4 7 0 6 5 0 7 6 0 4 7 0 7 6 0 5 4 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_claw" name="sg_claw" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_claw-mesh" name="sg_claw"><bind_material><technique_common><instance_material symbol="sg_claw_f0_claw" target="#sg_claw_f0_claw"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

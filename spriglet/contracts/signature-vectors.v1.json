@@ -1,0 +1,23 @@
+{
+  "vectorVersion": "1.0.0",
+  "origin": "Computed with OpenSSL, not with this package. The LSL script must reproduce every signature with llHMAC(key, message, \"sha256\") before it may talk to the backend.",
+  "message": "SPRIGLET1\\n{path}\\n{objectKey}\\n{ownerId}\\n{body}",
+  "vectors": [
+    {
+      "key": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+      "path": "/v1/check-in",
+      "objectKey": "11111111-2222-4333-8444-555555555555",
+      "ownerId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "body": "{\"animal_id\":\"99999999-8888-4777-8666-555555555555\",\"epoch\":3,\"region\":\"Test Region\",\"sent_at\":1798761600}",
+      "signature": "ANEm1aUDYc062s7r3MdC6VRFjFh6hzicslXWQZHKmKM="
+    },
+    {
+      "key": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+      "path": "/v1/check-in",
+      "objectKey": "11111111-2222-4333-8444-555555555555",
+      "ownerId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "body": "{\"animal_id\":\"99999999-8888-4777-8666-555555555555\",\"epoch\":3,\"region\":\"Café Zoë ☕\",\"sent_at\":1798761600}",
+      "signature": "LI540AgHd3ThQWtt9TbAHB37YkPgrhgeqUcsHPcorLg="
+    }
+  ]
+}

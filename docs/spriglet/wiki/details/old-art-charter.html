@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D work plan</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/old-art-charter">
+<main>
+<article class="sheet">
+<h1>3D work plan</h1>
+<p>Open questions of the first model. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#charter">Charter</a></li><li><a href="#decisions-needed">Decisions needed</a></li><li><a href="#dependencies">Dependencies</a></li><li><a href="#deliverables-after-gate-0">Deliverables after Gate 0</a></li><li><a href="#technical-flags">Technical flags</a></li><li><a href="#trait-image-artifacts">Trait image artifacts</a></li><li><a href="#sources">Sources</a></li></ul></details>
+<p><small>Note “3D execution charter”, spriglet/art/EXECUTION_CHARTER.md</small></p>
+<p>Owner: 3D Technical Art Lead (Claude Code). Final approval: ChatGPT Producer, Design, and Review Lead.</p>
+<h2 id="charter">Charter</h2>
+<ul>
+<li><strong>Deliver:</strong> one adult Spriglet that matches the approved concept, shows every launch trait, and costs 2 land impact (LI) with one resident script.</li>
+<li><strong>Build:</strong> four unrigged links with shared bounds. Variants are faces that the script shows or hides. No Animesh and no skin weights, except in the Gate 0 control mesh.</li>
+<li><strong>Own:</strong> meshes, UVs, textures, LODs, physics shape, accessory shapes, pose and timing tables, and their checks.</li>
+<li><strong>Do not own:</strong> uploads, in-world measurements, scripts, genetics rules, or gate approval.</li>
+<li><strong>Report honestly:</strong> an offline estimate is never recorded as a measurement.</li>
+</ul>
+<h2 id="decisions-needed">Decisions needed</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Decision</th>
+<th>Why it matters</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>How accessories fit in 2 LI</td>
+<td>Three extra crest faces raise the estimated download weight from 2.0 to about 2.8, which rounds to 3 LI. The spec says an accessory must not raise LI</td>
+<td>Add three placeholder faces to the Gate 0 crest, so T1 measures the real case</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Final shared bounds</td>
+<td>Scaled from the concept, the mushroom cap is about 0.45 m wide and the rain hood 0.42 m. The box is 0.36 m wide. A larger box needs a new cost and LOD test</td>
+<td>Choose the final box before the operator uploads</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Gate 0 geometry</td>
+<td>The spike says none of its assets are reused. These Gate 0 files share geometry with the production candidate, so the measurement applies to the real model</td>
+<td>Allow the shared geometry, or ask me for a separate blockout</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Silhouette</td>
+<td>The spec is narrower and shallower than the concept: width to height 1.06 against 1.14, depth to height 0.88 against 1.03. I followed the spec</td>
+<td>Compare them in <code>renders/10_concept_comparison.png</code> and confirm</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Eye size</td>
+<td>Concept eyes are about 31% of body height. The direction says 18%. I used 18% for the iris and 26% for the whole eye</td>
+<td>Confirm, or give one number for the whole eye</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="dependencies">Dependencies</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Needs</th>
+<th>From</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisions 1-3</td>
+<td>Producer</td>
+<td>Gate 0 upload</td>
+</tr>
+<tr>
+<td>Creature, probe, and filler scripts</td>
+<td>Systems lead</td>
+<td>Gate 0 tests</td>
+</tr>
+<tr>
+<td>Beta-grid upload and run file</td>
+<td>Human operator</td>
+<td>Frozen face order, bounds, and budgets</td>
+</tr>
+<tr>
+<td>T1 cost and T3 LOD results</td>
+<td>Human operator</td>
+<td>Final triangle split</td>
+</tr>
+<tr>
+<td>T4 idle choice</td>
+<td>Producer</td>
+<td><code>idle_breathe</code></td>
+</tr>
+<tr>
+<td>Silhouette approval, decisions 4-5</td>
+<td>Producer</td>
+<td>Final sculpt and textures</td>
+</tr>
+<tr>
+<td>Trait and face contract</td>
+<td>Systems and genetics leads</td>
+<td>Any renaming</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="deliverables-after-gate-0">Deliverables after Gate 0</h2>
+<ol>
+<li>Correct whatever the uploader or T1-T8 finds, within the one revision allowed.</li>
+<li>Approved High mesh, with Medium, Low, and Lowest retuned to the measured cost.</li>
+<li>Final body textures, <code>spots</code> first, tested at 512 x 512 in-world.</li>
+<li>Final eye, crest, and tail variants, checked in-world in all 27 combinations.</li>
+<li>Physics shape confirmed in-world for the body. The other three links use None.</li>
+<li>Motion tables tuned with the systems lead after playback.</li>
+<li>Mushroom cap, rain hood, and flower crown as crest faces after <code>bounds</code>, with their own triangles in all four LODs.</li>
+<li>Production DAE set, textures, <code>.blend</code>, manifest with hashes, and a new validation report.</li>
+<li>Main-grid package for the operator. Beta-grid asset IDs do not carry over.</li>
+</ol>
+<h2 id="technical-flags">Technical flags</h2>
+<p><strong>Cost</strong></p>
+<ul>
+<li>LI 2 needs exactly four links and one script. Server weight is then 2.25. A second script or a fifth link rounds to 3.</li>
+<li>The Lowest LOD causes most of the download cost, at roughly 0.06 LI per charged triangle. The first spec's 80-180 Lowest triangles could not reach 2 LI. The current limit of 60 can.</li>
+<li>Estimated headroom is about 0.5 download weight. The estimate leaves out physics weight.</li>
+</ul>
+<p><strong>Upload</strong></p>
+<ul>
+<li>Blender 5.x has no Collada export, so this package writes its own DAE files. The real uploader has not read them yet. That is the first thing Gate 0 will prove.</li>
+<li>The first spec's custom bone names could not have been uploaded. The unrigged design removes that problem.</li>
+</ul>
+<p><strong>Behavior</strong></p>
+<ul>
+<li><a href="visual-direction.html"><code>visual-direction.md</code></a> no longer asks for foreleg motion, which is correct: the forelegs are part of the body mesh and cannot move alone.</li>
+<li>A script cannot resize or move any link while keyframed motion runs. The tables keep size constant during those parts.</li>
+<li><code>sleep</code> holds a squashed size while its loop runs, so an interrupted sleep must restore the rest size.</li>
+</ul>
+<p><strong>Look</strong></p>
+<ul>
+<li>One flat leaf cannot look broad from both the back and the side, as the concept shows. The tail leaf is deeply folded along its midrib instead.</li>
+<li>At the Lowest LOD each crest is a single upright fin. It reads from the side and nearly disappears from the front.</li>
+<li>The physics box is larger than the body, as the spike specifies. Residents may click or bump slightly outside the visible shape. The operator sets the body to Convex Hull.</li>
+<li>The spec asks for a 512 x 512 eye atlas. The blink layout needs 1024 x 512 to keep 128 pixels per frame.</li>
+</ul>
+<h2 id="trait-image-artifacts">Trait image artifacts</h2>
+<p>The trait matrix shows two tails at once and leaves coral petals on the twin-leaf crest. Neither is in the model. Each variant is one separate face, and a test checks it.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://wiki.secondlife.com/wiki/Mesh/Download_Weight">Mesh download weight</a>, with cost constants read from the installed Firestorm 7.2.5</li>
+<li><a href="https://wiki.secondlife.com/wiki/Mesh/Mesh_Server_Weight">Mesh server weight</a></li>
+<li><a href="https://wiki.secondlife.com/wiki/Animesh_User_Guide">Animesh user guide</a></li>
+<li><a href="https://wiki.secondlife.com/wiki/LlSetKeyframedMotion">llSetKeyframedMotion</a></li>
+<li><a href="https://devtalk.blender.org/t/moving-collada-i-o-to-legacy-status/34621">Blender Collada status</a></li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

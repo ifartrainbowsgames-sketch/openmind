@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-single
 dist-ssr
 *.local
 
@@ -23,6 +24,18 @@ dist-ssr
 *.sln
 *.sw?
 .env
+playwright-report
+test-results
 
 # build artifact
 manifest.json
+
+# Supabase CLI scratch
+supabase/.temp/
+
+# Byproduct of running `deno check` against the edge functions — it
+# resolves the whole app npm tree, and nothing reads it back.
+deno.lock
+.verify-restart*
+.verify-claude-code*
+scripts/.fixture-secret

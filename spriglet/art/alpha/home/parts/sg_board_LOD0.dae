@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_board_f0_sign-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_board_f0_sign" name="sg_board_f0_sign"><instance_effect url="#sg_board_f0_sign-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_board-mesh" name="sg_board"><mesh>
+<source id="sg_board-positions"><float_array id="sg_board-positions-array" count="39">-0.053699494 -0.16848105 -0.244399741 -0.053699494 -0.16748105 -0.244399741 -0.052699494 -0.16848105 -0.244399741 -0.042097063 0.164710034 -0.004264711 -0.042097063 0.164710034 0.207499995 -0.017904874 0.028868632 -0.242500005 -0.011453623 -0.003474559 0.057499995 -0.00338956 -0.029349112 -0.242500005 0.040156381 -0.165190513 -0.004264711 0.040156381 -0.165190513 0.207499995 0.052699494 0.16848105 0.244399741 0.053699494 0.16748105 0.244399741 0.053699494 0.16848105 0.244399741</float_array><technique_common><accessor source="#sg_board-positions-array" count="13" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_board-normals"><float_array id="sg_board-normals-array" count="12">-1 -0 0 0 0 -1 -0 -0 0 1 0 0</float_array><technique_common><accessor source="#sg_board-normals-array" count="4" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_board-map-0"><float_array id="sg_board-map-0-array" count="12">0 0 0.22265625 0.01171875 0.251807598 0.534505208 0.251807598 0.724609375 0.560546875 0.534505208 0.560546875 0.724609375</float_array><technique_common><accessor source="#sg_board-map-0-array" count="6" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_board-vertices"><input semantic="POSITION" source="#sg_board-positions"/></vertices>
+<triangles material="sg_board_f0_sign" count="8"><input semantic="VERTEX" source="#sg_board-vertices" offset="0"/><input semantic="NORMAL" source="#sg_board-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_board-map-0" offset="2" set="0"/><p>8 3 2 3 3 4 4 3 5 8 3 2 4 3 5 9 3 3 4 0 1 3 0 1 8 0 1 9 0 1 4 0 1 8 0 1 7 2 1 5 2 1 6 2 1 6 2 1 5 2 1 7 2 1 0 1 0 1 1 0 2 1 0 12 1 0 11 1 0 10 1 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_board" name="sg_board" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_board-mesh" name="sg_board"><bind_material><technique_common><instance_material symbol="sg_board_f0_sign" target="#sg_board_f0_sign"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

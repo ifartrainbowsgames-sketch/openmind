@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protocol, version 1</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/old-protocol">
+<main>
+<article class="sheet">
+<h1>Protocol, version 1</h1>
+<p>Requests of the first server. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#rules-for-every-request">Rules for every request</a></li><li><a href="#object-routes">Object routes</a></li><li><a href="#public-route">Public route</a></li><li><a href="#refusals">Refusals</a></li><li><a href="#what-the-script-must-do">What the script must do</a></li><li><a href="#operator-routes">Operator routes</a></li><li><a href="#changing-this-contract">Changing this contract</a></li></ul></details>
+<p><small>Note “Spriglet protocol, version 1”, spriglet/docs/PROTOCOL.md</small></p>
+<p>This is the contract between the in-world script and the backend. The resident pet script is not written yet: the scripts in <code>lsl/gate0/</code> only test animation and cost, and never contact the backend. The pet script must follow this document, and the tests in <code>test/</code> run the same exchanges.</p>
+<h2 id="rules-for-every-request">Rules for every request</h2>
+<ul>
+<li>Send HTTPS <code>POST</code> with a JSON object of at most 4,096 bytes. Every reply to an object is under 2,048 bytes, the <code>llHTTPRequest</code> default.</li>
+<li>The script must sit in the root link, so that <code>llGetKey()</code> is the object key Second Life puts in the headers.</li>
+<li>Second Life adds <code>X-SecondLife-Shard</code>, <code>X-SecondLife-Object-Key</code> and <code>X-SecondLife-Owner-Key</code>. Anyone can forge these outside Second Life, so they count only when the signature covers them.</li>
+<li>IDs are lowercase UUIDs. The null key is refused.</li>
+<li>Every reply has <code>ok</code>. A refusal also has <code>code</code>, and sometimes more detail.</li>
+</ul>
+<h3 id="signature">Signature</h3>
+<p>Every request except <code>/v1/bind</code> needs the header <code>X-Spriglet-Signature</code>:</p>
+<pre><code>message   = &quot;SPRIGLET1\n&quot; + path + &quot;\n&quot; + object_key + &quot;\n&quot; + owner_id + &quot;\n&quot; + body
+signature = base64(HMAC-SHA256(animal_key, message))
+</code></pre>
+<ul>
+<li><code>animal_key</code> is the 64-character hex text itself. Do not decode it.</li>
+<li><code>body</code> is the exact string passed to <code>llHTTPRequest</code>. Build it once, sign it, then send it.</li>
+<li>In LSL this should be <code>llHMAC(animal_key, message, &quot;sha256&quot;)</code>. <strong>This is not proven in-world yet.</strong> The script must first reproduce both entries in <a href="../../../../spriglet/contracts/signature-vectors.v1.json">signature-vectors.v1.json</a>, including the one with a non-ASCII region name.</li>
+</ul>
+<p>Signed bodies always contain these fields:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animal_id</code></td>
+<td>UUID</td>
+<td>The animal this object represents</td>
+</tr>
+<tr>
+<td><code>epoch</code></td>
+<td>integer</td>
+<td>The epoch the object has stored</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>string, up to 255 characters</td>
+<td>Current region name</td>
+</tr>
+<tr>
+<td><code>sent_at</code></td>
+<td>integer</td>
+<td>Unix time, within 300 seconds of the server</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="ownership">Ownership</h3>
+<p>Groups cannot own Spriglets (D-010). Before every request, the script checks that <code>llGetObjectDetails(llGetKey(), [OBJECT_OWNER])</code> does not return <code>NULL_KEY</code>, which is what Second Life returns for a group-owned object. If it does, the script sends nothing and tells people nearby that a group cannot own this pet. <strong>The backend cannot check this,</strong> because a group's ID looks the same as an avatar's.</p>
+<h2 id="object-routes">Object routes</h2>
+<h3 id="post-v1bind"><code>POST /v1/bind</code></h3>
+<p>Turns a blank shell into an animal. The token is the credential, so this route has no signature.</p>
+<ul>
+<li><strong>Send:</strong> <code>bind_token</code>, <code>region</code></li>
+<li><strong>Receive:</strong> the state below, plus <code>animal_key</code></li>
+</ul>
+<p>A token works once, for one owner. If the reply is lost, the same shell can send the same token again until its first check-in. Tokens a parent asks for last one hour. Tokens an operator issues last seven days.</p>
+<h3 id="post-v1check-in"><code>POST /v1/check-in</code></h3>
+<p>Renews the object's lease, records its owner and region, and returns the state:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animal_id</code>, <code>name</code></td>
+<td>Identity. The name is <code>Spriglet #&lt;serial&gt;</code></td>
+</tr>
+<tr>
+<td><code>epoch</code></td>
+<td>Store this value, then check in again if it changed</td>
+</tr>
+<tr>
+<td><code>generation</code>, <code>parents</code></td>
+<td>Pedigree. Parent A is first</td>
+</tr>
+<tr>
+<td><code>look</code></td>
+<td>The allele to show for each gene</td>
+</tr>
+<tr>
+<td><code>genotype</code></td>
+<td>Both alleles for each gene. Genotypes are public (D-003)</td>
+</tr>
+<tr>
+<td><code>breeds_left</code>, <code>matures_at</code>, <code>cooldown_until</code></td>
+<td>Breeding limits. Times are Unix seconds</td>
+</tr>
+<tr>
+<td><code>undelivered</code></td>
+<td>IDs of this animal's children that have no confirmed shell</td>
+</tr>
+<tr>
+<td><code>server_time</code>, <code>next_check_in_s</code></td>
+<td>Clock, and seconds until the next check-in: 1,800 (30 minutes)</td>
+</tr>
+<tr>
+<td><code>ruleset_version</code>, <code>manifest_version</code></td>
+<td>Contract versions in force</td>
+</tr>
+</tbody>
+</table></div>
+<p>If the lease holder's own request arrives late, the reply is the current state and nothing is changed.</p>
+<h3 id="post-v1breed"><code>POST /v1/breed</code></h3>
+<ul>
+<li><strong>Send:</strong> <code>partner_id</code>, <code>request_id</code>, <code>ruleset_version</code></li>
+<li><strong>Receive:</strong> <code>breeding_id</code>, <code>child_id</code>, <code>child_name</code>, <code>child_look</code>, <code>child_genotype</code>, <code>cooldown_until</code></li>
+</ul>
+<p>The partner must have checked in within the last 120 seconds, from the same region. <code>ruleset_version</code> is the version the player saw when they confirmed. Repeating a <code>request_id</code> returns the same child.</p>
+<h3 id="post-v1delivery"><code>POST /v1/delivery</code></h3>
+<ul>
+<li><strong>Send:</strong> <code>child_id</code></li>
+<li><strong>Receive:</strong> <code>animal_id</code>, <code>bind_token</code>, <code>expires_at</code></li>
+</ul>
+<p>Either parent may ask while it has the same owner as the child. Each call cancels every earlier token and unconfirmed shell for that child. It is refused once a shell has confirmed.</p>
+<h2 id="public-route">Public route</h2>
+<p><code>GET /v1/founders</code> needs no signature. It returns every released founder batch with its approval number, release time, founder count and exact allele counts. This is how the counts are published, as D-005 and D-009 require.</p>
+<h2 id="refusals">Refusals</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What the script does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BAD_REQUEST</code></td>
+<td>400</td>
+<td>Script bug. Report <code>field</code> and stop</td>
+</tr>
+<tr>
+<td><code>UNAUTHENTICATED</code></td>
+<td>401</td>
+<td>The key is no longer valid. Show &quot;needs help&quot; and stop</td>
+</tr>
+<tr>
+<td><code>CLOCK_SKEW</code></td>
+<td>401</td>
+<td>Correct the clock from <code>server_time</code> and retry once</td>
+</tr>
+<tr>
+<td><code>WRONG_GRID</code></td>
+<td>403</td>
+<td>Stop. This object belongs to the other grid</td>
+</tr>
+<tr>
+<td><code>OWNER_MISMATCH</code></td>
+<td>403</td>
+<td>The child or token belongs to someone else. Tell the owner</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>404</td>
+<td>Script bug, or an unknown route. Stop</td>
+</tr>
+<tr>
+<td><code>UNKNOWN_ANIMAL</code></td>
+<td>404</td>
+<td>The partner or child does not exist, or is not related. Tell the owner</td>
+</tr>
+<tr>
+<td><code>ALREADY_DELIVERED</code></td>
+<td>409</td>
+<td>The child already lives in another shell. Drop the request</td>
+</tr>
+<tr>
+<td><code>ALREADY_RELEASED</code></td>
+<td>409</td>
+<td>Operator route only</td>
+</tr>
+<tr>
+<td><code>EPOCH_AHEAD</code></td>
+<td>409</td>
+<td>The backend was restored from a backup. Show &quot;needs help&quot; and stop</td>
+</tr>
+<tr>
+<td><code>LEASE_REQUIRED</code></td>
+<td>409</td>
+<td>Check in, then retry with the same <code>request_id</code></td>
+</tr>
+<tr>
+<td><code>NOT_QUARANTINED</code></td>
+<td>409</td>
+<td>Operator route only</td>
+</tr>
+<tr>
+<td><code>OBJECT_IN_USE</code></td>
+<td>409</td>
+<td>This shell already holds an animal. Use a blank one</td>
+</tr>
+<tr>
+<td><code>REQUEST_ID_REUSED</code></td>
+<td>409</td>
+<td>Forget this <code>request_id</code>. Never retry it</td>
+</tr>
+<tr>
+<td><code>STALE_INSTANCE</code></td>
+<td>409</td>
+<td>This object has just been replaced. Wait for the next check-in</td>
+</tr>
+<tr>
+<td><code>BIND_TOKEN_INVALID</code></td>
+<td>410</td>
+<td>Used, cancelled or expired. A parent must ask for a new one</td>
+</tr>
+<tr>
+<td><code>INSTANCE_REVOKED</code></td>
+<td>410</td>
+<td>This copy is permanently dead. Show it as inactive and stop</td>
+</tr>
+<tr>
+<td><code>NOT_ELIGIBLE</code></td>
+<td>422</td>
+<td>Show <code>reasons</code> to the owner. Nothing was used up</td>
+</tr>
+<tr>
+<td><code>PARTNER_NOT_PRESENT</code></td>
+<td>422</td>
+<td>Have the partner check in, then retry</td>
+</tr>
+<tr>
+<td><code>RELEASE_NOT_ALLOWED</code></td>
+<td>422</td>
+<td>Operator route only. <code>reason</code> names the D-009 limit</td>
+</tr>
+<tr>
+<td><code>FROZEN</code></td>
+<td>423</td>
+<td>A second copy is suspected. Show &quot;needs help&quot; and keep the normal check-in interval</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>reasons</code> uses the Genetics lead's codes in their fixed order: <code>RULESET_MISMATCH</code>, <code>SELF_PAIR</code>, <code>FROZEN</code>, <code>NOT_OWNER</code>, <code>IMMATURE</code>, <code>ON_COOLDOWN</code>, <code>NO_BREEDS_LEFT</code>.</p>
+<p>No refusal is a 5xx, because Second Life blocks a script after five 5xx replies in 60 seconds.</p>
+<h2 id="what-the-script-must-do">What the script must do</h2>
+<h3 id="memory">Memory</h3>
+<p>Keep these in linkset data. It survives script resets, transfers and copying, so it identifies the animal and not the object.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sg.id</code>, <code>sg.key</code>, <code>sg.epoch</code></td>
+<td>Identity from <code>/v1/bind</code>, and the latest epoch</td>
+</tr>
+<tr>
+<td><code>sg.breed</code></td>
+<td><code>request_id</code>, partner and ruleset version of an unanswered breed request</td>
+</tr>
+<tr>
+<td><code>sg.look</code></td>
+<td>The last look, so that traits show before the backend answers</td>
+</tr>
+</tbody>
+</table></div>
+<p>The shell must be no-modify for its owner. Otherwise the owner can add a script that reads the key.</p>
+<h3 id="life-of-an-object">Life of an object</h3>
+<ol>
+<li><strong>Blank:</strong> wait for a bind token. See <a href="#delivering-a-newborn">delivering a newborn</a>.</li>
+<li><strong>Bind:</strong> call <code>/v1/bind</code>. Write <code>sg.id</code>, <code>sg.key</code> and <code>sg.epoch</code>, then check in at once. That check-in completes the delivery.</li>
+<li><strong>Check in</strong> on rez, script reset, owner change and region change, before every breeding, and every <code>next_check_in_s</code>.</li>
+<li><strong>When the returned epoch is new:</strong> write it first, then check in again. The object can transact only after it has stored the new epoch.</li>
+<li><strong>Show the traits</strong> from <code>look</code> after every check-in, using the face numbers in <a href="../../../../spriglet/contracts/asset-manifest.v1.json">asset-manifest.v1.json</a>. The bounds faces stay hidden. If <code>manifest_version</code> is not the one the script was built for, keep the last look and ask for an update.</li>
+</ol>
+<h3 id="breeding">Breeding</h3>
+<ol>
+<li>The owner chooses two animals. Both check in.</li>
+<li>The initiator shows the rules and asks for confirmation.</li>
+<li>It creates a <code>request_id</code>, writes <code>sg.breed</code>, and only then sends the request.</li>
+<li>After success or a final refusal, it deletes <code>sg.breed</code>.</li>
+<li>If the script finds <code>sg.breed</code> after a reset, it sends the same request again.</li>
+<li>If <code>sg.breed</code> is lost as well, the child still appears in <code>undelivered</code>.</li>
+</ol>
+<h3 id="delivering-a-newborn">Delivering a newborn</h3>
+<p>A dispenser owned by the creator gives out blank shells. A nest owned by a player holds none (D-010).</p>
+<ol>
+<li>The parent asks for <code>/v1/delivery</code> and keeps the token in memory.</li>
+<li>The owner touches the dispenser, which gives them one blank shell. The shell is no-copy and no-modify for them.</li>
+<li>The owner rezzes the shell near the parent. The shell announces itself on a private channel with <code>llRegionSay</code>.</li>
+<li>The parent checks that the shell has the same owner, then sends the token to that one object with <code>llRegionSayTo</code>.</li>
+<li>The shell binds and checks in.</li>
+</ol>
+<p>A blank shell has no authority, so an extra or lost one costs nothing. The dispenser never contacts the backend and never sees a token. An operator's token follows the same path, with an operator object in place of the parent.</p>
+<h3 id="retrying">Retrying</h3>
+<ul>
+<li><strong>When:</strong> after status 499, any 5xx, or a <code>NULL_KEY</code> from <code>llHTTPRequest</code>.</li>
+<li><strong>How:</strong> use the same <code>request_id</code> with a new <code>sent_at</code> and signature. Wait 30 seconds, then double the wait up to 30 minutes.</li>
+<li><strong>Never</strong> create a new <code>request_id</code> because a reply did not arrive.</li>
+<li><strong>During an outage</strong> the pet keeps its last look and all cosmetic behavior. Only breeding and delivery stop. Waiting times keep running on the server.</li>
+</ul>
+<h2 id="operator-routes">Operator routes</h2>
+<p>These need <code>Authorization: Bearer &lt;token&gt;</code> instead of a signature. Each <code>POST</code> needs a <code>reason</code>, which goes into the audit log.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/admin/release-founders</code></td>
+<td><code>batch</code>, <code>owner_id</code></td>
+<td>Mints a whole approved batch once. Returns the exact allele counts and each founder's look. Refuses a later batch that breaks a D-009 limit</td>
+</tr>
+<tr>
+<td><code>POST /v1/admin/redeliver</code></td>
+<td><code>animal_id</code>, optional <code>new_owner_id</code></td>
+<td>Kills every existing copy and returns a new bind token</td>
+</tr>
+<tr>
+<td><code>POST /v1/admin/resolve-quarantine</code></td>
+<td><code>animal_id</code>, <code>survivor_object_key</code></td>
+<td>Keeps one in-world object and kills the rest</td>
+</tr>
+<tr>
+<td><code>GET /v1/admin/animals/{id}</code></td>
+<td>None</td>
+<td>The full record for support</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is deliberately no route that mints one animal, chooses genes or adds a founder batch.</p>
+<h2 id="changing-this-contract">Changing this contract</h2>
+<p>Adding a reply field is compatible. Anything else needs <code>/v2/</code>, because old shells stay in inventories for years and cannot all be updated.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

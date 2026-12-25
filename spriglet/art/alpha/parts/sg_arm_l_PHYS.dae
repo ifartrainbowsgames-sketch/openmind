@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_arm_l_f0_skin-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.7 0.7 0.3 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_arm_l_f0_skin" name="sg_arm_l_f0_skin"><instance_effect url="#sg_arm_l_f0_skin-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_arm_l-mesh" name="sg_arm_l"><mesh>
+<source id="sg_arm_l-positions"><float_array id="sg_arm_l-positions-array" count="24">-0.185 -0.185 -0.185 -0.185 -0.185 0.185 -0.185 0.185 -0.185 -0.185 0.185 0.185 0.185 -0.185 -0.185 0.185 -0.185 0.185 0.185 0.185 -0.185 0.185 0.185 0.185</float_array><technique_common><accessor source="#sg_arm_l-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_arm_l-normals"><float_array id="sg_arm_l-normals-array" count="24">-0.816496581 0.40824829 0.40824829 -0.577350269 -0.577350269 -0.577350269 -0.40824829 -0.40824829 0.816496581 -0.40824829 0.816496581 -0.40824829 0.40824829 -0.816496581 0.40824829 0.40824829 0.40824829 -0.816496581 0.577350269 0.577350269 0.577350269 0.816496581 -0.40824829 -0.40824829</float_array><technique_common><accessor source="#sg_arm_l-normals-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_arm_l-map-0"><float_array id="sg_arm_l-map-0-array" count="8">0 0 0 1 1 0 1 1</float_array><technique_common><accessor source="#sg_arm_l-map-0-array" count="4" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_arm_l-vertices"><input semantic="POSITION" source="#sg_arm_l-positions"/></vertices>
+<triangles material="sg_arm_l_f0_skin" count="12"><input semantic="VERTEX" source="#sg_arm_l-vertices" offset="0"/><input semantic="NORMAL" source="#sg_arm_l-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_arm_l-map-0" offset="2" set="0"/><p>0 1 0 2 3 2 6 5 3 0 1 0 6 5 3 4 7 1 1 2 0 5 4 2 7 6 3 1 2 0 7 6 3 3 0 1 0 1 0 4 7 2 5 4 3 0 1 0 5 4 3 1 2 1 2 3 0 3 0 2 7 6 3 2 3 0 7 6 3 6 5 1 0 1 0 1 2 2 3 0 3 0 1 0 3 0 3 2 3 1 4 7 0 6 5 2 7 6 3 4 7 0 7 6 3 5 4 1</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_arm_l" name="sg_arm_l" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_arm_l-mesh" name="sg_arm_l"><bind_material><technique_common><instance_material symbol="sg_arm_l_f0_skin" target="#sg_arm_l_f0_skin"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

@@ -1,0 +1,1116 @@
+{
+  "versions": {
+    "registry": "1.0.0",
+    "dominance": "1.0.0",
+    "ruleset": "1.0.0",
+    "plan": "1.1.0"
+  },
+  "mutationsEnabled": false,
+  "replicates": 101,
+  "founders": 600,
+  "ceiling": {
+    "generation": 10,
+    "maxPopulationMultiple": 10,
+    "scenario": "medium",
+    "statistic": "median",
+    "populationCounts": "All living founders plus every offspring born (D-009). Nothing removes an animal in the MVP."
+  },
+  "highestSafeUsage": {
+    "2": 0.980748,
+    "3": 0.653832,
+    "4": 0.490374,
+    "5": 0.392299,
+    "6": 0.326916
+  },
+  "population": [
+    {
+      "breedCap": 2,
+      "scenario": "low",
+      "usage": 0.25,
+      "growthPerGeneration": 0.25,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 1.33333,
+          "simulated": {
+            "median": 1.32833,
+            "low": 1.295,
+            "high": 1.36667
+          }
+        },
+        "20": {
+          "calculated": 1.33333,
+          "simulated": {
+            "median": 1.32833,
+            "low": 1.295,
+            "high": 1.36667
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 9.53674e-7,
+      "genetics": null
+    },
+    {
+      "breedCap": 2,
+      "scenario": "medium",
+      "usage": 0.5,
+      "growthPerGeneration": 0.5,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 1.99902,
+          "simulated": {
+            "median": 1.99167,
+            "low": 1.92333,
+            "high": 2.04833
+          }
+        },
+        "20": {
+          "calculated": 2,
+          "simulated": {
+            "median": 1.99167,
+            "low": 1.92333,
+            "high": 2.04833
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 0.000976563,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 0,
+            "low": 0,
+            "high": 1
+          },
+          "allelesMissing": {
+            "median": 21,
+            "low": 12,
+            "high": 21
+          },
+          "distinctLooks": {
+            "median": 0,
+            "low": 0,
+            "high": 1
+          },
+          "mostRecessiveShareFourAlleles": 0,
+          "mostRecessiveShareThreeAlleles": 0.333333
+        },
+        "20": {
+          "births": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "allelesMissing": {
+            "median": 21,
+            "low": 21,
+            "high": 21
+          },
+          "distinctLooks": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "mostRecessiveShareFourAlleles": null,
+          "mostRecessiveShareThreeAlleles": null
+        }
+      }
+    },
+    {
+      "breedCap": 2,
+      "scenario": "high",
+      "usage": 0.75,
+      "growthPerGeneration": 0.75,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 3.83106,
+          "simulated": {
+            "median": 3.81667,
+            "low": 3.68,
+            "high": 3.95333
+          }
+        },
+        "20": {
+          "calculated": 3.99049,
+          "simulated": {
+            "median": 3.96333,
+            "low": 3.795,
+            "high": 4.105
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 0.0563135,
+      "genetics": null
+    },
+    {
+      "breedCap": 2,
+      "scenario": "worst",
+      "usage": 1,
+      "growthPerGeneration": 1,
+      "runsOverCeiling": 101,
+      "populationMultiple": {
+        "10": {
+          "calculated": 11,
+          "simulated": {
+            "median": 11,
+            "low": 11,
+            "high": 11
+          }
+        },
+        "20": {
+          "calculated": 21,
+          "simulated": {
+            "median": 21,
+            "low": 21,
+            "high": 21
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 1,
+      "genetics": null
+    },
+    {
+      "breedCap": 3,
+      "scenario": "low",
+      "usage": 0.25,
+      "growthPerGeneration": 0.375,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 1.59997,
+          "simulated": {
+            "median": 1.59,
+            "low": 1.545,
+            "high": 1.65167
+          }
+        },
+        "20": {
+          "calculated": 1.6,
+          "simulated": {
+            "median": 1.59,
+            "low": 1.545,
+            "high": 1.65167
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 0.0000549937,
+      "genetics": null
+    },
+    {
+      "breedCap": 3,
+      "scenario": "medium",
+      "usage": 0.5,
+      "growthPerGeneration": 0.75,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 3.83106,
+          "simulated": {
+            "median": 3.79667,
+            "low": 3.57333,
+            "high": 4.01333
+          }
+        },
+        "20": {
+          "calculated": 3.99049,
+          "simulated": {
+            "median": 3.93667,
+            "low": 3.68167,
+            "high": 4.17833
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 0.0563135,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 31,
+            "low": 23,
+            "high": 42
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 30,
+            "low": 20,
+            "high": 38
+          },
+          "mostRecessiveShareFourAlleles": 0.0641026,
+          "mostRecessiveShareThreeAlleles": 0.114286
+        },
+        "20": {
+          "births": {
+            "median": 0,
+            "low": 0,
+            "high": 3
+          },
+          "allelesMissing": {
+            "median": 21,
+            "low": 8,
+            "high": 21
+          },
+          "distinctLooks": {
+            "median": 0,
+            "low": 0,
+            "high": 3
+          },
+          "mostRecessiveShareFourAlleles": 0,
+          "mostRecessiveShareThreeAlleles": 0
+        }
+      }
+    },
+    {
+      "breedCap": 3,
+      "scenario": "high",
+      "usage": 0.75,
+      "growthPerGeneration": 1.125,
+      "runsOverCeiling": 101,
+      "populationMultiple": {
+        "10": {
+          "calculated": 21.2259,
+          "simulated": {
+            "median": 21.2617,
+            "low": 20.3167,
+            "high": 22.1017
+          }
+        },
+        "20": {
+          "calculated": 86.9058,
+          "simulated": {
+            "median": 87.0467,
+            "low": 82.15,
+            "high": 91.24
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 3.24732,
+      "genetics": null
+    },
+    {
+      "breedCap": 3,
+      "scenario": "worst",
+      "usage": 1,
+      "growthPerGeneration": 1.5,
+      "runsOverCeiling": 101,
+      "populationMultiple": {
+        "10": {
+          "calculated": 170.995,
+          "simulated": {
+            "median": 170.94,
+            "low": 170.94,
+            "high": 170.94
+          }
+        },
+        "20": {
+          "calculated": 9973.77,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 57.665,
+      "genetics": null
+    },
+    {
+      "breedCap": 4,
+      "scenario": "low",
+      "usage": 0.25,
+      "growthPerGeneration": 0.5,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 1.99902,
+          "simulated": {
+            "median": 1.98333,
+            "low": 1.915,
+            "high": 2.05833
+          }
+        },
+        "20": {
+          "calculated": 2,
+          "simulated": {
+            "median": 1.98333,
+            "low": 1.915,
+            "high": 2.05833
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 0.000976563,
+      "genetics": null
+    },
+    {
+      "breedCap": 4,
+      "scenario": "medium",
+      "usage": 0.5,
+      "growthPerGeneration": 1,
+      "runsOverCeiling": 99,
+      "populationMultiple": {
+        "10": {
+          "calculated": 11,
+          "simulated": {
+            "median": 10.99,
+            "low": 10.2733,
+            "high": 11.615
+          }
+        },
+        "20": {
+          "calculated": 21,
+          "simulated": {
+            "median": 20.9417,
+            "low": 19.1683,
+            "high": 22.655
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 1,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 595,
+            "low": 533,
+            "high": 662
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 348,
+            "low": 311,
+            "high": 385
+          },
+          "mostRecessiveShareFourAlleles": 0.0623656,
+          "mostRecessiveShareThreeAlleles": 0.111517
+        },
+        "20": {
+          "births": {
+            "median": 599,
+            "low": 513,
+            "high": 707
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 337,
+            "low": 291,
+            "high": 390
+          },
+          "mostRecessiveShareFourAlleles": 0.0649351,
+          "mostRecessiveShareThreeAlleles": 0.112009
+        }
+      }
+    },
+    {
+      "breedCap": 4,
+      "scenario": "high",
+      "usage": 0.75,
+      "growthPerGeneration": 1.5,
+      "runsOverCeiling": 101,
+      "populationMultiple": {
+        "10": {
+          "calculated": 170.995,
+          "simulated": {
+            "median": 170.842,
+            "low": 165.923,
+            "high": 176.017
+          }
+        },
+        "20": {
+          "calculated": 9973.77,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 57.665,
+      "genetics": null
+    },
+    {
+      "breedCap": 4,
+      "scenario": "worst",
+      "usage": 1,
+      "growthPerGeneration": 2,
+      "runsOverCeiling": null,
+      "populationMultiple": {
+        "10": {
+          "calculated": 2047,
+          "simulated": null
+        },
+        "20": {
+          "calculated": 2097150,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 1024,
+      "genetics": null
+    },
+    {
+      "breedCap": 5,
+      "scenario": "low",
+      "usage": 0.25,
+      "growthPerGeneration": 0.625,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 2.65151,
+          "simulated": {
+            "median": 2.63833,
+            "low": 2.52167,
+            "high": 2.79167
+          }
+        },
+        "20": {
+          "calculated": 2.66653,
+          "simulated": {
+            "median": 2.64167,
+            "low": 2.52167,
+            "high": 2.82333
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 0.00909495,
+      "genetics": null
+    },
+    {
+      "breedCap": 5,
+      "scenario": "medium",
+      "usage": 0.5,
+      "growthPerGeneration": 1.25,
+      "runsOverCeiling": 101,
+      "populationMultiple": {
+        "10": {
+          "calculated": 42.5661,
+          "simulated": {
+            "median": 42.6517,
+            "low": 40.6333,
+            "high": 45.03
+          }
+        },
+        "20": {
+          "calculated": 429.681,
+          "simulated": {
+            "median": 430.628,
+            "low": 404.52,
+            "high": 459.95
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 9.31323,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 5599,
+            "low": 5295,
+            "high": 5955
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 1009,
+            "low": 955,
+            "high": 1072
+          },
+          "mostRecessiveShareFourAlleles": 0.0623019,
+          "mostRecessiveShareThreeAlleles": 0.112089
+        },
+        "20": {
+          "births": {
+            "median": 52111,
+            "low": 48865,
+            "high": 55935
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 1546,
+            "low": 1507,
+            "high": 1606
+          },
+          "mostRecessiveShareFourAlleles": 0.0622965,
+          "mostRecessiveShareThreeAlleles": 0.111812
+        }
+      }
+    },
+    {
+      "breedCap": 5,
+      "scenario": "high",
+      "usage": 0.75,
+      "growthPerGeneration": 1.875,
+      "runsOverCeiling": null,
+      "populationMultiple": {
+        "10": {
+          "calculated": 1149.67,
+          "simulated": null
+        },
+        "20": {
+          "calculated": 618042,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 537.048,
+      "genetics": null
+    },
+    {
+      "breedCap": 5,
+      "scenario": "worst",
+      "usage": 1,
+      "growthPerGeneration": 2.5,
+      "runsOverCeiling": null,
+      "populationMultiple": {
+        "10": {
+          "calculated": 15893.9,
+          "simulated": null
+        },
+        "20": {
+          "calculated": 151582000,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 9536.74,
+      "genetics": null
+    },
+    {
+      "breedCap": 6,
+      "scenario": "low",
+      "usage": 0.25,
+      "growthPerGeneration": 0.75,
+      "runsOverCeiling": 0,
+      "populationMultiple": {
+        "10": {
+          "calculated": 3.83106,
+          "simulated": {
+            "median": 3.80167,
+            "low": 3.55833,
+            "high": 4.035
+          }
+        },
+        "20": {
+          "calculated": 3.99049,
+          "simulated": {
+            "median": 3.945,
+            "low": 3.67333,
+            "high": 4.19667
+          }
+        }
+      },
+      "birthsInCeilingGeneration": 0.0563135,
+      "genetics": null
+    },
+    {
+      "breedCap": 6,
+      "scenario": "medium",
+      "usage": 0.5,
+      "growthPerGeneration": 1.5,
+      "runsOverCeiling": 101,
+      "populationMultiple": {
+        "10": {
+          "calculated": 170.995,
+          "simulated": {
+            "median": 171.147,
+            "low": 163.77,
+            "high": 179.207
+          }
+        },
+        "20": {
+          "calculated": 9973.77,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 57.665,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 34615,
+            "low": 33065,
+            "high": 36395
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 1485,
+            "low": 1433,
+            "high": 1521
+          },
+          "mostRecessiveShareFourAlleles": 0.061589,
+          "mostRecessiveShareThreeAlleles": 0.11088
+        }
+      }
+    },
+    {
+      "breedCap": 6,
+      "scenario": "high",
+      "usage": 0.75,
+      "growthPerGeneration": 2.25,
+      "runsOverCeiling": null,
+      "populationMultiple": {
+        "10": {
+          "calculated": 5984.66,
+          "simulated": null
+        },
+        "20": {
+          "calculated": 19903200,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 3325.26,
+      "genetics": null
+    },
+    {
+      "breedCap": 6,
+      "scenario": "worst",
+      "usage": 1,
+      "growthPerGeneration": 3,
+      "runsOverCeiling": null,
+      "populationMultiple": {
+        "10": {
+          "calculated": 88573,
+          "simulated": null
+        },
+        "20": {
+          "calculated": 5230180000,
+          "simulated": null
+        }
+      },
+      "birthsInCeilingGeneration": 59049,
+      "genetics": null
+    }
+  ],
+  "favorRecessive": [
+    {
+      "breedCap": 2,
+      "usage": 0.5,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "allelesMissing": {
+            "median": 21,
+            "low": 21,
+            "high": 21
+          },
+          "distinctLooks": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "mostRecessiveShareFourAlleles": 0.333333,
+          "mostRecessiveShareThreeAlleles": 0.666667
+        },
+        "20": {
+          "births": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "allelesMissing": {
+            "median": 21,
+            "low": 21,
+            "high": 21
+          },
+          "distinctLooks": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "mostRecessiveShareFourAlleles": null,
+          "mostRecessiveShareThreeAlleles": null
+        }
+      }
+    },
+    {
+      "breedCap": 3,
+      "usage": 0.5,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 33,
+            "low": 26,
+            "high": 39
+          },
+          "allelesMissing": {
+            "median": 6,
+            "low": 4,
+            "high": 8
+          },
+          "distinctLooks": {
+            "median": 22,
+            "low": 15,
+            "high": 30
+          },
+          "mostRecessiveShareFourAlleles": 0.464646,
+          "mostRecessiveShareThreeAlleles": 0.794872
+        },
+        "20": {
+          "births": {
+            "median": 0,
+            "low": 0,
+            "high": 2
+          },
+          "allelesMissing": {
+            "median": 21,
+            "low": 15,
+            "high": 21
+          },
+          "distinctLooks": {
+            "median": 0,
+            "low": 0,
+            "high": 1
+          },
+          "mostRecessiveShareFourAlleles": 1,
+          "mostRecessiveShareThreeAlleles": 1
+        }
+      }
+    },
+    {
+      "breedCap": 4,
+      "usage": 0.5,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 599,
+            "low": 550,
+            "high": 656
+          },
+          "allelesMissing": {
+            "median": 1,
+            "low": 0,
+            "high": 4
+          },
+          "distinctLooks": {
+            "median": 117,
+            "low": 88,
+            "high": 147
+          },
+          "mostRecessiveShareFourAlleles": 0.450764,
+          "mostRecessiveShareThreeAlleles": 0.794102
+        },
+        "20": {
+          "births": {
+            "median": 595,
+            "low": 538,
+            "high": 655
+          },
+          "allelesMissing": {
+            "median": 15,
+            "low": 15,
+            "high": 15
+          },
+          "distinctLooks": {
+            "median": 1,
+            "low": 1,
+            "high": 1
+          },
+          "mostRecessiveShareFourAlleles": 1,
+          "mostRecessiveShareThreeAlleles": 1
+        }
+      }
+    },
+    {
+      "breedCap": 5,
+      "usage": 0.5,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 5554,
+            "low": 5303,
+            "high": 5842
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 256,
+            "low": 207,
+            "high": 287
+          },
+          "mostRecessiveShareFourAlleles": 0.459861,
+          "mostRecessiveShareThreeAlleles": 0.784857
+        },
+        "20": {
+          "births": {
+            "median": 51873,
+            "low": 48857,
+            "high": 54560
+          },
+          "allelesMissing": {
+            "median": 15,
+            "low": 15,
+            "high": 15
+          },
+          "distinctLooks": {
+            "median": 1,
+            "low": 1,
+            "high": 1
+          },
+          "mostRecessiveShareFourAlleles": 1,
+          "mostRecessiveShareThreeAlleles": 1
+        }
+      }
+    },
+    {
+      "breedCap": 6,
+      "usage": 0.5,
+      "genetics": {
+        "10": {
+          "births": {
+            "median": 34515,
+            "low": 33103,
+            "high": 35675
+          },
+          "allelesMissing": {
+            "median": 0,
+            "low": 0,
+            "high": 0
+          },
+          "distinctLooks": {
+            "median": 406,
+            "low": 348,
+            "high": 457
+          },
+          "mostRecessiveShareFourAlleles": 0.467671,
+          "mostRecessiveShareThreeAlleles": 0.781849
+        }
+      }
+    }
+  ],
+  "founderBatches": [
+    {
+      "founders": 120,
+      "breedCap": 2,
+      "usage": 0.5,
+      "runsMissingAnAllele": 101,
+      "birthsInCeilingGeneration": {
+        "median": 0,
+        "low": 0,
+        "high": 0
+      }
+    },
+    {
+      "founders": 120,
+      "breedCap": 3,
+      "usage": 0.5,
+      "runsMissingAnAllele": 90,
+      "birthsInCeilingGeneration": {
+        "median": 6,
+        "low": 2,
+        "high": 10
+      }
+    },
+    {
+      "founders": 120,
+      "breedCap": 4,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 116,
+        "low": 89,
+        "high": 144
+      }
+    },
+    {
+      "founders": 120,
+      "breedCap": 5,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 1110,
+        "low": 976,
+        "high": 1300
+      }
+    },
+    {
+      "founders": 120,
+      "breedCap": 6,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 6800,
+        "low": 6199,
+        "high": 7662
+      }
+    },
+    {
+      "founders": 300,
+      "breedCap": 2,
+      "usage": 0.5,
+      "runsMissingAnAllele": 101,
+      "birthsInCeilingGeneration": {
+        "median": 0,
+        "low": 0,
+        "high": 0
+      }
+    },
+    {
+      "founders": 300,
+      "breedCap": 3,
+      "usage": 0.5,
+      "runsMissingAnAllele": 16,
+      "birthsInCeilingGeneration": {
+        "median": 16,
+        "low": 10,
+        "high": 23
+      }
+    },
+    {
+      "founders": 300,
+      "breedCap": 4,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 299,
+        "low": 253,
+        "high": 342
+      }
+    },
+    {
+      "founders": 300,
+      "breedCap": 5,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 2791,
+        "low": 2552,
+        "high": 2996
+      }
+    },
+    {
+      "founders": 300,
+      "breedCap": 6,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 17259,
+        "low": 16045,
+        "high": 18208
+      }
+    },
+    {
+      "founders": 600,
+      "breedCap": 2,
+      "usage": 0.5,
+      "runsMissingAnAllele": 101,
+      "birthsInCeilingGeneration": {
+        "median": 0,
+        "low": 0,
+        "high": 1
+      }
+    },
+    {
+      "founders": 600,
+      "breedCap": 3,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 33,
+        "low": 22,
+        "high": 42
+      }
+    },
+    {
+      "founders": 600,
+      "breedCap": 4,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 594,
+        "low": 535,
+        "high": 660
+      }
+    },
+    {
+      "founders": 600,
+      "breedCap": 5,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 5552,
+        "low": 5196,
+        "high": 5860
+      }
+    },
+    {
+      "founders": 600,
+      "breedCap": 6,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 34615,
+        "low": 33065,
+        "high": 36395
+      }
+    },
+    {
+      "founders": 1200,
+      "breedCap": 2,
+      "usage": 0.5,
+      "runsMissingAnAllele": 101,
+      "birthsInCeilingGeneration": {
+        "median": 0,
+        "low": 0,
+        "high": 2
+      }
+    },
+    {
+      "founders": 1200,
+      "breedCap": 3,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 66,
+        "low": 54,
+        "high": 83
+      }
+    },
+    {
+      "founders": 1200,
+      "breedCap": 4,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 1200,
+        "low": 1134,
+        "high": 1307
+      }
+    },
+    {
+      "founders": 1200,
+      "breedCap": 5,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 11106,
+        "low": 10694,
+        "high": 11798
+      }
+    },
+    {
+      "founders": 1200,
+      "breedCap": 6,
+      "usage": 0.5,
+      "runsMissingAnAllele": 0,
+      "birthsInCeilingGeneration": {
+        "median": 69110,
+        "low": 67122,
+        "high": 71131
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="f0_leaf-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.498 0.58 0.247 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="f1_heartleaf-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.498 0.58 0.247 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="f2_sprout-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.498 0.58 0.247 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+<effect id="f3_bounds-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>1 1 1 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="f0_leaf" name="f0_leaf"><instance_effect url="#f0_leaf-effect"/></material>
+<material id="f1_heartleaf" name="f1_heartleaf"><instance_effect url="#f1_heartleaf-effect"/></material>
+<material id="f2_sprout" name="f2_sprout"><instance_effect url="#f2_sprout-effect"/></material>
+<material id="f3_bounds" name="f3_bounds"><instance_effect url="#f3_bounds-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="spriglet_g0_tail_LOD0-mesh" name="spriglet_g0_tail_LOD0"><mesh>
+<source id="spriglet_g0_tail_LOD0-positions"><float_array id="spriglet_g0_tail_LOD0-positions-array" count="39">-0.254999995 -0.230000004 0 -0.254999995 -0.229000002 0 -0.254000008 -0.230000004 0 -0.225572452 0.038015999 0.105306902 -0.224722818 0.038015999 0.104451793 -0.216531441 0.038015999 0.090835729 -0.20825225 0 0.171413884 -0.195659565 0 0.152963132 -0.188910196 0 0.141221732 -0.132083699 0 0.054000001 0.184 0.230000004 0.449999988 0.185000002 0.229000002 0.449999988 0.185000002 0.230000004 0.449999988</float_array><technique_common><accessor source="#spriglet_g0_tail_LOD0-positions-array" count="13" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="spriglet_g0_tail_LOD0-normals"><float_array id="spriglet_g0_tail_LOD0-normals-array" count="9">-0.486664263 -0.811107106 -0.324442842 0 0 1 0.486664263 0.811107106 0.324442842</float_array><technique_common><accessor source="#spriglet_g0_tail_LOD0-normals-array" count="3" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="spriglet_g0_tail_LOD0-map-0"><float_array id="spriglet_g0_tail_LOD0-map-0-array" count="24">0 0 0 0.01 0.01 0 0.166666672 0.4208 0.166666672 0.633833349 0.249333337 0.531076087 0.5 0.4208 0.5 0.633833349 0.582666695 0.590391254 0.833333313 0.4208 0.833333313 0.633833349 0.916000009 0.621301975</float_array><technique_common><accessor source="#spriglet_g0_tail_LOD0-map-0-array" count="12" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="spriglet_g0_tail_LOD0-vertices"><input semantic="POSITION" source="#spriglet_g0_tail_LOD0-positions"/></vertices>
+<triangles material="f0_leaf" count="2"><input semantic="VERTEX" source="#spriglet_g0_tail_LOD0-vertices" offset="0"/><input semantic="NORMAL" source="#spriglet_g0_tail_LOD0-normals" offset="1"/><input semantic="TEXCOORD" source="#spriglet_g0_tail_LOD0-map-0" offset="2" set="0"/><p>9 2 3 5 2 5 6 2 4 6 0 4 5 0 5 9 0 3</p></triangles>
+<triangles material="f1_heartleaf" count="2"><input semantic="VERTEX" source="#spriglet_g0_tail_LOD0-vertices" offset="0"/><input semantic="NORMAL" source="#spriglet_g0_tail_LOD0-normals" offset="1"/><input semantic="TEXCOORD" source="#spriglet_g0_tail_LOD0-map-0" offset="2" set="0"/><p>9 2 6 4 2 8 7 2 7 7 0 7 4 0 8 9 0 6</p></triangles>
+<triangles material="f2_sprout" count="2"><input semantic="VERTEX" source="#spriglet_g0_tail_LOD0-vertices" offset="0"/><input semantic="NORMAL" source="#spriglet_g0_tail_LOD0-normals" offset="1"/><input semantic="TEXCOORD" source="#spriglet_g0_tail_LOD0-map-0" offset="2" set="0"/><p>9 2 9 3 2 11 8 2 10 8 0 10 3 0 11 9 0 9</p></triangles>
+<triangles material="f3_bounds" count="2"><input semantic="VERTEX" source="#spriglet_g0_tail_LOD0-vertices" offset="0"/><input semantic="NORMAL" source="#spriglet_g0_tail_LOD0-normals" offset="1"/><input semantic="TEXCOORD" source="#spriglet_g0_tail_LOD0-map-0" offset="2" set="0"/><p>0 1 0 2 1 2 1 1 1 12 1 0 10 1 2 11 1 1</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="spriglet_g0_tail_LOD0" name="spriglet_g0_tail_LOD0" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#spriglet_g0_tail_LOD0-mesh" name="spriglet_g0_tail_LOD0"><bind_material><technique_common><instance_material symbol="f0_leaf" target="#f0_leaf"/><instance_material symbol="f1_heartleaf" target="#f1_heartleaf"/><instance_material symbol="f2_sprout" target="#f2_sprout"/><instance_material symbol="f3_bounds" target="#f3_bounds"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

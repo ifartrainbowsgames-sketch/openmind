@@ -1,0 +1,31 @@
+things sg_cricket           tris [2834, 478, 106, 18, 12] bytes [28816, 5699, 1475, 370] dl 0.06 [0.0, 0.0, 0.0, 0.06] size [0.129 0.093 0.112]
+things sg_fruit_flies       tris [4734, 422, 226, 34, 12] bytes [51077, 5640, 3266, 497] dl 0.43 [0.0, 0.0, 0.0, 0.42] size [0.164 0.163 0.13 ]
+things sg_worm              tris [2594, 460, 86, 18, 12] bytes [25698, 5077, 1202, 361] dl 0.06 [0.0, 0.0, 0.0, 0.06] size [0.174 0.071 0.083]
+things sg_moth              tris [3978, 1042, 106, 14, 12] bytes [43476, 13091, 1880, 355] dl 0.07 [0.0, 0.0, 0.0, 0.06] size [0.112 0.139 0.086]
+things sg_soup              tris [3346, 1002, 284, 23, 12] bytes [34186, 11120, 3472, 520] dl 0.52 [0.0, 0.01, 0.01, 0.51] size [0.19  0.189 0.113]
+things sg_jar_cricket       tris [4078, 1038, 494, 40, 12] bytes [43758, 12191, 5937, 666] dl 1.08 [0.0, 0.01, 0.01, 1.06] size [0.151 0.151 0.174]
+things sg_jar_worm          tris [3948, 1020, 486, 40, 12] bytes [40457, 11393, 5471, 673] dl 1.10 [0.0, 0.01, 0.01, 1.08] size [0.151 0.151 0.174]
+things sg_spot              tris [3392, 804, 206, 16, 12] bytes [44587, 13088, 3933, 498] dl 0.70 [0.03, 0.13, 0.12, 0.42] size [0.819 0.747 0.409]
+things sg_spot_eyes         tris [5774, 1474, 294, 10, 12] bytes [63349, 16980, 4023, 419] dl 0.21 [0.01, 0.04, 0.03, 0.13] size [0.337 0.404 0.257]
+things sg_spot_worm         tris [3710, 576, 98, 18, 12] bytes [39499, 6548, 1353, 366] dl 0.07 [0.0, 0.0, 0.0, 0.06] size [0.081 0.203 0.237]
+things sg_spot_coin         tris [1306, 306, 90, 14, 12] bytes [11941, 2753, 1169, 352] dl 0.06 [0.0, 0.0, 0.0, 0.06] size [0.022 0.165 0.192]
+things sg_hat_strawberry    tris [3070, 674, 146, 14, 12] bytes [33935, 7491, 2001, 338] dl 0.07 [0.0, 0.01, 0.01, 0.06] size [0.236 0.248 0.143]
+things sg_hat_garden        tris [4354, 950, 142, 14, 12] bytes [47841, 11642, 2136, 317] dl 0.10 [0.01, 0.02, 0.01, 0.06] size [0.34  0.34  0.092]
+things sg_hat_ducky         tris [3034, 734, 130, 14, 12] bytes [30829, 8002, 1816, 340] dl 0.07 [0.0, 0.01, 0.0, 0.06] size [0.258 0.244 0.126]
+things sg_hat_wizard        tris [4090, 1394, 160, 14, 12] bytes [45437, 17071, 2137, 331] dl 0.11 [0.01, 0.03, 0.01, 0.06] size [0.328 0.328 0.166]
+things sg_hat_sheriff       tris [3462, 1214, 172, 14, 12] bytes [37992, 13998, 2367, 319] dl 0.10 [0.0, 0.02, 0.01, 0.06] size [0.31  0.348 0.104]
+things sg_hat_propeller     tris [1618, 410, 86, 14, 12] bytes [18353, 5178, 1414, 344] dl 0.07 [0.0, 0.0, 0.0, 0.06] size [0.226 0.188 0.127]
+things cricket {'download': 0.06, 'server': 0.75, 'land_impact': 1}
+things fruit_fly {'download': 0.43, 'server': 0.75, 'land_impact': 1}
+things worm {'download': 0.06, 'server': 0.75, 'land_impact': 1}
+things moth {'download': 0.07, 'server': 0.75, 'land_impact': 1}
+things soup {'download': 0.52, 'server': 0.75, 'land_impact': 1}
+things jar_cricket {'download': 1.08, 'server': 0.75, 'land_impact': 1}
+things jar_worm {'download': 1.1, 'server': 0.75, 'land_impact': 1}
+things frog_spot {'download': 1.05, 'server': 2.25, 'land_impact': 2}
+things strawberry_hat {'download': 0.07, 'server': 0.75, 'land_impact': 1}
+things garden_hat {'download': 0.1, 'server': 0.75, 'land_impact': 1}
+things ducky_hat {'download': 0.07, 'server': 0.75, 'land_impact': 1}
+things wizard_hat {'download': 0.11, 'server': 0.75, 'land_impact': 1}
+things sheriff_hat {'download': 0.1, 'server': 0.75, 'land_impact': 1}
+things propeller_cap {'download': 0.07, 'server': 0.75, 'land_impact': 1}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_cricket_f0_bug-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_cricket_f0_bug" name="sg_cricket_f0_bug"><instance_effect url="#sg_cricket_f0_bug-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_cricket-mesh" name="sg_cricket"><mesh>
+<source id="sg_cricket-positions"><float_array id="sg_cricket-positions-array" count="54">-0.064357873 -0.046497027 -0.056047723 -0.064357873 -0.045497027 -0.056047723 -0.063357873 -0.046497027 -0.056047723 -0.060000579 0.000402486 -0.024853199 -0.008941756 -0.022028886 -0.024853199 -0.008941756 0.000402486 -0.04920614 -0.008941756 0.000402486 -0.001559081 -0.008941756 0.021971114 -0.024853199 0.020234715 0.000402486 -0.017441434 0.039685695 0.000402486 -0.024853199 0.042117068 -0.022028886 -0.017441434 0.042117068 0.000402486 -0.039676728 0.042117068 0.000402486 0.00479386 0.042117068 0.021971114 -0.017441434 0.063357873 0.046497027 0.056047723 0.063999421 0.000402486 -0.017441434 0.064357873 0.045497027 0.056047723 0.064357873 0.046497027 0.056047723</float_array><technique_common><accessor source="#sg_cricket-positions-array" count="18" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_cricket-normals"><float_array id="sg_cricket-normals-array" count="18">-1 0 0 -0 -1 -0 0 0 -1 -0 0 1 0 1 0 1 -0 -0</float_array><technique_common><accessor source="#sg_cricket-normals-array" count="6" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_cricket-map-0"><float_array id="sg_cricket-map-0-array" count="14">0 0 0.21875 0.013674524 0.21875 0.031181077 0.21875 0.048825476 0.28125 0.015466534 0.28125 0.031181077 0.28125 0.047033466</float_array><technique_common><accessor source="#sg_cricket-map-0-array" count="7" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_cricket-vertices"><input semantic="POSITION" source="#sg_cricket-positions"/></vertices>
+<triangles material="sg_cricket_f0_bug" count="18"><input semantic="VERTEX" source="#sg_cricket-vertices" offset="0"/><input semantic="NORMAL" source="#sg_cricket-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_cricket-map-0" offset="2" set="0"/><p>5 2 1 7 4 2 9 5 2 5 2 1 3 0 2 7 4 2 5 2 1 4 1 2 3 0 2 5 2 1 9 5 2 4 1 2 9 5 2 7 4 2 6 3 3 7 4 2 3 0 2 6 3 3 3 0 2 4 1 2 6 3 3 4 1 2 9 5 2 6 3 3 11 2 4 13 4 5 15 5 5 11 2 4 8 0 5 13 4 5 11 2 4 10 1 5 8 0 5 11 2 4 15 5 5 10 1 5 15 5 5 13 4 5 12 3 6 13 4 5 8 0 5 12 3 6 8 0 5 10 1 5 12 3 6 10 1 5 15 5 5 12 3 6 0 2 0 1 2 0 2 2 0 17 2 0 16 2 0 14 2 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_cricket" name="sg_cricket" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_cricket-mesh" name="sg_cricket"><bind_material><technique_common><instance_material symbol="sg_cricket_f0_bug" target="#sg_cricket_f0_bug"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

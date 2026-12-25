@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI team</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/ai-team-charter">
+<main>
+<article class="sheet">
+<h1>The AI team</h1>
+<p>Who did what at the start. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#team-mission">Team mission</a></li><li><a href="#product-owner">Product Owner</a></li><li><a href="#in-world-operator">In-World Operator</a></li><li><a href="#producer-and-integration-lead">Producer and Integration Lead</a></li><li><a href="#3d-technical-art-lead">3D Technical Art Lead</a></li><li><a href="#lsl-and-backend-systems-lead">LSL and Backend Systems Lead</a></li><li><a href="#genetics-economy-and-qa-lead">Genetics, Economy, and QA Lead</a></li><li><a href="#technical-director-on-call">Technical Director (on call)</a></li><li><a href="#shared-production-gates">Shared production gates</a></li><li><a href="#working-protocol">Working protocol</a></li><li><a href="#immediate-team-backlog">Immediate team backlog</a></li></ul></details>
+<p><small>Note “Spriglet AI Team Charter”, docs/spriglet/ai-team-charter.md</small></p>
+<h2 id="team-mission">Team mission</h2>
+<p>Deliver a charming, secure, lightweight breedable companion for Second Life while keeping the MVP limited to one adult species, six gene families, eight animations, and three cosmetic accessories.</p>
+<p>No production implementation begins until the team passes Gate 0: prove the in-world animation architecture. The throwaway spike defined in <a href="gate-0-spike.html">gate-0-spike.md</a> is authorized and is the only exception.</p>
+<p>Approved MVP architecture: four linked, unrigged mesh parts and one resident LSL script. Animesh is rejected unless the Gate 0 control test contradicts its expected cost.</p>
+<h2 id="product-owner">Product Owner</h2>
+<p>Owner: the user</p>
+<p>Responsibilities:</p>
+<ul>
+<li>Decide any question that materially changes the product.</li>
+<li>Give the in-world charm verdict at Gate 0 and the final in-world acceptance before release.</li>
+<li>Hold the In-World Operator role, or name a delegate.</li>
+</ul>
+<h2 id="in-world-operator">In-World Operator</h2>
+<p>Owner: the user, unless they delegate it</p>
+<p>This role is required and must be held by a person, because it needs a Second Life account. No AI agent can fill it. A delegate uses their own account, and logins are never shared.</p>
+<p>Responsibilities:</p>
+<ul>
+<li>Upload, assemble, and test assets on the beta grid, and later on the main grid.</li>
+<li>Follow the written operator steps and record measured results and captures as evidence.</li>
+<li>Report failures and missing measurements as they are, without estimating.</li>
+</ul>
+<h2 id="producer-and-integration-lead">Producer and Integration Lead</h2>
+<p>Owner: ChatGPT lead (the only ChatGPT seat)</p>
+<p>Responsibilities:</p>
+<ul>
+<li>Own the product vision, priorities, scope, decisions, and cross-discipline integration.</li>
+<li>Own visual direction, design approval, specialist review, and final release authority.</li>
+<li>Convert approved decisions into shared specifications and acceptance criteria.</li>
+<li>Resolve conflicts between visual quality, land impact, script limits, security, and economy health.</li>
+<li>Keep the Product Owner informed and request decisions only when they materially change the product.</li>
+<li>Approve each production gate before the next phase begins.</li>
+</ul>
+<p>First tasks:</p>
+<ol>
+<li>Freeze the MVP scope and decision log.</li>
+<li>Coordinate the Gate 0 animation spike and review its evidence.</li>
+<li>Approve ownership, breeding, and failure policies.</li>
+<li>Maintain the shared milestone board.</li>
+<li>Run release readiness reviews.</li>
+</ol>
+<h2 id="3d-technical-art-lead">3D Technical Art Lead</h2>
+<p>Owner: Claude Code — Opus 5.6, extra-high reasoning</p>
+<p>Responsibilities:</p>
+<ul>
+<li>Own modeling, topology, UVs, materials, LODs, physics, motion design, and upload specifications.</li>
+<li>Define stable swap interfaces for eyes, crest, tail, and accessories.</li>
+<li>Maintain Blender masters, export packages, naming conventions, and asset manifests.</li>
+<li>Validate land impact, texture cost, LOD behavior, squash and seam quality, and accessory clipping from the operator's in-world evidence.</li>
+<li>Write the pose and timing tables that define each behavior. The systems lead plays them back in LSL.</li>
+</ul>
+<p>Deliverables:</p>
+<ul>
+<li>Real-scale silhouette blockout and upload-cost report.</li>
+<li>Frozen mesh/link-part contract, including shared bounds and face numbers.</li>
+<li>Four intentional LODs plus physics mesh.</li>
+<li>UV and texture package.</li>
+<li>Pose and timing tables for the eight MVP behaviors.</li>
+<li>Launch trait meshes and three accessories.</li>
+<li>In-world performance and integration report.</li>
+</ul>
+<h2 id="lsl-and-backend-systems-lead">LSL and Backend Systems Lead</h2>
+<p>Owner: Claude Code — Opus 5.6, extra-high reasoning</p>
+<p>Responsibilities:</p>
+<ul>
+<li>Own the LSL runtime, backend boundary, persistence, security, recovery, and integration contracts.</li>
+<li>Play back the approved pose and timing tables within one resident script.</li>
+<li>Review the genetics fixtures and dominance table independently.</li>
+<li>Treat the backend as authoritative for identity, ownership, genotype, pedigree, cooldowns, and births.</li>
+<li>Make every irreversible operation idempotent and auditable.</li>
+<li>Detect duplicate instances and prevent both copies from transacting.</li>
+</ul>
+<p>Deliverables:</p>
+<ul>
+<li>Trust-boundary and system-context diagrams.</li>
+<li>Versioned API, data model, and audit-event schema.</li>
+<li>Single-script LSL structure, and the link-name and face-number contract. Each extra script adds land impact and needs a Producer waiver.</li>
+<li>Breeding, recovery, transfer, duplicate, and outage state machines.</li>
+<li>Threat model, integration harness, and operations runbook.</li>
+</ul>
+<h2 id="genetics-economy-and-qa-lead">Genetics, Economy, and QA Lead</h2>
+<p>Owner: Claude Code — Opus 5.6, extra-high reasoning</p>
+<p>Responsibilities:</p>
+<ul>
+<li>Own inheritance rules for base color, pattern, eye shape, eye color, crest, and tail.</li>
+<li>Use a simple diploid model with stable allele IDs and a frozen dominance table.</li>
+<li>Control founder distribution, breeding eligibility, cooldowns, lifetime breed count, and population growth.</li>
+<li>Own deterministic fixtures, statistical validation, integration scenarios, and the release evidence package.</li>
+<li>Recommend release readiness. The systems lead reviews the genetics work, and the Producer signs off.</li>
+</ul>
+<p>Deliverables:</p>
+<ul>
+<li>Versioned allele registry and dominance table.</li>
+<li>Breeding eligibility rules and lifecycle specification.</li>
+<li>Population simulator covering 10-20 generations.</li>
+<li>Founder and rarity plan.</li>
+<li>QA matrix, launch metrics, and release evidence report.</li>
+</ul>
+<p>Launch mutations are disabled until real population data exists. Accessories remain cosmetic and outside genetics.</p>
+<h2 id="technical-director-on-call">Technical Director (on call)</h2>
+<p>Owner: Claude Code, when the Producer requests it</p>
+<p>An advisory reviewer for Gates 0, 2, and 3. This is not a standing seat. It owns no deliverables and approves nothing.</p>
+<h2 id="shared-production-gates">Shared production gates</h2>
+<h3 id="gate-0-animation-architecture">Gate 0: Animation architecture</h3>
+<p>Status: architecture approved on paper; in-world evidence pending.</p>
+<p>Prove the approved approach in Second Life before final topology: linked mesh parts animated through one LSL script. A Bento/Animesh skeleton is tested only as a cost control.</p>
+<p>Evidence required: a minimal uploaded creature that idles and performs one hop, with measured land impact and script implications. <a href="gate-0-spike.html">gate-0-spike.md</a> defines the build, operator steps, pass/fail limits, and evidence format.</p>
+<h3 id="gate-1-product-rules">Gate 1: Product rules</h3>
+<p>Freeze ownership, transfer, breeding eligibility, cooldown, lifetime breed count, backend-outage behavior, and failure experience.</p>
+<h3 id="gate-2-contracts">Gate 2: Contracts</h3>
+<p>Freeze allele IDs, phenotype mappings, asset IDs, mesh/link names, API schema, and deterministic breeding fixtures.</p>
+<h3 id="gate-3-vertical-slice">Gate 3: Vertical slice</h3>
+<p>One adult must rez, restore its identity, display inherited traits, animate, breed exactly once per valid transaction, and recover after a script reset.</p>
+<h3 id="gate-4-content-completion">Gate 4: Content completion</h3>
+<p>All approved variants, LODs, animations, and accessories pass performance and combination testing.</p>
+<h3 id="gate-5-release-readiness">Gate 5: Release readiness</h3>
+<p>Population simulation, duplicate prevention, ownership security, persistence recovery, land impact, and regression tests all pass with no critical defects.</p>
+<h3 id="gate-approval">Gate approval</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Evidence from</th>
+<th>Approval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>In-World Operator, with analysis by the 3D and systems leads</td>
+<td>Producer, after the Product Owner approves the charm test</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Genetics and systems leads</td>
+<td>Producer, consulting the Product Owner on material product changes</td>
+</tr>
+<tr>
+<td>2</td>
+<td>All contract owners</td>
+<td>Every affected owner, then the Producer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>In-World Operator and systems lead</td>
+<td>Producer</td>
+</tr>
+<tr>
+<td>4</td>
+<td>In-World Operator and 3D lead</td>
+<td>Producer</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Genetics, Economy, and QA Lead</td>
+<td>Producer, plus final in-world acceptance by the Product Owner</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="working-protocol">Working protocol</h2>
+<ul>
+<li>The ChatGPT lead is the boss, design owner, and final reviewer. It assigns bounded tasks and integrates conclusions.</li>
+<li>All specialist production, technical research, implementation, and testing work is delegated to Claude Code.</li>
+<li>Claude agents may recommend and execute approved tasks, but may not expand scope or approve their own work for release.</li>
+<li>Only the In-World Operator performs account-bound Second Life work. Specialists supply the files and written steps.</li>
+<li>Each specialist owns recommendations in its discipline but cannot silently expand MVP scope.</li>
+<li>Cross-discipline contracts require approval from every affected owner.</li>
+<li>Stable IDs are never renamed after Gate 2; display names may change.</li>
+<li>Findings are recorded in project documentation before implementation depends on them.</li>
+<li>Critical security, duplication, persistence, or phenotype defects block release.</li>
+</ul>
+<h2 id="immediate-team-backlog">Immediate team backlog</h2>
+<ol>
+<li>3D lead and systems lead build the Gate 0 spike package from <a href="gate-0-spike.html">gate-0-spike.md</a>.</li>
+<li>In-World Operator runs the spike and records the evidence.</li>
+<li>Producer freezes the user-facing breeding and ownership choices.</li>
+<li>Genetics lead drafts the six-locus allele registry and dominance table, and the systems lead reviews them.</li>
+<li>Systems lead drafts identity, genotype, pedigree, and transaction schemas.</li>
+<li>All leads review the first vertical-slice contract before production code or final art begins.</li>
+</ol>
+<p>Items 3 to 5 do not depend on the animation architecture and may proceed now. Hold these until Gate 0 passes:</p>
+<ul>
+<li>Final topology and textures.</li>
+<li>Production LSL movement.</li>
+<li>Freezing the link, face, and phenotype-to-asset mappings.</li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

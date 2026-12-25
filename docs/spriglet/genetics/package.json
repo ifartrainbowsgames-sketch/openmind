@@ -1,0 +1,13 @@
+{
+  "name": "spriglet-genetics",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Spriglet MVP genetics rules, fixtures and population simulator. No dependencies.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check"
+  }
+}

@@ -1,0 +1,118 @@
+{
+ "note": "Metres. +X is the front, +Z up. offset = PRIM_POS_LOCAL from the root, rotation zero.",
+ "objects": {
+  "coin_shop": {
+   "ground_below_root": 0.91991,
+   "links": {
+    "sg_shop": {
+     "offset": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "size": [
+      1.47546,
+      1.76797,
+      1.90301
+     ],
+     "faces": [
+      "cap",
+      "body",
+      "goods",
+      "hats",
+      "glass",
+      "sign"
+     ],
+     "looks": [
+      {
+       "texture": "home_cap"
+      },
+      {
+       "texture": "claw"
+      },
+      {
+       "texture": "things"
+      },
+      {
+       "texture": "wear"
+      },
+      {
+       "texture": "blank",
+       "tint": [
+        0.86,
+        0.95,
+        0.93
+       ],
+       "alpha": 0.22,
+       "alpha_mode": "none",
+       "transparency_percent": 78
+      },
+      {
+       "texture": "shop_sign"
+      }
+     ]
+    },
+    "sg_shop_keeper": {
+     "offset": [
+      -0.17817,
+      0.00161,
+      -0.05346
+     ],
+     "size": [
+      0.33726,
+      0.4038,
+      0.25689
+     ],
+     "faces": [
+      "eyes",
+      "head"
+     ],
+     "looks": [
+      {
+       "texture": "eyes_a",
+       "cell": [
+        0,
+        0,
+        4,
+        4
+       ]
+      },
+      {
+       "texture": "skin",
+       "tint": [
+        0.7527,
+        0.6998,
+        0.2943
+       ]
+      }
+     ]
+    }
+   },
+   "estimate": {
+    "download": 8.89,
+    "server": 1.25,
+    "land_impact": 9
+   },
+   "sign": "Face 5 of the root. The words are in shop_sign.png. No prices on it.",
+   "counter_top": [
+    0.1976,
+    0.00161,
+    -0.17991
+   ],
+   "keeper": {
+    "built": "looking out",
+    "hidden_z_drop": 0.3,
+    "note": "sg_shop_keeper sits in the hollow of the stump. Moved down by hidden_z_drop he is gone inside; half of it leaves the eyes over the moss."
+   },
+   "side_by_side": {
+    "note": "Distance between the middles, all facing the same way, for a comfortable row.",
+    "frog_spot_to_claw_machine": 1.45,
+    "claw_machine_to_shop": 1.75
+   },
+   "upload_names": {
+    "sg_shop": "sg__shop",
+    "sg_shop_keeper": "sg_shop_keeper"
+   }
+  }
+ }
+}

@@ -1,0 +1,2146 @@
+{
+ "blender": "5.2.1 LTS",
+ "unit_system": "METRIC",
+ "unit_scale": 1.0,
+ "armatures": 0,
+ "objects": [
+  {
+   "name": "spriglet_accessory_flower_crown_high",
+   "link": "spriglet_crest",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 124,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_flower_crown_low",
+   "link": "spriglet_crest",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 16,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_flower_crown_lowest",
+   "link": "spriglet_crest",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 4,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_flower_crown_medium",
+   "link": "spriglet_crest",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 40,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_mushroom_cap_high",
+   "link": "spriglet_crest",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 105,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_mushroom_cap_low",
+   "link": "spriglet_crest",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 12,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_mushroom_cap_lowest",
+   "link": "spriglet_crest",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 4,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_mushroom_cap_medium",
+   "link": "spriglet_crest",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 33,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_rain_hood_high",
+   "link": "spriglet_crest",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 96,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_rain_hood_low",
+   "link": "spriglet_crest",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 16,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_rain_hood_lowest",
+   "link": "spriglet_crest",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 4,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_accessory_rain_hood_medium",
+   "link": "spriglet_crest",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 40,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_body_high",
+   "link": "spriglet_body",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 7424,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_body_low",
+   "link": "spriglet_body",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 146,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_body_lowest",
+   "link": "spriglet_body",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 12,
+   "tris": 6,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_body_medium",
+   "link": "spriglet_body",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 1784,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_body_physics",
+   "link": "spriglet_body",
+   "lod": "physics",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 6,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_body_high",
+   "link": "spriglet_body",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_body_low",
+   "link": "spriglet_body",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_body_lowest",
+   "link": "spriglet_body",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_body_medium",
+   "link": "spriglet_body",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_crest_high",
+   "link": "spriglet_crest",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_crest_low",
+   "link": "spriglet_crest",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_crest_lowest",
+   "link": "spriglet_crest",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_crest_medium",
+   "link": "spriglet_crest",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_eyes_high",
+   "link": "spriglet_eyes",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_eyes_low",
+   "link": "spriglet_eyes",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_eyes_lowest",
+   "link": "spriglet_eyes",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_eyes_medium",
+   "link": "spriglet_eyes",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_tail_high",
+   "link": "spriglet_tail",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_tail_low",
+   "link": "spriglet_tail",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_tail_lowest",
+   "link": "spriglet_tail",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_bounds_tail_medium",
+   "link": "spriglet_tail",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_petal_high",
+   "link": "spriglet_crest",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 1584,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_petal_low",
+   "link": "spriglet_crest",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 16,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_petal_lowest",
+   "link": "spriglet_crest",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_petal_medium",
+   "link": "spriglet_crest",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 396,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_scallop_high",
+   "link": "spriglet_crest",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 1470,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_scallop_low",
+   "link": "spriglet_crest",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 16,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_scallop_lowest",
+   "link": "spriglet_crest",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_scallop_medium",
+   "link": "spriglet_crest",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 294,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_twin_leaf_high",
+   "link": "spriglet_crest",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 960,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_twin_leaf_low",
+   "link": "spriglet_crest",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 16,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_twin_leaf_lowest",
+   "link": "spriglet_crest",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_crest_twin_leaf_medium",
+   "link": "spriglet_crest",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 224,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_oval_high",
+   "link": "spriglet_eyes",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 512,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_oval_low",
+   "link": "spriglet_eyes",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 9,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_oval_lowest",
+   "link": "spriglet_eyes",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 1,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_oval_medium",
+   "link": "spriglet_eyes",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 170,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_round_high",
+   "link": "spriglet_eyes",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 512,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_round_low",
+   "link": "spriglet_eyes",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 9,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_round_lowest",
+   "link": "spriglet_eyes",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 1,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_round_medium",
+   "link": "spriglet_eyes",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 170,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_teardrop_high",
+   "link": "spriglet_eyes",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 512,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_teardrop_low",
+   "link": "spriglet_eyes",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 9,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_teardrop_lowest",
+   "link": "spriglet_eyes",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 1,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_l_teardrop_medium",
+   "link": "spriglet_eyes",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 170,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_oval_high",
+   "link": "spriglet_eyes",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 512,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_oval_low",
+   "link": "spriglet_eyes",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 9,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_oval_lowest",
+   "link": "spriglet_eyes",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 1,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_oval_medium",
+   "link": "spriglet_eyes",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 170,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_round_high",
+   "link": "spriglet_eyes",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 512,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_round_low",
+   "link": "spriglet_eyes",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 9,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_round_lowest",
+   "link": "spriglet_eyes",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 1,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_round_medium",
+   "link": "spriglet_eyes",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 170,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_teardrop_high",
+   "link": "spriglet_eyes",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 512,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_teardrop_low",
+   "link": "spriglet_eyes",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 9,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_teardrop_lowest",
+   "link": "spriglet_eyes",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 1,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_eye_r_teardrop_medium",
+   "link": "spriglet_eyes",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 170,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_heart_leaf_high",
+   "link": "spriglet_tail",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 796,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_heart_leaf_low",
+   "link": "spriglet_tail",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 16,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_heart_leaf_lowest",
+   "link": "spriglet_tail",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_heart_leaf_medium",
+   "link": "spriglet_tail",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 160,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_leaf_high",
+   "link": "spriglet_tail",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 796,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_leaf_low",
+   "link": "spriglet_tail",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 16,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_leaf_lowest",
+   "link": "spriglet_tail",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_leaf_medium",
+   "link": "spriglet_tail",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 160,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_sprout_high",
+   "link": "spriglet_tail",
+   "lod": "high",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 924,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_sprout_low",
+   "link": "spriglet_tail",
+   "lod": "low",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 24,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_sprout_lowest",
+   "link": "spriglet_tail",
+   "lod": "lowest",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 0,
+   "tris": 2,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  },
+  {
+   "name": "spriglet_tail_sprout_medium",
+   "link": "spriglet_tail",
+   "lod": "medium",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "location": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quads": 224,
+   "tris": 0,
+   "ngons": 0,
+   "uv_layers": 1,
+   "vertex_groups": 0,
+   "armature": false
+  }
+ ],
+ "anchors": {
+  "spriglet_anchor_accessory": [
+   0.0,
+   0.0,
+   0.34
+  ],
+  "spriglet_anchor_crest": [
+   0.0,
+   0.0,
+   0.33604
+  ],
+  "spriglet_anchor_eye_l": [
+   0.12361,
+   0.12176,
+   0.24969
+  ],
+  "spriglet_anchor_eye_r": [
+   0.12361,
+   -0.12176,
+   0.24969
+  ],
+  "spriglet_anchor_ground": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "spriglet_anchor_tail": [
+   -0.16008,
+   0.0,
+   0.054
+  ]
+ }
+}

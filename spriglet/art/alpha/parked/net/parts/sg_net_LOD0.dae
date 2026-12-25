@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_net_f0_net-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_net_f0_net" name="sg_net_f0_net"><instance_effect url="#sg_net_f0_net-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_net-mesh" name="sg_net"><mesh>
+<source id="sg_net-positions"><float_array id="sg_net-positions-array" count="48">-0.5632 -0.1978 -0.137615582 -0.5632 -0.1968 -0.137615582 -0.5622 -0.1978 -0.137615582 -0.105 0 -0.016317146 -0.105 0 0.016317146 0.305980392 0 -0.011655104 0.305980392 0 0.011655104 0.318823529 0 -0.072261647 0.318823529 0 0.072261647 0.383039216 -0.195 0.002331021 0.460098039 0 -0.118882065 0.460098039 0 0.118882065 0.55 0 0.002331021 0.5622 0.1978 0.137615582 0.5632 0.1968 0.137615582 0.5632 0.1978 0.137615582</float_array><technique_common><accessor source="#sg_net-positions-array" count="16" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_net-normals"><float_array id="sg_net-normals-array" count="6">0 0 -1 0 0 0</float_array><technique_common><accessor source="#sg_net-normals-array" count="2" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_net-map-0"><float_array id="sg_net-map-0-array" count="6">0 0 0.09375 0.03125 0.40625 0.03125</float_array><technique_common><accessor source="#sg_net-map-0-array" count="3" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_net-vertices"><input semantic="POSITION" source="#sg_net-positions"/></vertices>
+<triangles material="sg_net_f0_net" count="16"><input semantic="VERTEX" source="#sg_net-vertices" offset="0"/><input semantic="NORMAL" source="#sg_net-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_net-map-0" offset="2" set="0"/><p>12 1 2 9 1 2 11 1 2 12 1 2 11 1 2 9 1 2 11 1 2 9 1 2 8 1 2 11 1 2 8 1 2 9 1 2 8 1 2 9 1 2 7 1 2 8 1 2 7 1 2 9 1 2 7 1 2 9 1 2 10 1 2 7 1 2 10 1 2 9 1 2 10 1 2 9 1 2 12 1 2 10 1 2 12 1 2 9 1 2 3 1 1 4 1 1 6 1 1 3 1 1 6 1 1 5 1 1 6 1 1 4 1 1 3 1 1 5 1 1 6 1 1 3 1 1 0 0 0 1 0 0 2 0 0 15 0 0 14 0 0 13 0 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_net" name="sg_net" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_net-mesh" name="sg_net"><bind_material><technique_common><instance_material symbol="sg_net_f0_net" target="#sg_net_f0_net"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

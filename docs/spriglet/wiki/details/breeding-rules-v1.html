@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breeding rules, version 1</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/breeding-rules-v1">
+<main>
+<article class="sheet">
+<h1>Breeding rules, version 1</h1>
+<p>Exact rules for the six traits. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#inheritance">Inheritance</a></li><li><a href="#who-can-breed">Who can breed</a></li><li><a href="#what-a-breeding-does">What a breeding does</a></li><li><a href="#frozen-numbers">Frozen numbers</a></li><li><a href="#founders">Founders</a></li><li><a href="#economy">Economy</a></li><li><a href="#operational-details">Operational details</a></li><li><a href="#changing-a-frozen-value">Changing a frozen value</a></li></ul></details>
+<p><small>Note “Spriglet breeding and economy rules”, docs/spriglet/genetics/rules/BREEDING-AND-ECONOMY-RULES.md</small></p>
+<ul>
+<li><strong>Status:</strong> version 1.0.0, frozen by decision D-009.</li>
+<li><strong>Authority:</strong> the <a href="decision-log.html">decision log</a>. If this file disagrees with it, the log wins.</li>
+<li><strong>Machine-readable version:</strong> <a href="../../genetics/rules/ruleset.v1.json">ruleset.v1.json</a></li>
+</ul>
+<h2 id="inheritance">Inheritance</h2>
+<ol>
+<li>Every Spriglet has two alleles for each of six genes. See the <a href="dominance-table.html">dominance table</a>.</li>
+<li>Each parent passes on one of its two alleles per gene, with equal chance. Genes are inherited independently.</li>
+<li>The animal shows the more dominant of its two alleles. The order they are stored in doesn't matter.</li>
+<li>A child stores parent A's allele first and parent B's second, so any birth can be checked against its parents.</li>
+<li>There are no mutations. The code has no mutation path, and a ruleset that turns mutations on is refused.</li>
+<li>The backend makes all 12 draws with a cryptographic random generator. The seeded generator in this package is predictable and is only for simulation and tests.</li>
+<li>Accessories are never part of the genotype.</li>
+</ol>
+<h2 id="who-can-breed">Who can breed</h2>
+<p>A pair is eligible when none of these apply. Reasons are always reported in this order.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RULESET_MISMATCH</code></td>
+<td>The request was made under a different ruleset version</td>
+</tr>
+<tr>
+<td><code>SELF_PAIR</code></td>
+<td>Both parents are the same animal</td>
+</tr>
+<tr>
+<td><code>FROZEN</code></td>
+<td>Either parent is frozen as a suspected duplicate</td>
+</tr>
+<tr>
+<td><code>NOT_OWNER</code></td>
+<td>The requester doesn't own both parents</td>
+</tr>
+<tr>
+<td><code>IMMATURE</code></td>
+<td>Either parent hasn't finished its maturity wait</td>
+</tr>
+<tr>
+<td><code>ON_COOLDOWN</code></td>
+<td>Either parent is still on cooldown</td>
+</tr>
+<tr>
+<td><code>NO_BREEDS_LEFT</code></td>
+<td>Either parent has reached the lifetime breed cap</td>
+</tr>
+</tbody>
+</table></div>
+<p>Related pairs are allowed. There are no sexes.</p>
+<p>Three more codes refuse the request itself: <code>BACKEND_UNAVAILABLE</code>, <code>UNKNOWN_ANIMAL</code> and <code>REQUEST_ID_REUSED</code>. Bad genetic data raises <code>UNKNOWN_ALLELE</code>, <code>MALFORMED_GENOTYPE</code> or <code>ALLELE_NOT_IN_PARENT</code>.</p>
+<h2 id="what-a-breeding-does">What a breeding does</h2>
+<ol>
+<li>An eligible pair always succeeds and produces exactly one offspring. There is no egg.</li>
+<li>The birth, the cooldowns and the breeds used are saved together or not at all.</li>
+<li>A failure before the save costs nothing.</li>
+<li>After the save, repeating the same request returns the same child. It never draws again.</li>
+<li>Each parent uses one breed and starts a full cooldown.</li>
+<li>The offspring can breed once its maturity wait ends.</li>
+</ol>
+<h2 id="frozen-numbers">Frozen numbers</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th class="n">Value</th>
+<th class="n">Compared in simulation</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifetime breed cap</td>
+<td class="n">3</td>
+<td class="n">2-6</td>
+<td>The highest cap that stays within the 10x ceiling</td>
+</tr>
+<tr>
+<td>Maturity wait</td>
+<td class="n">7 days</td>
+<td class="n">3-14 days</td>
+<td>Sets the pace only</td>
+</tr>
+<tr>
+<td>Breeding cooldown</td>
+<td class="n">7 days per parent</td>
+<td class="n">3-14 days</td>
+<td>Sets the pace only</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The ceiling:</strong> all living founders plus every offspring born must stay within 10x the launch founders by generation 10, in the median scenario.</li>
+<li><strong>The result:</strong> 3.8x in the median scenario. The worst case, with every breed used, is 171x.</li>
+<li><strong>The main risk:</strong> a cap of 3 only stays within the ceiling if owners use 65% of all breeds or less. The simulation assumes 50%, and only live data can confirm it.</li>
+</ul>
+<p>Details are in the <a href="simulation-report.html">simulation report</a>.</p>
+<h2 id="founders">Founders</h2>
+<p>The launch batch is 600 adults with visible traits. Each gene has 1,200 allele copies, which divide exactly:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Genes</th>
+<th class="n">Copies of each allele</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base color, pattern, eye color (four alleles each)</td>
+<td class="n">300</td>
+</tr>
+<tr>
+<td>Eye shape, crest, tail (three alleles each)</td>
+<td class="n">400</td>
+</tr>
+</tbody>
+</table></div>
+<p>Later releases must meet all of these conditions:</p>
+<ol>
+<li>At least 90 days of live data exist.</li>
+<li>The Producer approves the release.</li>
+<li>Its exact allele counts are published.</li>
+<li>No more than 60 later founders are released in any rolling 90 days. That is 10% of the launch batch.</li>
+</ol>
+<h2 id="economy">Economy</h2>
+<ul>
+<li>There are no rarity labels. Publish actual founder and allele counts instead.</li>
+<li>Food and care are cosmetic. They never affect breeding.</li>
+</ul>
+<h2 id="operational-details">Operational details</h2>
+<p>D-009 approved these nine rules. The fixtures depend on them.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Detail</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact limits</td>
+<td>A wait is over at its exact end second</td>
+</tr>
+<tr>
+<td>Refused requests</td>
+<td>Not remembered, so the same request ID can be retried later</td>
+</tr>
+<tr>
+<td>Reused request ID</td>
+<td>Refused if the pair or requester is different</td>
+</tr>
+<tr>
+<td>Offspring's owner</td>
+<td>Whoever owned both parents when the birth was saved</td>
+</tr>
+<tr>
+<td>Transfers</td>
+<td>Breeds used and cooldown stay with the animal</td>
+</tr>
+<tr>
+<td>Changed waiting times</td>
+<td>End times are saved at the birth, so a later rule change doesn't move them</td>
+</tr>
+<tr>
+<td>Changed breed cap</td>
+<td>Applies to every animal at once, because only breeds used are stored</td>
+</tr>
+<tr>
+<td>Suspected duplicates</td>
+<td>The animal's one backend record is frozen, which stops both copies until it is released</td>
+</tr>
+<tr>
+<td>Founders</td>
+<td>Released as adults, with the same breed cap as everyone else</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="changing-a-frozen-value">Changing a frozen value</h2>
+<p>After release, any change needs a new version, a migration analysis, regenerated fixtures, a new simulation and the Producer's approval.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+<asset><contributor><authoring_tool>spriglet art pipeline</authoring_tool></contributor><created>2026-12-24T00:00:00Z</created><modified>2026-12-24T00:00:00Z</modified><unit name="meter" meter="1"/><up_axis>Z_UP</up_axis></asset>
+<library_effects>
+<effect id="sg_tip_f0_bud-effect"><profile_COMMON><technique sid="common"><lambert><diffuse><color>0.8 0.8 0.8 1</color></diffuse></lambert></technique></profile_COMMON></effect>
+</library_effects><library_materials>
+<material id="sg_tip_f0_bud" name="sg_tip_f0_bud"><instance_effect url="#sg_tip_f0_bud-effect"/></material>
+</library_materials><library_geometries>
+<geometry id="sg_tip-mesh" name="sg_tip"><mesh>
+<source id="sg_tip-positions"><float_array id="sg_tip-positions-array" count="24">-0.0177 -0.015533398 -0.016504161 -0.0177 -0.015533398 0.016504161 -0.0177 0.015533398 -0.016504161 -0.0177 0.015533398 0.016504161 0.0177 -0.015533398 -0.016504161 0.0177 -0.015533398 0.016504161 0.0177 0.015533398 -0.016504161 0.0177 0.015533398 0.016504161</float_array><technique_common><accessor source="#sg_tip-positions-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_tip-normals"><float_array id="sg_tip-normals-array" count="24">-0.787586001 0.448719354 0.42232598 -0.538492823 -0.613601946 -0.577510288 -0.380719163 -0.433821974 0.816609707 -0.369010606 0.840960609 -0.395747933 0.369010606 -0.840960609 0.395747933 0.380719163 0.433821974 -0.816609707 0.538492823 0.613601946 0.577510288 0.787586001 -0.448719354 -0.42232598</float_array><technique_common><accessor source="#sg_tip-normals-array" count="8" stride="3"><param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/></accessor></technique_common></source>
+<source id="sg_tip-map-0"><float_array id="sg_tip-map-0-array" count="2">0 0</float_array><technique_common><accessor source="#sg_tip-map-0-array" count="1" stride="2"><param name="S" type="float"/><param name="T" type="float"/></accessor></technique_common></source>
+<vertices id="sg_tip-vertices"><input semantic="POSITION" source="#sg_tip-positions"/></vertices>
+<triangles material="sg_tip_f0_bud" count="12"><input semantic="VERTEX" source="#sg_tip-vertices" offset="0"/><input semantic="NORMAL" source="#sg_tip-normals" offset="1"/><input semantic="TEXCOORD" source="#sg_tip-map-0" offset="2" set="0"/><p>0 1 0 2 3 0 6 5 0 0 1 0 6 5 0 4 7 0 1 2 0 5 4 0 7 6 0 1 2 0 7 6 0 3 0 0 0 1 0 4 7 0 5 4 0 0 1 0 5 4 0 1 2 0 2 3 0 3 0 0 7 6 0 2 3 0 7 6 0 6 5 0 0 1 0 1 2 0 3 0 0 0 1 0 3 0 0 2 3 0 4 7 0 6 5 0 7 6 0 4 7 0 7 6 0 5 4 0</p></triangles>
+</mesh></geometry>
+</library_geometries>
+<library_visual_scenes><visual_scene id="Scene" name="Scene">
+<node id="sg_tip" name="sg_tip" type="NODE"><matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix><instance_geometry url="#sg_tip-mesh" name="sg_tip"><bind_material><technique_common><instance_material symbol="sg_tip_f0_bud" target="#sg_tip_f0_bud"/></technique_common></bind_material></instance_geometry></node>
+</visual_scene></library_visual_scenes><scene><instance_visual_scene url="#Scene"/></scene></COLLADA>

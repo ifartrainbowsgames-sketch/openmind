@@ -1,0 +1,42 @@
+{
+  "rulesetVersion": "1.0.0",
+  "registryVersion": "1.0.0",
+  "dominanceVersion": "1.0.0",
+  "status": "Frozen by decision D-009. Each range is what the simulation compared, not permission to change a value.",
+  "mutation": { "enabled": false, "ratePerAllele": 0 },
+  "pairing": {
+    "sexes": false,
+    "selfPairingAllowed": false,
+    "relatedPairsAllowed": true,
+    "sameOwnerRequired": true
+  },
+  "birth": {
+    "offspringPerBreeding": 1,
+    "breedsUsedPerParent": 1,
+    "eggObject": false
+  },
+  "numeric": {
+    "lifetimeBreedCap": { "value": 3, "range": [2, 6] },
+    "maturityDays": { "value": 7, "range": [3, 14] },
+    "cooldownDays": { "value": 7, "range": [3, 14] }
+  },
+  "founders": {
+    "launchBatch": 600,
+    "releasedAs": "adult",
+    "alleleCopies": "Split as evenly as possible within each gene",
+    "laterReleases": {
+      "afterLiveDays": 90,
+      "maxShareOfLaunchBatch": 0.1,
+      "perRollingDays": 90,
+      "producerApprovalRequired": true,
+      "exactAlleleCountsPublished": true
+    }
+  },
+  "releaseCeiling": {
+    "generation": 10,
+    "maxPopulationMultiple": 10,
+    "scenario": "medium",
+    "statistic": "median",
+    "populationCounts": "All living founders plus every offspring born (D-009). Nothing removes an animal in the MVP."
+  }
+}

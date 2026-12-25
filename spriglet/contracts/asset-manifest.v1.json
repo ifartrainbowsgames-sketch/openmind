@@ -1,0 +1,36 @@
+{
+  "manifestVersion": "1.0.0-draft.2",
+  "registryVersion": "1.0.0",
+  "status": "Link names and face numbers come from docs/spriglet/gate-0-spike.md section 3.2. Bounds and accessory faces come from D-011. They freeze only after Gate 0 passes in-world.",
+  "architecture": "linked-unrigged-mesh",
+  "residentScripts": 1,
+  "boundsMetres": [0.4, 0.46, 0.45],
+  "links": {
+    "spriglet_body": { "root": true, "faces": ["f0_body", "f1_bounds"] },
+    "spriglet_eyes": { "root": false, "faces": ["f0_round", "f1_oval", "f2_teardrop", "f3_bounds"] },
+    "spriglet_crest": { "root": false, "faces": ["f0_petal", "f1_scallop", "f2_twinleaf", "f3_bounds", "f4_mushroomcap", "f5_rainhood", "f6_flowercrown"] },
+    "spriglet_tail": { "root": false, "faces": ["f0_leaf", "f1_heartleaf", "f2_sprout", "f3_bounds"] }
+  },
+  "faceVariants": {
+    "ES": { "link": "spriglet_eyes", "faces": { "ES01": 0, "ES02": 1, "ES03": 2 } },
+    "CR": { "link": "spriglet_crest", "faces": { "CR01": 0, "CR02": 1, "CR03": 2 } },
+    "TL": { "link": "spriglet_tail", "faces": { "TL01": 0, "TL02": 1, "TL03": 2 } }
+  },
+  "accessories": { "link": "spriglet_crest", "faces": { "mushroom-cap": 4, "rain-hood": 5, "flower-crown": 6 } },
+  "textures": {
+    "spriglet_body": "body_{BC}_{PT}",
+    "spriglet_eyes": "eyes_{EC}",
+    "spriglet_crest": "accents",
+    "spriglet_tail": "accents"
+  },
+  "assetIds": {
+    "aditi": {},
+    "agni": {}
+  },
+  "landImpact": { "target": 2, "waiver": 3 },
+  "gate0Evidence": {
+    "landImpact": null,
+    "allTraitsCorrect": null,
+    "linksChangeLodTogether": null
+  }
+}

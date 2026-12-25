@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust, talking and family plan</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/family-trust-plan">
+<main>
+<article class="sheet">
+<h1>Trust, talking and family plan</h1>
+<p>The first plan. The rulebook replaces parts of it. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#1-trust">1. Trust</a></li><li><a href="#2-talking">2. Talking</a></li><li><a href="#3-five-kinds-of-eyes">3. Five kinds of eyes</a></li><li><a href="#4-boys-and-girls">4. Boys and girls</a></li><li><a href="#5-eggs-and-babies">5. Eggs and babies</a></li><li><a href="#6-the-home">6. The home</a></li><li><a href="#7-traits">7. Traits</a></li><li><a href="#8-what-must-change-before-it-is-real">8. What must change before it is real</a></li><li><a href="#9-build-order">9. Build order</a></li></ul></details>
+<p><small>Note “Plan: trust, talking, girls, eggs and the family home”, docs/spriglet/family-trust-plan.md</small></p>
+<p><strong>Status:</strong> direction chosen by the Product Owner on 2026-12-24. Items marked <em>(guess)</em> are starting values, not tested and not final. Nothing here is built in LSL or the backend yet. The pictures are Blender previews.</p>
+<p>Pictures: <code>spriglet/art/renders/13_family.png</code>, <code>14_mushroom_home.png</code>, <code>15_eye_moods.png</code>, <code>16_trust_steps.png</code>, <code>17_who_is_that.png</code>, <code>18_traits.png</code>, <code>19_wearables.png</code>, <code>20_costumes.png</code>.</p>
+<blockquote>
+<p>Section 5 (eggs) and section 7 (traits) are replaced by D-022 and <a href="pre-alpha-spec.html">pre-alpha-spec.md</a>.</p>
+</blockquote>
+<h2 id="1-trust">1. Trust</h2>
+<p>Only gifts raise trust: food, or something funny to wear. Petting raises love, not trust.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Gifts <em>(guess)</em></th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shy</td>
+<td>0</td>
+<td>The door is only partly open. He peeks around it with one eye</td>
+</tr>
+<tr>
+<td>Curious</td>
+<td>3</td>
+<td>The door is open. He squints at you with tight eyelids, like &quot;who is that?&quot;. Does not come out</td>
+</tr>
+<tr>
+<td>Friend</td>
+<td>10</td>
+<td>Comes out for the first time and smiles</td>
+</tr>
+<tr>
+<td>Best friend</td>
+<td>25</td>
+<td>Secrets and longer stories</td>
+</tr>
+<tr>
+<td>Family</td>
+<td>50</td>
+<td>Uses your name, own set of lines</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Three gifts a day count <em>(guess)</em>. Family therefore takes at least 17 days.</li>
+<li>Some food is always free from the garden, so trust cannot only be bought.</li>
+<li>The same outfit counts once a day <em>(guess)</em>. This stops putting a hat on and off for points.</li>
+<li>Trust never falls while you own him. With a new owner he starts at Curious <em>(guess)</em>.</li>
+<li>Trust does not block breeding <em>(guess)</em>. Otherwise the tested breeding pace would change.</li>
+</ul>
+<h2 id="2-talking">2. Talking</h2>
+<p>One gift gives one bubble. No gift, no words. When hungry or sick he only shows it with eyes and body.</p>
+<ol>
+<li>You give food or clothes.</li>
+<li>His eyes change (section 3).</li>
+<li>The bubble pops out of the mushroom house. If no house is near, it appears above him.</li>
+<li>Some lines have two answers. You tap one and he reacts.</li>
+<li>The bubble fades after about 12 seconds <em>(guess)</em>.</li>
+</ol>
+<p>First lines. Each pair of answers leads to one reaction.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>He says</th>
+<th>Answers</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shy</td>
+<td>Hmpf. Is that berry for me?</td>
+<td>Yes, for you / Maybe...</td>
+<td>Put it down. Step back. More.</td>
+</tr>
+<tr>
+<td>Shy</td>
+<td>I am not here.</td>
+<td>Who said that? / Okay, bye</td>
+<td>The mushroom said it.</td>
+</tr>
+<tr>
+<td>Curious</td>
+<td>I am watching you. Very seriously.</td>
+<td>I am nice! / Stare back</td>
+<td>You blinked. I win.</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>WAAAH! A big monster is outside!</td>
+<td>Hide with me! / I protect you!</td>
+<td>Oh. It was a snail.</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>The moon is following me.</td>
+<td>Wave at it / Run!</td>
+<td>It waved back!</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>I counted my toes. Too many.</td>
+<td>Count again / Share them</td>
+<td>Now I have even more.</td>
+</tr>
+<tr>
+<td>Any</td>
+<td>Do NOT look behind the house.</td>
+<td>Look / Do not look</td>
+<td>It was my snack pile.</td>
+</tr>
+<tr>
+<td>Food</td>
+<td>Is there more? Asking for a friend.</td>
+<td>Who is it? / No</td>
+<td>The friend is my belly.</td>
+</tr>
+<tr>
+<td>Food</td>
+<td>I ate it so fast I forgot it.</td>
+<td>Try slowly / Again!</td>
+<td>Nope. Forgot again.</td>
+</tr>
+<tr>
+<td>Food</td>
+<td>This berry looked at me first.</td>
+<td>It did! / Berries can't look</td>
+<td>I won the staring game.</td>
+</tr>
+<tr>
+<td>Food</td>
+<td>My belly says thank you. <em>blorp</em></td>
+<td>Blorp! / Excuse you</td>
+<td>Blorp means love.</td>
+</tr>
+<tr>
+<td>Clothes</td>
+<td>Am I fancy now?</td>
+<td>Very fancy / A bit silly</td>
+<td>Fancy AND silly!</td>
+</tr>
+<tr>
+<td>Clothes</td>
+<td>Who is that handsome frog?</td>
+<td>It's you! / No idea</td>
+<td>I want his hat.</td>
+</tr>
+<tr>
+<td>Clothes</td>
+<td>This hat makes me 3 cm taller.</td>
+<td>So tall! / Measure it</td>
+<td>I am basically a tree.</td>
+</tr>
+<tr>
+<td>Clothes</td>
+<td>I will never take this off. Ever.</td>
+<td>Promise? / And in the bath?</td>
+<td>Especially in the bath.</td>
+</tr>
+<tr>
+<td>Rain</td>
+<td>The sky is leaking. Did you do it?</td>
+<td>Sorry! / Not me</td>
+<td>Do it again!</td>
+</tr>
+<tr>
+<td>Night</td>
+<td>The dark ate my shadow.</td>
+<td>We find it / Leave it</td>
+<td>It was under me.</td>
+</tr>
+<tr>
+<td>Morning</td>
+<td>I slept so hard I got tired.</td>
+<td>Sleep more / Wake up!</td>
+<td>Zzz... I am awake.</td>
+</tr>
+<tr>
+<td>Egg</td>
+<td>The egg moved! I did not touch it.</td>
+<td>Sure... / Sing to it</td>
+<td>I touched it a little.</td>
+</tr>
+<tr>
+<td>Baby</td>
+<td>He has my eyes. I still have mine too.</td>
+<td>Magic! / Check again</td>
+<td>We both have two!</td>
+</tr>
+<tr>
+<td>Sick, after soup</td>
+<td>I am very brave. Is there more soup?</td>
+<td>More soup / So brave!</td>
+<td>Braver with soup.</td>
+</tr>
+<tr>
+<td>Best friend</td>
+<td>Secret: I am the big monster.</td>
+<td>I knew it! / WAAAH!</td>
+<td>Rawr. <em>hides</em></td>
+</tr>
+<tr>
+<td>Family</td>
+<td>If I had one berry, I'd give you half.</td>
+<td>Aww! / Which half?</td>
+<td>The smaller half.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Goal for launch: about 60 lines, and no repeat within the last 10.</p>
+<h3 id="how-it-works-in-second-life">How it works in Second Life</h3>
+<ul>
+<li>The <strong>mushroom house</strong> carries the bubble, not the Spriglet. This keeps his own land impact low.</li>
+<li>The lines are text drawn over a bubble picture. The two answers open a small menu, for the owner only.</li>
+<li>The house and Spriglet talk on a private channel. The backend decides if a gift counts, so trust cannot be faked by a script.</li>
+<li>Other people nearby can see the bubble. They cannot answer it.</li>
+</ul>
+<h2 id="3-five-kinds-of-eyes">3. Five kinds of eyes</h2>
+<p>All five designs stay, plus a squinting pair for before he trusts you. The shape and color he inherited never change; only the drawing inside changes for a short time.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Eyes</th>
+<th>When</th>
+<th>How long <em>(guess)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anime</td>
+<td>Everyday</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td>Starry</td>
+<td>Gets clothes or his favourite food</td>
+<td>10 seconds</td>
+</tr>
+<tr>
+<td>Dreamy</td>
+<td>Just ate, or sleepy</td>
+<td>20 seconds</td>
+</tr>
+<tr>
+<td>Puppy</td>
+<td>Hungry or lonely</td>
+<td>Until fed or cuddled</td>
+</tr>
+<tr>
+<td>Squint, tight lids and a straight mouth</td>
+<td>Shy and Curious</td>
+<td>Until he is a Friend</td>
+</tr>
+<tr>
+<td>Storybook (wide and round)</td>
+<td>Scared or surprised</td>
+<td>6 seconds</td>
+</tr>
+</tbody>
+</table></div>
+<p>The serious mouth needs its own small face or texture, because the smile is painted on the body today.</p>
+<p>To avoid grey flashes, all eye drawings sit on one picture for each eye color, open and closed.</p>
+<h2 id="4-boys-and-girls">4. Boys and girls</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Boy</th>
+<th>Girl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extra</td>
+<td>None</td>
+<td>Small flower</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>100%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td>All inherited looks</td>
+<td>All</td>
+<td>All</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The backend picks boy or girl at 50/50 when the egg is laid. It is not a gene and does not touch the genetics.</li>
+<li>The first 600 are 300 boys and 300 girls, spread evenly over the looks.</li>
+<li>Boy or girl is always shown before a sale.</li>
+</ul>
+<h2 id="5-eggs-and-babies">5. Eggs and babies</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Time</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pair</td>
+<td>Day 0</td>
+<td>Adult boy and girl, same owner, nuzzle. Always works</td>
+</tr>
+<tr>
+<td>Egg</td>
+<td>Day 0 to 1</td>
+<td>One egg in the nest. The shell shows his body color and pattern</td>
+</tr>
+<tr>
+<td>Hatching</td>
+<td>Start of day 2</td>
+<td>Wobble, cracks, pop. He sits in the broken shell and looks around</td>
+</tr>
+<tr>
+<td>Baby</td>
+<td>Day 2 to 3</td>
+<td>Half size, eyes a bit larger for his face, small tail</td>
+</tr>
+<tr>
+<td>Kid</td>
+<td>Day 4 to 6</td>
+<td>Grows a little every day</td>
+</tr>
+<tr>
+<td>Adult</td>
+<td>Day 7</td>
+<td>Full size, can be a parent</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Seven days from egg to adult, the same total as today. Three eggs each for life and seven days of rest stay.</li>
+<li>Looks and boy or girl are fixed when the egg is laid and can be read on the egg. No surprise box.</li>
+<li>The egg is safe in inventory and keeps growing. Hatching waits until he is placed in the world.</li>
+<li>The egg still comes from the creator-owned dispenser (D-010). The nest shows it, but never contains a copyable one.</li>
+</ul>
+<h2 id="6-the-home">6. The home</h2>
+<ul>
+<li><strong>Mushroom house:</strong> a natural hollow mushroom, about 1.5 m wide and 1.1 m high. An adult fits inside and looks out of the opening. A small wooden door on the side of the opening, no windows. The door shows how much he trusts you. The bubble comes from here.</li>
+<li><strong>He stays inside until he is a Friend.</strong> Without a house, he hides behind a leaf instead <em>(guess)</em>.</li>
+<li><strong>Garden</strong> <em>(guess)</em>: fence, glowing lantern, mailbox, flowers, stone path, berry bowl. The snail by the fence is his &quot;big monster&quot;. Gifts and new lines can arrive in the mailbox later.</li>
+<li><strong>Leaf nest:</strong> next to the door, room for one egg.</li>
+<li><strong>Family:</strong> one house is home for a mom, a dad and one baby <em>(guess)</em>.</li>
+<li>The house is a separate object. A Spriglet lives fine without one.</li>
+</ul>
+<h2 id="7-traits">7. Traits</h2>
+<p>The bubbles on his head (the crest gene) are gone (D-018). <strong>Feet</strong> take that place (D-019). The other five genes keep their order. That makes 1,728 looks. Cheeks are not a trait; everybody has the same soft blush. Picture: <code>18_traits.png</code>.</p>
+<ul>
+<li>A Spriglet carries two versions of every gene and shows the stronger one. A hidden version can appear in his babies.</li>
+<li>Expected in every 100 of the first Spriglets, if versions are spread evenly and paired at random: 44, 31, 19 and 6 for genes with four versions, 56, 33 and 11 for genes with three.</li>
+<li>These are expected numbers, not promises. Publish the real founder counts, and do not use rarity labels.</li>
+<li>The heart leaf tail was reshaped so it looks like a heart from behind.</li>
+</ul>
+<h3 id="new-gene">New gene</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Gene</th>
+<th>Strongest</th>
+<th>Middle</th>
+<th>Hidden</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feet</td>
+<td>Round toes</td>
+<td>Webbed</td>
+<td>Sticky toes</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="wearables">Wearables</h3>
+<p>Gifts, never inherited. Pictures: <code>19_wearables.png</code>, <code>20_costumes.png</code>. The looks are approved (D-020). He wears one thing or one costume at a time <em>(guess)</em>, which keeps his land impact low. The head part that carried the bubbles can carry them.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Idea <em>(guess)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strawberry hat, ducky hat, garden hat</td>
+<td>Everyday gifts</td>
+</tr>
+<tr>
+<td>Propeller cap, bubble tea, sheriff hat</td>
+<td>Funny ones with their own bubble lines</td>
+</tr>
+<tr>
+<td>Little wizard, fancy gentleman</td>
+<td>Shows and special days</td>
+</tr>
+<tr>
+<td>Cozy sweater, snow coat</td>
+<td>Winter</td>
+</tr>
+<tr>
+<td>Little pumpkin, baby dragon, sleepy bunny, busy bee, rainy day</td>
+<td>Full costumes for seasons and events</td>
+</tr>
+</tbody>
+</table></div>
+<p>The themes come from popular frog drawings on Pinterest. The designs are our own; do not copy an artist's drawing. Full costumes cover the body, so they need more triangles than a hat. Measure them before promising them.</p>
+<h2 id="8-what-must-change-before-it-is-real">8. What must change before it is real</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules</td>
+<td>New ruleset version: boy or girl, pairing needs one of each, crest gene out, feet in</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>Run again. Needing one of each means some owners have no partner, so fewer births are expected</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Boy or girl field, egg stage, trust and gift records with the daily limit</td>
+</tr>
+<tr>
+<td>Art</td>
+<td>Girl parts, egg, baby scaling, house and nest, all with a measured land impact</td>
+</tr>
+<tr>
+<td>LSL</td>
+<td>Gift menu, eye moods, house and bubble script</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Old tests expect no eggs and any two adults. Update them together with the ruleset</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-build-order">9. Build order</h2>
+<ol>
+<li>Approve the look.</li>
+<li>Finish the adult and measure him in Second Life.</li>
+<li>Boys, girls and eggs in the rules, then the simulation.</li>
+<li>House with trust and bubbles.</li>
+<li>Egg, nest and baby.</li>
+</ol>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

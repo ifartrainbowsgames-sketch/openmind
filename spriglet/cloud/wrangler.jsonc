@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spriglet-pre-alpha",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "GRID", "class_name": "Grid" }] },
+  // SQLite storage. Never edit or remove an entry that has been deployed.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Grid"] }],
+  // Length of a frog day: 1 is real time, 0.01 makes a day last about 15 minutes.
+  // SPOTS_ENABLED: "true" opens catching. The frog post works either way.
+  "vars": { "TIME_SCALE": "1", "SPOTS_ENABLED": "true" },
+  // Values come from .dev.vars locally and from `wrangler secret put` when deployed.
+  "secrets": { "required": ["SPRIGLET_MASTER_KEY", "SPRIGLET_OPERATORS", "SPRIGLET_BLANK_KEYS"] },
+  // Our own log lines only. Invocation logs would record request details.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } },
+  // Not wrangler's default 8787, which other local tools use.
+  "dev": { "ip": "127.0.0.1", "port": 8799 }
+}

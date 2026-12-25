@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What scripts and server say</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/server-protocol">
+<main>
+<article class="sheet">
+<h1>What scripts and server say</h1>
+<p>Every request and every answer. Back to the <a href="index.html">small print</a>.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#every-object-request">Every object request</a></li><li><a href="#frog-routes">Frog routes</a></li><li><a href="#stages">Stages</a></li><li><a href="#spot-claw-machine-shop-and-post-routes">Spot, claw machine, shop and post routes</a></li><li><a href="#public-routes">Public routes</a></li><li><a href="#decisions-about-cheating-and-bad-luck">Decisions about cheating and bad luck</a></li><li><a href="#refusals">Refusals</a></li><li><a href="#what-the-frog-script-must-do">What the frog script must do</a></li><li><a href="#operator-routes">Operator routes</a></li></ul></details>
+<p><small>Note “Spriglet protocol, pre-alpha”, spriglet/cloud/PROTOCOL.md</small></p>
+<p>Rules: <a href="game-rules.html"><code>docs/spriglet/game-rules-v2.md</code></a> (D-026 to D-029). The complete contract between the in-world scripts and the server in this folder. It is self-contained: for the pre-alpha, read this instead of <a href="old-protocol.html"><code>../docs/PROTOCOL.md</code></a>. Ruleset <code>2.0.0-alpha.1</code>, manifest <code>2.0.0-alpha.1</code>.</p>
+<h2 id="every-object-request">Every object request</h2>
+<ul>
+<li>Send an HTTPS <code>POST</code> with a JSON object of at most 4,096 bytes. Replies to objects are under 2,048 bytes, the <code>llHTTPRequest</code> default.</li>
+<li>The script sits in the root link, so that <code>llGetKey()</code> is the object key in the headers.</li>
+<li>Second Life adds <code>X-SecondLife-Shard</code> (<code>Production</code> or <code>Testing</code>), <code>X-SecondLife-Object-Key</code> and <code>X-SecondLife-Owner-Key</code>. The shard picks the grid's own database.</li>
+<li>IDs are lowercase UUIDs. The null key is refused. Times are Unix seconds, in UTC.</li>
+<li>Every reply has <code>ok</code>. A refusal also has <code>code</code>, and sometimes more detail.</li>
+<li>A group cannot own a frog. The server cannot tell a group from an avatar, so the script checks that <code>llGetObjectDetails(llGetKey(), [OBJECT_OWNER])</code> is not <code>NULL_KEY</code> before each request.</li>
+</ul>
+<h3 id="signature">Signature</h3>
+<p>Every object request except <code>/v1/bind</code> and <code>/v1/spot/bind</code> needs the header <code>X-Spriglet-Signature</code>:</p>
+<pre><code>message   = &quot;SPRIGLET1\n&quot; + path + &quot;\n&quot; + object_key + &quot;\n&quot; + owner_id + &quot;\n&quot; + body
+signature = base64(HMAC-SHA256(key, message))
+</code></pre>
+<ul>
+<li><code>key</code> is <code>animal_key</code>, <code>spot_key</code> or, for <code>/v1/claim</code> only, the blank key. Each is 64 characters of lowercase hex text. Use the text itself; do not decode it.</li>
+<li><code>body</code> is the exact string given to <code>llHTTPRequest</code>. Build it once, sign it, send it.</li>
+<li>In LSL: <code>llHMAC(key, message, &quot;sha256&quot;)</code>. The script must first reproduce both entries of <code>../contracts/signature-vectors.v1.json</code>. This is not yet proven in-world.</li>
+</ul>
+<h3 id="signed-fields">Signed fields</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Frog</th>
+<th>Spot, claw machine, shop, post</th>
+<th><code>/v1/claim</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animal_id</code></td>
+<td>UUID</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>spot_id</code></td>
+<td>UUID</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>epoch</code></td>
+<td>integer, the one the object has stored</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>region</code></td>
+<td>string, 1 to 255 characters</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>sent_at</code></td>
+<td>integer, within 300 seconds of the server</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="frog-routes">Frog routes</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Send, besides the signed fields</th>
+<th>Receive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/claim</code></td>
+<td>Nothing. Signed with the blank key</td>
+<td>State, plus <code>animal_key</code></td>
+</tr>
+<tr>
+<td><code>/v1/bind</code></td>
+<td>Only <code>bind_token</code> and <code>region</code>, unsigned. Operator tokens only</td>
+<td>State, plus <code>animal_key</code></td>
+</tr>
+<tr>
+<td><code>/v1/check-in</code></td>
+<td>Nothing</td>
+<td>State</td>
+</tr>
+<tr>
+<td><code>/v1/breed</code></td>
+<td><code>partner_id</code>, <code>request_id</code>, <code>ruleset_version</code></td>
+<td><code>child_id</code>, <code>child_name</code>, <code>child_sex</code>, <code>child_look</code>, <code>cooldown_until</code></td>
+</tr>
+<tr>
+<td><code>/v1/resend</code></td>
+<td><code>child_id</code></td>
+<td><code>child_id</code>, <code>queued</code> (always true)</td>
+</tr>
+<tr>
+<td><code>/v1/gift</code></td>
+<td><code>request_id</code>, <code>kind</code>, <code>item_code</code></td>
+<td><code>counted</code>, <code>reason</code>, <code>trust</code>, <code>trust_level</code>, <code>hunger</code>, <code>sick</code>, <code>gifts_left</code>, <code>wearing</code>, <code>boost_until</code></td>
+</tr>
+<tr>
+<td><code>/v1/wear</code></td>
+<td><code>request_id</code>, <code>item_code</code> (<code>&quot;&quot;</code> takes it off)</td>
+<td><code>wearing</code>, <code>boost_until</code>, <code>counted</code>, <code>trust</code>, <code>trust_level</code>, <code>gifts_left</code></td>
+</tr>
+<tr>
+<td><code>/v1/release</code></td>
+<td><code>request_id</code></td>
+<td><code>released</code> (always true)</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/v1/delivery</code> is gone. Parents no longer handle tokens.</p>
+<h3 id="state">State</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>animal_id</code>, <code>name</code></td>
+<td>Identity. The name is <code>Spriglet #&lt;serial&gt;</code></td>
+</tr>
+<tr>
+<td><code>epoch</code></td>
+<td>Store it, then check in again if it changed</td>
+</tr>
+<tr>
+<td><code>origin</code></td>
+<td><code>founder</code>, <code>bred</code>, <code>starter</code> or <code>wild</code></td>
+</tr>
+<tr>
+<td><code>generation</code>, <code>parents</code></td>
+<td>Pedigree, as names. Parent A (the one that sent the request) is first. Empty for all others than <code>bred</code></td>
+</tr>
+<tr>
+<td><code>sex</code></td>
+<td><code>m</code> or <code>f</code></td>
+</tr>
+<tr>
+<td><code>look</code></td>
+<td>Gene to the allele that shows, for example <code>{&quot;BC&quot;:&quot;BC03&quot;}</code></td>
+</tr>
+<tr>
+<td><code>genotype</code></td>
+<td>Gene to both alleles. Public</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>jelly</code>, <code>baby</code>, <code>kid</code> or <code>adult</code></td>
+</tr>
+<tr>
+<td><code>born_at</code>, <code>next_stage_at</code>, <code>matures_at</code></td>
+<td><code>next_stage_at</code> is 0 for adults</td>
+</tr>
+<tr>
+<td><code>trust</code>, <code>trust_level</code></td>
+<td>Points, and level 0 to 4</td>
+</tr>
+<tr>
+<td><code>hunger</code>, <code>sick</code></td>
+<td>0 to 100 (100 is full), and true or false</td>
+</tr>
+<tr>
+<td><code>wearing</code></td>
+<td>Item code, or <code>&quot;&quot;</code></td>
+</tr>
+<tr>
+<td><code>boost_until</code></td>
+<td>When the boost of what he wears ends. 0 if it has none or it is over</td>
+</tr>
+<tr>
+<td><code>wardrobe</code></td>
+<td>List of all item codes he owns, at most 6</td>
+</tr>
+<tr>
+<td><code>gifts_left</code></td>
+<td>Gifts that can still earn trust today</td>
+</tr>
+<tr>
+<td><code>breeds_left</code>, <code>cooldown_until</code></td>
+<td>Breeding limits. <code>breeds_left</code> 0 on an adult: grandpa or grandma</td>
+</tr>
+<tr>
+<td><code>undelivered</code></td>
+<td>IDs of this frog's children that have no confirmed shell</td>
+</tr>
+<tr>
+<td><code>server_time</code>, <code>next_check_in_s</code></td>
+<td>Clock, and seconds until the next check-in: 1,800</td>
+</tr>
+<tr>
+<td><code>ruleset_version</code>, <code>manifest_version</code></td>
+<td>Contract versions in force</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="claiming-how-a-blank-becomes-a-frog">Claiming: how a blank becomes a frog</h3>
+<p>Everything born or caught waits at the server as pending for its owner. A blank that is put down calls <code>/v1/claim</code> and becomes the owner's <strong>oldest</strong> pending frog, whichever object handed the blank over.</p>
+<ul>
+<li>After a claim: store the identity, then check in at once. That first check-in confirms the frog.</li>
+<li><strong>Lost reply:</strong> the same object claims again and gets the same frog and key, until its first check-in.</li>
+<li><strong>Two blanks at once</strong> get two different frogs. If only one is waiting, the second gets <code>NOTHING_PENDING</code> and stays blank.</li>
+<li>A frog that was claimed but not confirmed within 10 minutes can be claimed by another blank. The first object is then dead. Until that time <code>NOTHING_PENDING</code> has <code>retry_in_s</code> above 0; otherwise <code>retry_in_s</code> is 0.</li>
+<li>A blank tries on rez, on touch, and after <code>retry_in_s</code>. It must not poll.</li>
+<li>An object that already holds a confirmed frog gets <code>OBJECT_IN_USE</code>.</li>
+<li>A frog with an unused operator token waits for that token and cannot be claimed until the token expires.</li>
+<li>At most 30 tries per owner per hour, then <code>CLAIM_LIMIT</code> with <code>resets_at</code>. Repeating a claim after a lost reply is not counted.</li>
+</ul>
+<p><strong>The blank key</strong> is one secret per build, 64 lowercase hex characters. It is never in the source. The server accepts a list, so an old build can go on while a new key is introduced.</p>
+<p><strong>Operator tokens</strong> work once, for one owner, for seven days. If the reply to <code>/v1/bind</code> is lost, the same object can send the same token again until its first check-in.</p>
+<h3 id="breeding">Breeding</h3>
+<ul>
+<li>One male and one female, both adult, same owner, both rested, both with breeds left. Otherwise <code>NOT_ELIGIBLE</code> with <code>reasons</code>. Related pairs are allowed.</li>
+<li><strong>Both must be tame:</strong> <code>trust_level</code> 2 (Friend, 10 points) or more. Otherwise <code>NOT_TAME</code> with <code>animal_ids</code>: the one or two parents that are not, the one that sent the request first. It is checked after <code>NOT_ELIGIBLE</code> and before <code>PARTNER_NOT_PRESENT</code>. A new owner starts at 3 points or lower, so he has to tame him again.</li>
+<li>The partner must have checked in during the last 120 seconds, from the same region, with its current epoch.</li>
+<li>Founders, starters and bred frogs breed three times in their life, wild frogs once. A change of owner does not change <code>breeds_left</code>.</li>
+<li>Each parent then rests seven days, or five if <strong>that</strong> parent wears the <code>sheriff_hat</code> with a running boost at the moment of breeding. The rest is fixed then: it does not change when the boost ends or the hat comes off, and a hat put on later does not shorten it.</li>
+<li><code>cooldown_until</code> in the reply is that of the frog that sent the request. The partner sees its own at its next check-in.</li>
+<li><code>ruleset_version</code> is the version the player saw. Repeating a <code>request_id</code> returns the same child.</li>
+<li>The child goes into the post queue by itself.</li>
+</ul>
+<h3 id="send-again">Send again</h3>
+<p><code>/v1/resend</code> puts an unconfirmed child back into the post queue. Either parent may ask while it has the same owner as the child. Asking twice gives one blank if the post has not been there in between. Once the child is confirmed the answer is <code>ALREADY_DELIVERED</code>.</p>
+<h3 id="gifts">Gifts</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th><code>item_code</code></th>
+<th>Trust</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>food</code></td>
+<td><code>fruit_fly</code>, <code>cricket</code>, <code>worm</code>, <code>moth</code>, <code>soup</code></td>
+<td>Counts</td>
+<td>Fills him up. A bug code is a meal from the bowl, fed by hand. <code>soup</code> heals at once</td>
+</tr>
+<tr>
+<td><code>treat</code></td>
+<td><code>fruit_fly</code>, <code>cricket</code>, <code>worm</code>, <code>moth</code></td>
+<td>Counts</td>
+<td>Only trust: a caught bug. Does not fill him up, does not heal</td>
+</tr>
+<tr>
+<td><code>meal</code></td>
+<td><code>fruit_fly</code>, <code>cricket</code>, <code>worm</code>, <code>moth</code></td>
+<td>Never counts, <code>reason</code> is empty</td>
+<td>Fills him up: the bowl feeds him</td>
+</tr>
+<tr>
+<td><code>wear</code></td>
+<td><code>strawberry_hat</code>, <code>garden_hat</code>, <code>ducky_hat</code>, <code>wizard_hat</code>, <code>sheriff_hat</code>, <code>propeller_cap</code></td>
+<td>Counts</td>
+<td>Goes into the wardrobe and he wears it</td>
+</tr>
+</tbody>
+</table></div>
+<p>Any other code is a <code>BAD_REQUEST</code>.</p>
+<ul>
+<li>Three gifts count per UTC day and add one trust each. With a running <code>wizard_hat</code> boost it is four. The limit is that of what he wears after the gift. After that <code>counted</code> is false and <code>reason</code> is <code>DAILY_LIMIT</code>, but food still fills or heals him and clothes are still his.</li>
+<li><code>HAVE_IT</code>: he owns this thing, and it has no boost or its boost still runs. Nothing changes. <strong>The item must stay with the player.</strong> The same goes for a <code>treat</code> with <code>DAILY_LIMIT</code>, because a treat only gives trust. After every other success the item is used up.</li>
+<li>A second copy after the boost has ended starts seven new days.</li>
+<li><strong>Healing without soup:</strong> <code>food</code> or <code>meal</code> on two different UTC days while he is sick. Treats do not help.</li>
+<li>Trust levels start at 0, 3, 10, 25 and 50 points. Trust never falls, except that a new owner starts at 3, or lower if it was lower.</li>
+<li>Hunger falls from 100 to 0 in 72 hours, or 120 with a running <code>ducky_hat</code> boost. Sickness follows after 48 more hours at 0 (80 with that boost). At most two hours count between two signed requests, and none in the bubble.</li>
+<li>Repeating a <code>request_id</code> returns the same <code>counted</code> and <code>reason</code> with the current values, and changes nothing.</li>
+<li>The script must not offer gifts to a frog in stage <code>jelly</code>. The server does not refuse them.</li>
+</ul>
+<h3 id="clothes-and-boosts">Clothes and boosts</h3>
+<ul>
+<li><code>/v1/wear</code> changes to something in the wardrobe, otherwise <code>NOT_IN_WARDROBE</code>. The first change of a UTC day into something else counts as a gift, within the daily limit. Taking off, and putting on what he already wears, never count.</li>
+<li>Each thing has its own seven days, which start when he first wears it. <strong>They run on while he wears something else,</strong> so swapping never saves or adds time. A boost works only while its thing is worn, so there is one at a time.</li>
+<li><code>propeller_cap</code> has a boost time too. Its effect is only in the script.</li>
+<li>Clothes and boost times stay with the frog when he changes hands.</li>
+</ul>
+<h3 id="letting-go">Letting go</h3>
+<p><code>/v1/release</code> works for every frog that is not frozen, also for the last partner. The script must ask twice, and should say so if he is the only boy or girl. Afterwards every request except a repeat with the same <code>request_id</code> gets <code>INSTANCE_REVOKED</code>.</p>
+<ul>
+<li>Babies that are still pending are not affected: a blank claims them, and the post can send again.</li>
+<li>It does not give back a weekly catch, and a starter is not replaced.</li>
+<li>Only an operator can bring him back, with <code>redeliver</code>. That is for frogs released by a thief.</li>
+</ul>
+<h2 id="stages">Stages</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Days since <code>born_at</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>jelly</code></td>
+<td>0 to 2</td>
+</tr>
+<tr>
+<td><code>baby</code></td>
+<td>2 to 5</td>
+</tr>
+<tr>
+<td><code>kid</code></td>
+<td>5 to 7</td>
+</tr>
+<tr>
+<td><code>adult</code></td>
+<td>7 on</td>
+</tr>
+</tbody>
+</table></div>
+<p>A wild frog's <code>born_at</code> is the time of the catch, so he starts as <code>jelly</code>. Starters and founders arrive as adults. Time spent waiting as pending counts.</p>
+<p>The server's <code>TIME_SCALE</code> (1 in production) multiplies these days and the days of rest between breeds. It does not change hunger, boosts, the gift day, the catch week or token lifetimes. Scripts must use <code>next_stage_at</code>, <code>matures_at</code> and <code>cooldown_until</code>, and never count days themselves.</p>
+<h2 id="spot-claw-machine-shop-and-post-routes">Spot, claw machine, shop and post routes</h2>
+<p>A frog spot, a claw machine, a coin shop and a frog post have the same kind of identity: <code>spot_id</code> and <code>spot_key</code>. An operator makes a token for each with <code>/v1/admin/spot</code>, and the object sends it to <code>/v1/spot/bind</code>. Give every object its own.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Send, besides the signed fields</th>
+<th>Receive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/spot/bind</code></td>
+<td>Only <code>bind_token</code> and <code>region</code>, unsigned</td>
+<td><code>spot_id</code>, <code>spot_key</code></td>
+</tr>
+<tr>
+<td><code>/v1/spot/quota</code></td>
+<td><code>avatar_id</code></td>
+<td><code>frogs_left</code> (this week), <code>bugs_left</code>, <code>coins_left</code> (coin <strong>catches</strong> left today, not coins), <code>coins</code> (saved), <code>resets_at</code>, <code>pending</code></td>
+</tr>
+<tr>
+<td><code>/v1/spot/catch</code></td>
+<td><code>avatar_id</code>, <code>request_id</code>, <code>frogs</code> (true, or false if the account is too young)</td>
+<td><code>got</code>, <code>frogs_left</code>, <code>bugs_left</code>, <code>coins_left</code>, and by <code>got</code>: <code>frog</code>: <code>animal_id</code>, <code>name</code>, <code>sex</code>, <code>stage</code>, <code>look</code>. <code>bug</code>: <code>kind</code> (<code>treat</code>), <code>item_code</code>. <code>coin</code>: <code>coins</code> (saved, this one included)</td>
+</tr>
+<tr>
+<td><code>/v1/claw/play</code></td>
+<td><code>avatar_id</code>, <code>request_id</code>, <code>hit</code> (true or false)</td>
+<td><code>kind</code>, <code>item_code</code>, <code>coins</code> (what is left)</td>
+</tr>
+<tr>
+<td><code>/v1/shop/quota</code></td>
+<td><code>avatar_id</code></td>
+<td><code>coins</code> (saved), <code>free_home</code> (true if the next home costs 0), <code>prices</code>: every <code>item_code</code> with its price for this avatar now</td>
+</tr>
+<tr>
+<td><code>/v1/shop/buy</code></td>
+<td><code>avatar_id</code>, <code>request_id</code>, <code>item_code</code></td>
+<td><code>kind</code>, <code>item_code</code>, <code>coins</code> (what is left)</td>
+</tr>
+<tr>
+<td><code>/v1/post/next</code></td>
+<td>Optional <code>sent</code>: JSON list of up to 5 <code>animal_id</code></td>
+<td><code>waiting</code>: list of up to 5 objects with <code>avatar_id</code>, <code>animal_id</code></td>
+</tr>
+<tr>
+<td><code>/v1/post/resend</code></td>
+<td><code>avatar_id</code></td>
+<td><code>queued</code>: how many of this avatar's frogs are now in the queue, 0 to 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each may be re-rezzed. It stops working for any owner other than the one it was made for.</p>
+<h3 id="catching">Catching</h3>
+<ul>
+<li>Call it once for each pull that the player tapped in time. A miss needs no call. Every call gives something, until nothing is left.</li>
+<li><strong>What bites</strong> is drawn from what this avatar still has left over all spots: 2 frogs a week, 3 bugs and 3 coin catches a UTC day. Each remaining thing is equally likely, so whoever plays on gets all of it.</li>
+<li>The week starts on Monday at 00:00 UTC, the day at 00:00 UTC.</li>
+<li><strong>The first two frogs ever are the starters,</strong> a boy and a girl in random order. As long as an avatar has not caught both, a frog always comes before bugs and coins. Only the sex is fixed: a starter's genes are drawn like a founder's, so he can carry every allele. Later frogs are wild and carry common alleles only.</li>
+<li><strong>No frog bites</strong> while <code>pending</code> is 2 or more, or if <code>frogs</code> is false. Bugs and coins still do, and the frogs stay in <code>frogs_left</code>. Starters then simply come later.</li>
+<li>A coin catch brings <strong>5 coins</strong>, so 15 a day.</li>
+<li>The server cannot see the age of an account. The spot checks the 30 days with <code>DATA_BORN</code> and sends <code>frogs</code>. It must be <code>true</code> or <code>false</code>; leaving it out is a <code>BAD_REQUEST</code>.</li>
+<li><code>CATCH_LIMIT</code> means that nothing can bite now. It carries <code>resets_at</code>, <code>frogs_left</code> and <code>pending</code>. If <code>frogs_left</code> is above 0 and <code>pending</code> is 2 or more, say &quot;Wake up your frogs first&quot;.</li>
+<li><code>resets_at</code>, here and in the quota, is the next 00:00 UTC, when bugs and coins start again. If that is a Monday, so do the frogs.</li>
+<li><code>pending</code> counts the <strong>caught</strong> frogs of this avatar that still wait for a blank, or whose blank has not confirmed yet. Babies and founders do not count.</li>
+<li><code>item_code</code> of a bug is <code>fruit_fly</code>, <code>cricket</code> or <code>worm</code> (30% each) or <code>moth</code> (10%). Pass <code>kind</code> and <code>item_code</code> on to <code>/v1/gift</code> unchanged.</li>
+<li>Repeating a <code>request_id</code> returns the same catch with the current numbers, whatever <code>frogs</code> says now. Hand over the blank or item once per <code>request_id</code>. The same <code>request_id</code> with another avatar gets <code>REQUEST_ID_REUSED</code>.</li>
+<li>There is no limit on how many frogs an avatar owns. The homes limit that in-world, and the server does not know them.</li>
+<li><strong>With <code>SPOTS_ENABLED</code> not <code>true</code>,</strong> <code>/v1/spot/quota</code> and <code>/v1/spot/catch</code> answer 404 <code>NOT_FOUND</code> like unknown routes. Everything else goes on, the post, the claw machine and the shop included.</li>
+</ul>
+<h3 id="coins">Coins</h3>
+<ul>
+<li>Coins are one number per avatar on each grid. A coin catch adds 5. A claw game takes 5, and the shop takes the price. <strong>Nothing else changes them:</strong> no route adds, sells or moves coins, not even for operators. They do not run out and never go below 0.</li>
+<li>Too few coins: <code>NO_COINS</code> with <code>coins</code> and <code>price</code>. Nothing is taken.</li>
+<li>Claw machine and shop ask <code>/v1/shop/quota</code> for the saved coins. It works for both, also when catching is switched off.</li>
+<li><strong><code>request_id</code>:</strong> store it before sending, and hand over the thing once per <code>request_id</code>. Repeating it gives the same result and takes no more coins; <code>coins</code> is then the current balance. The same <code>request_id</code> with another avatar, or in the shop with another <code>item_code</code>, gets <code>REQUEST_ID_REUSED</code>.</li>
+</ul>
+<h3 id="the-claw-machine">The claw machine</h3>
+<ul>
+<li>One game costs 5 coins. Call <code>/v1/claw/play</code> once, when the game is decided: <code>hit</code> = true if the claw hit in one of the three tries, false after the third miss. A repeat gives the same prize, whatever <code>hit</code> says now.</li>
+<li><strong>Prizes of a hit:</strong></li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Chance</th>
+<th><code>kind</code></th>
+<th><code>item_code</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50%</td>
+<td><code>treat</code></td>
+<td><code>fruit_fly</code>, <code>cricket</code> or <code>worm</code> (30% each) or <code>moth</code> (10%)</td>
+</tr>
+<tr>
+<td>15%</td>
+<td><code>food</code></td>
+<td><code>soup</code></td>
+</tr>
+<tr>
+<td>33%</td>
+<td><code>wear</code></td>
+<td><code>strawberry_hat</code> or <code>garden_hat</code>: the one this avatar has not won yet. If both are won, <code>kind</code> is <code>coins</code>, <code>item_code</code> is <code>&quot;&quot;</code> and the 5 coins are back in <code>coins</code></td>
+</tr>
+<tr>
+<td>2%</td>
+<td><code>wear</code></td>
+<td><code>ducky_hat</code>, <code>wizard_hat</code>, <code>sheriff_hat</code> or <code>propeller_cap</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><code>hit</code> = false always gives a bug.</li>
+<li>An avatar's <strong>first game ever</strong> gives the strawberry or garden hat, hit or not.</li>
+<li>Only hats won at a claw machine count as won, not hats from the shop.</li>
+</ul>
+<h3 id="the-coin-shop">The coin shop</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>item_code</code></th>
+<th><code>kind</code></th>
+<th class="n">Coins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>home</code></td>
+<td><code>home</code></td>
+<td class="n">0 for the first one, then 300</td>
+</tr>
+<tr>
+<td><code>jar_cricket</code>, <code>jar_worm</code></td>
+<td><code>jar</code></td>
+<td class="n">20</td>
+</tr>
+<tr>
+<td><code>soup</code></td>
+<td><code>food</code></td>
+<td class="n">10</td>
+</tr>
+<tr>
+<td><code>strawberry_hat</code>, <code>garden_hat</code></td>
+<td><code>wear</code></td>
+<td class="n">20</td>
+</tr>
+<tr>
+<td><code>ducky_hat</code>, <code>wizard_hat</code>, <code>sheriff_hat</code>, <code>propeller_cap</code></td>
+<td><code>wear</code></td>
+<td class="n">50</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Any other code is a <code>BAD_REQUEST</code> with <code>field</code> = <code>item_code</code>.</li>
+<li>Show the prices from <code>/v1/shop/quota</code>, so that they never differ from what is taken. Its <code>home</code> price is 0 or 300 for this avatar.</li>
+<li>The first home is free once per avatar, over all shops. For an avatar who lost it, an operator can allow one more with <code>/v1/admin/free-home</code>; <code>free_home</code> is then true again until it is taken. If handing it over failed, send the same <code>request_id</code> again and hand over once more; a new <code>request_id</code> costs 300.</li>
+<li><strong>Lost worm stick:</strong> no server call. The shop hands out a new one if <code>free_home</code> is false. If it is true, the avatar takes the free home, which has a stick.</li>
+<li>Jars are for the home. <code>/v1/gift</code> does not know them. <code>food</code> and <code>wear</code> go to <code>/v1/gift</code> unchanged.</li>
+</ul>
+<h3 id="the-post">The post</h3>
+<ul>
+<li>Ask every 30 seconds. Give each <code>avatar_id</code> in <code>waiting</code> one blank, then put the <code>animal_id</code> into <code>sent</code> in the next call. Leave <code>sent</code> out if there is nothing to confirm.</li>
+<li>A frog listed is not listed again for 5 minutes. If it was not confirmed by then, it comes back. So a lost reply costs five minutes, and two posts do not give two blanks.</li>
+<li>Unknown or outdated IDs in <code>sent</code> are ignored.</li>
+<li>Newborns enter the queue by themselves. Caught frogs do not: the spot hands over their blank. If that fails, &quot;Send again&quot; at the post helps.</li>
+<li><code>/v1/post/resend</code> is that &quot;Send again&quot;: send the UUID of the avatar who touched the post, never one typed in.</li>
+<li>An extra blank does no harm. Without a pending frog it stays asleep.</li>
+</ul>
+<h2 id="public-routes">Public routes</h2>
+<p>These are <code>GET</code> and need no signature. Without an <code>X-SecondLife-Shard</code> header they answer for <code>Production</code>.</p>
+<ul>
+<li><code>/health</code> answers <code>{&quot;ok&quot;:true}</code> when the server and its database work.</li>
+<li><code>/v1/founders</code> lists every released founder batch with <code>batch</code>, <code>approval</code>, <code>released_at</code>, <code>founder_count</code>, <code>sex_counts</code> and exact <code>allele_counts</code>.</li>
+</ul>
+<h2 id="decisions-about-cheating-and-bad-luck">Decisions about cheating and bad luck</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forged owner header</td>
+<td>Every claim is signed with the blank key and covers the owner. Without the key: <code>UNAUTHENTICATED</code></td>
+</tr>
+<tr>
+<td>Leaked blank key</td>
+<td>Somebody can take frogs that wait for another avatar. Change the key, then <code>redeliver</code>. A frog with an operator token cannot be taken this way</td>
+</tr>
+<tr>
+<td>Copied starter</td>
+<td>The lease freezes copies, as for every frog. Two copies never earn trust or breed twice</td>
+</tr>
+<tr>
+<td>Spare accounts</td>
+<td>A frog who changes owner falls to 3 points and has to be tamed again before he can breed. There is no other rule against them</td>
+</tr>
+<tr>
+<td>Seller keeps a copy and lets it go</td>
+<td>An operator brings the frog back with <code>redeliver</code></td>
+</tr>
+<tr>
+<td>Boost collecting</td>
+<td>Each boost runs by the calendar, one works at a time, and the rest is fixed when they breed</td>
+</tr>
+<tr>
+<td>Two games or purchases at once with coins for one</td>
+<td>One goes through, the other gets <code>NO_COINS</code>. The database itself refuses a balance below 0</td>
+</tr>
+<tr>
+<td>Lost reply of a catch, game or purchase</td>
+<td>The same <code>request_id</code> gives the same thing again. Coins are taken once</td>
+</tr>
+<tr>
+<td>Collecting frogs without waking them</td>
+<td>No frog bites while two caught ones wait. What is not caught by Monday is gone</td>
+</tr>
+<tr>
+<td>Asking for the free home twice at once, or in two shops</td>
+<td>The first is free, the second costs 300. The database allows one free home per avatar, plus one for each that an operator allowed</td>
+</tr>
+<tr>
+<td>Leaked key of a spot, claw machine, shop or post</td>
+<td>See &quot;When a key has leaked&quot; below</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="refusals">Refusals</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Status</th>
+<th>What the script does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BAD_REQUEST</code></td>
+<td>400</td>
+<td>Script bug. Report <code>field</code> and stop</td>
+</tr>
+<tr>
+<td><code>UNAUTHENTICATED</code></td>
+<td>401</td>
+<td>The key is no longer valid. Show &quot;needs help&quot; and stop</td>
+</tr>
+<tr>
+<td><code>CLOCK_SKEW</code></td>
+<td>401</td>
+<td>Correct the clock from <code>server_time</code> and retry once</td>
+</tr>
+<tr>
+<td><code>WRONG_GRID</code></td>
+<td>403</td>
+<td>Stop</td>
+</tr>
+<tr>
+<td><code>OWNER_MISMATCH</code></td>
+<td>403</td>
+<td>The child, token or spot belongs to someone else. Tell the owner</td>
+</tr>
+<tr>
+<td><code>NOT_FOUND</code></td>
+<td>404</td>
+<td>Script bug, or an unknown route. Stop</td>
+</tr>
+<tr>
+<td><code>UNKNOWN_ANIMAL</code></td>
+<td>404</td>
+<td>The partner or child does not exist, or is not related. Tell the owner</td>
+</tr>
+<tr>
+<td><code>NOTHING_PENDING</code></td>
+<td>404</td>
+<td>No frog is waiting. Stay blank. See <code>retry_in_s</code></td>
+</tr>
+<tr>
+<td><code>ALREADY_DELIVERED</code></td>
+<td>409</td>
+<td>The child already lives in another shell. Drop the request</td>
+</tr>
+<tr>
+<td><code>ALREADY_RELEASED</code></td>
+<td>409</td>
+<td>Operator route only. The founder batch went to another avatar</td>
+</tr>
+<tr>
+<td><code>EPOCH_AHEAD</code></td>
+<td>409</td>
+<td>The server was restored from a backup. Show &quot;needs help&quot; and stop</td>
+</tr>
+<tr>
+<td><code>LEASE_REQUIRED</code></td>
+<td>409</td>
+<td>Check in, then retry with the same <code>request_id</code></td>
+</tr>
+<tr>
+<td><code>NOT_QUARANTINED</code></td>
+<td>409</td>
+<td>Operator route only</td>
+</tr>
+<tr>
+<td><code>OBJECT_IN_USE</code></td>
+<td>409</td>
+<td>This object already holds a frog or spot. Use a blank one</td>
+</tr>
+<tr>
+<td><code>REQUEST_ID_REUSED</code></td>
+<td>409</td>
+<td>Forget this <code>request_id</code>. Never retry it</td>
+</tr>
+<tr>
+<td><code>STALE_INSTANCE</code></td>
+<td>409</td>
+<td>This object has just been replaced. Wait for the next check-in</td>
+</tr>
+<tr>
+<td><code>BIND_TOKEN_INVALID</code></td>
+<td>410</td>
+<td>Used, cancelled or expired. Ask the operator</td>
+</tr>
+<tr>
+<td><code>INSTANCE_REVOKED</code></td>
+<td>410</td>
+<td>This copy is permanently dead, or he was let go. Show it as inactive and stop</td>
+</tr>
+<tr>
+<td><code>SPOT_INACTIVE</code></td>
+<td>410</td>
+<td>An operator switched this spot, claw machine, shop or post off. Stop</td>
+</tr>
+<tr>
+<td><code>NOT_ELIGIBLE</code></td>
+<td>422</td>
+<td>Show <code>reasons</code> to the owner. Nothing was used up</td>
+</tr>
+<tr>
+<td><code>NOT_TAME</code></td>
+<td>422</td>
+<td>The frogs in <code>animal_ids</code> are not friends yet. Nothing was used up</td>
+</tr>
+<tr>
+<td><code>PARTNER_NOT_PRESENT</code></td>
+<td>422</td>
+<td>Have the partner check in, then retry</td>
+</tr>
+<tr>
+<td><code>CATCH_LIMIT</code></td>
+<td>422</td>
+<td>Nothing can bite now. Show <code>resets_at</code>, or &quot;Wake up your frogs first&quot;</td>
+</tr>
+<tr>
+<td><code>NO_COINS</code></td>
+<td>422</td>
+<td>Not enough: see <code>coins</code> and <code>price</code>. Nothing was taken</td>
+</tr>
+<tr>
+<td><code>NOT_IN_WARDROBE</code></td>
+<td>422</td>
+<td>He does not own this</td>
+</tr>
+<tr>
+<td><code>RELEASE_NOT_ALLOWED</code></td>
+<td>422</td>
+<td>Operator route only. See <code>reason</code></td>
+</tr>
+<tr>
+<td><code>FROZEN</code></td>
+<td>423</td>
+<td>A second copy is suspected. Show &quot;needs help&quot; and keep the normal check-in interval</td>
+</tr>
+<tr>
+<td><code>CLAIM_LIMIT</code></td>
+<td>429</td>
+<td>Too many blanks in one hour. Stay blank until <code>resets_at</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>reasons</code> is always in this order: <code>RULESET_MISMATCH</code>, <code>SELF_PAIR</code>, <code>SAME_SEX</code>, <code>FROZEN</code>, <code>NOT_OWNER</code>, <code>IMMATURE</code>, <code>ON_COOLDOWN</code>, <code>NO_BREEDS_LEFT</code>.</p>
+<p>No refusal is a 5xx, because Second Life blocks a script after five 5xx replies in 60 seconds. A 5xx means a fault: retry it.</p>
+<h2 id="what-the-frog-script-must-do">What the frog script must do</h2>
+<p><strong>Store</strong> in linkset data, which survives resets, transfers and copying: <code>animal_id</code>, <code>animal_key</code>, the latest <code>epoch</code>, any unanswered <code>request_id</code> with its fields, and the last look. The shell must be no-modify for its owner, or the owner can add a script that reads the key.</p>
+<p><strong>Live:</strong></p>
+<ol>
+<li>Blank: call <code>/v1/claim</code>, or <code>/v1/bind</code> if an operator object gives it a token. Write the identity, then check in at once. That check-in completes the delivery.</li>
+<li>Check in on rez, script reset, owner change and region change, before every breeding, and every <code>next_check_in_s</code>.</li>
+<li>When the returned <code>epoch</code> is new, write it first, then check in again. Only then can the object breed, resend, change clothes, accept gifts or be let go.</li>
+</ol>
+<p><strong>One lease per frog.</strong> Each rez moves the lease to the new object and raises the epoch by one. If a replaced object speaks again after 60 seconds, or an object shows an epoch older than one already confirmed, a second copy exists. The frog is frozen until an operator chooses the survivor.</p>
+<p><strong>Retry</strong> after status 499, any 5xx, or a <code>NULL_KEY</code> from <code>llHTTPRequest</code>. Use the same <code>request_id</code> with a new <code>sent_at</code> and signature. Wait 30 seconds, then double the wait up to 30 minutes. Never make a new <code>request_id</code> because a reply did not arrive. Write a <code>request_id</code> to storage before sending it.</p>
+<h2 id="operator-routes">Operator routes</h2>
+<p>These need <code>Authorization: Bearer &lt;token&gt;</code>, and <code>X-SecondLife-Shard</code> to name the grid. Each <code>POST</code> needs a <code>reason</code> of up to 500 characters, which goes into the audit log.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Body, besides <code>reason</code></th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/admin/release-founders</code></td>
+<td><code>batch</code>, <code>owner_id</code></td>
+<td>Mints the whole batch once. The only batch is <code>pre-alpha</code>: 20 adults, ten of each sex. Repeating it returns the same frogs</td>
+</tr>
+<tr>
+<td><code>POST /v1/admin/redeliver</code></td>
+<td><code>animal_id</code>, optional <code>new_owner_id</code></td>
+<td>Kills every existing copy and returns a new <code>bind_token</code>. Also brings back a frog that was let go</td>
+</tr>
+<tr>
+<td><code>POST /v1/admin/resolve-quarantine</code></td>
+<td><code>animal_id</code>, <code>survivor_object_key</code></td>
+<td>Keeps one in-world object and kills the rest</td>
+</tr>
+<tr>
+<td><code>GET /v1/admin/animals/{id}</code></td>
+<td>None</td>
+<td>The full record for support</td>
+</tr>
+<tr>
+<td><code>POST /v1/admin/spot</code></td>
+<td><code>owner_id</code>, optional <code>request_id</code></td>
+<td><code>spot_id</code>, <code>bind_token</code>, <code>expires_at</code>, for a spot, claw machine, shop or post. Repeating a <code>request_id</code> replaces the token instead of making a second one</td>
+</tr>
+<tr>
+<td><code>POST /v1/admin/free-home</code></td>
+<td><code>avatar_id</code>, <code>request_id</code></td>
+<td><code>avatar_id</code>, <code>granted</code>, <code>free_home</code>. The next home of this avatar costs 0, once. Never adds coins. If a free home is still open, nothing changes and <code>granted</code> is false, so there is never more than one. Repeating a <code>request_id</code> returns the same <code>granted</code> and never allows a second one; <code>free_home</code> is the current state</td>
+</tr>
+<tr>
+<td><code>POST /v1/admin/spot/revoke</code></td>
+<td><code>spot_id</code></td>
+<td>Switches a spot, claw machine, shop or post off for good. Caught frogs are not affected</td>
+</tr>
+</tbody>
+</table></div>
+<p>Released founders wait as pending for the avatar in <code>owner_id</code>, who can claim them with blanks. To give one to somebody else, use <code>redeliver</code> with <code>new_owner_id</code>.</p>
+<p>No route mints a single frog or chooses its genes.</p>
+<h3 id="when-a-key-has-leaked">When a key has leaked</h3>
+<p><strong>The key of a spot, claw machine, shop or post.</strong> Whoever has it can act as that object for any avatar: catch, play and buy with that avatar's coins, or tell the post that blanks were sent. They gain nothing themselves: frogs wait for the avatar, coins cannot be moved, and no item comes out in-world.</p>
+<ol>
+<li>Switch it off: <code>POST /v1/admin/spot/revoke</code> with its <code>spot_id</code>. Keep the <code>spot_id</code> from the reply that made it. The key is dead at once, and all other objects go on.</li>
+<li>Take the old object away, and find out how the key got out. Its script must be no-modify, and only the creator may own it.</li>
+<li>Make a new one: <code>POST /v1/admin/spot</code> with a <strong>new</strong> <code>request_id</code>, then give the token to a fresh object.</li>
+<li>Tell players who miss a blank to use &quot;Send again&quot;. A used free home can be allowed again with <code>/v1/admin/free-home</code>. Spent coins and used catches cannot be given back; there is no tool for that in the pre-alpha.</li>
+</ol>
+<p><strong>A blank key:</strong> put a new key on the server's list, give out blanks with it, remove the old key, then <code>redeliver</code> frogs that were taken. <strong>The key of one frog:</strong> <code>redeliver</code> him.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

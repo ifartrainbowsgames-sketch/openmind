@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First style guide</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/visual-direction">
+<main>
+<article class="sheet">
+<h1>First style guide</h1>
+<p>Shapes and colors of the first model. The chibi style came later. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#design-principles">Design principles</a></li><li><a href="#proportions">Proportions</a></li><li><a href="#approved-palette">Approved palette</a></li><li><a href="#trait-presentation">Trait presentation</a></li><li><a href="#expression-and-motion">Expression and motion</a></li><li><a href="#review-checklist">Review checklist</a></li></ul></details>
+<p><small>Note “Spriglet Visual Direction”, docs/spriglet/visual-direction.md</small></p>
+<p>Status: boss-approved direction for production</p>
+<p>Canonical references:</p>
+<ul>
+<li><code>concept-sheet-v1.png</code> defines species identity, silhouette, orthographic intent, and launch accessories.</li>
+<li><code>trait-matrix-v1.png</code> defines the visual intent for the approved genetic variants. It is a design reference, not a texture atlas or exact geometric blueprint.</li>
+</ul>
+<p>Known concept-art artifacts must not enter the model: the tail row visually repeats the base leaf tail beside the variant, and the twin-leaf crest retains small petal shapes. Production uses exactly one selected tail variant and exactly one selected crest variant.</p>
+<h2 id="design-principles">Design principles</h2>
+<ol>
+<li><strong>Readable at a glance.</strong> The body is one calm pear-shaped mass. Eyes, crest, and tail provide the strongest inherited silhouette changes.</li>
+<li><strong>Soft, not shapeless.</strong> Curves are generous, but the brow, belly boundary, forelegs, feet, crest, and tail remain readable.</li>
+<li><strong>Creature before costume.</strong> A naked Spriglet must feel complete. Accessories never carry the character identity by themselves.</li>
+<li><strong>Storybook material.</strong> Color transitions feel hand-painted and slightly warm. Avoid plastic shine, wet amphibian skin, heavy noise, and photoreal pores.</li>
+<li><strong>Original identity.</strong> Preserve the leaf-tail, tiny folded forelegs, petal-like crest family, cream belly, and subtle smile. Do not recreate the exact features or costumes of mood-board characters.</li>
+</ol>
+<h2 id="proportions">Proportions</h2>
+<ul>
+<li>Overall adult body height: 0.34 m before crest.</li>
+<li>Width-to-height ratio: approximately 1.05:1.</li>
+<li>Depth-to-height ratio: approximately 0.88:1.</li>
+<li>Eye diameter: approximately 18% of body height.</li>
+<li>Eye centers: approximately 48% of body width apart.</li>
+<li>Cream belly occupies approximately 48% of the front silhouette.</li>
+<li>Forelegs end above the lowest 20% of the body.</li>
+<li>Feet remain small and must not widen the silhouette more than 4% on either side.</li>
+<li>Tail is visible from front three-quarter views but does not exceed 24% of body width.</li>
+</ul>
+<p>These ratios are starting constraints. The boss approves the final silhouette from rendered front, side, back, and three-quarter views.</p>
+<h2 id="approved-palette">Approved palette</h2>
+<p>Production textures may vary slightly for material response, but should remain close to these anchors.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Name</th>
+<th>Hex anchor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body</td>
+<td>Moss</td>
+<td><code>#9DA64F</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Butter</td>
+<td><code>#E4BE58</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Coral</td>
+<td><code>#D97B68</code></td>
+</tr>
+<tr>
+<td>Body</td>
+<td>Pond blue</td>
+<td><code>#7FAEB0</code></td>
+</tr>
+<tr>
+<td>Belly</td>
+<td>Warm cream</td>
+<td><code>#F0D8A4</code></td>
+</tr>
+<tr>
+<td>Accent</td>
+<td>Petal coral</td>
+<td><code>#C96858</code></td>
+</tr>
+<tr>
+<td>Accent</td>
+<td>Leaf green</td>
+<td><code>#7F943F</code></td>
+</tr>
+<tr>
+<td>Eye</td>
+<td>Cocoa</td>
+<td><code>#4A2E20</code></td>
+</tr>
+<tr>
+<td>Eye</td>
+<td>Amber</td>
+<td><code>#A86624</code></td>
+</tr>
+<tr>
+<td>Eye</td>
+<td>Jade</td>
+<td><code>#58743A</code></td>
+</tr>
+<tr>
+<td>Eye</td>
+<td>Midnight</td>
+<td><code>#25283B</code></td>
+</tr>
+<tr>
+<td>Blush</td>
+<td>Soft rose</td>
+<td><code>#D9897C</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="trait-presentation">Trait presentation</h2>
+<ul>
+<li>Change one inherited family at a time in catalog images.</li>
+<li>Body pattern respects the belly boundary and never crosses the eyes or mouth.</li>
+<li>Spots use a small number of large, soft-edged shapes.</li>
+<li>Freckles are fine but remain visible after texture downscaling.</li>
+<li>Bands are broad and follow body volume.</li>
+<li>Eye-shape variants retain the same perceived pupil direction and highlight placement.</li>
+<li>Crest and tail variants must share stable attachment seams and compatible animation clearance.</li>
+<li>Crest and tail colors are intrinsic to their shape and are not separate genes.</li>
+</ul>
+<h2 id="expression-and-motion">Expression and motion</h2>
+<p>The neutral face is calm and friendly. The four-link MVP cannot articulate the forelegs, head, or eyes independently. Emotion therefore comes from whole-body motion, texture animation, and timing:</p>
+<ul>
+<li>Breathing is slow and shallow.</li>
+<li>Blinks are quick and slightly irregular.</li>
+<li>Looking uses a restrained whole-body tilt; the eye texture may shift gaze only if it remains compatible with blinking.</li>
+<li>Hopping compresses the body before lift and settles softly.</li>
+<li>Happiness reads through a small whole-body bounce, not a large mouth change.</li>
+<li>Breeding interaction is a gentle nuzzle with no sexualized motion.</li>
+</ul>
+<h2 id="review-checklist">Review checklist</h2>
+<ul>
+<li>Is the leaf-tail identity visible?</li>
+<li>Does the model remain appealing without accessories?</li>
+<li>Are all four body colors equally readable against the cream belly?</li>
+<li>Can every genetic change be identified from a normal camera distance?</li>
+<li>Do variants look like one species rather than separate characters?</li>
+<li>Does the result avoid copying any mood-board character?</li>
+<li>Does the asset preserve its silhouette through every production LOD?</li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

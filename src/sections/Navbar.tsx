@@ -6,10 +6,11 @@ import { TransitionLink } from '@/components/fx'
 
 const links = [
   { label: 'Playground', href: '#playground' },
+  { label: 'Mobile app', href: '/app' },
   { label: 'Employees', href: '/employees' },
   { label: 'Chatbot', href: '#capabilities' },
-  { label: 'Providers', href: '#providers' },
-  { label: 'Docs', href: '#integrate' },
+  { label: 'Automations', href: '#employees' },
+  { label: 'Security', href: '#security' },
   { label: 'Pricing', href: '#pricing' },
 ]
 
@@ -29,24 +30,15 @@ export default function Navbar() {
         scrolled ? 'border-border' : 'border-transparent'
       }`}
     >
-      {/* top spec strip */}
-      <div className="border-b border-border/40 bg-primary text-primary-foreground">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-1 font-mono-spec text-[10px] uppercase tracking-[0.18em]">
-          <span>v2.0 — BYOK release</span>
-          <span className="hidden sm:block">zero token markup · mit licensed</span>
-          <span className="text-accent">● all systems nominal</span>
-        </div>
-      </div>
-
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5">
         <a href="#top" className="flex items-baseline gap-2">
           <span className="font-serif-display text-2xl font-bold tracking-tight">
             OpenMind<span className="text-accent">.</span>
           </span>
-          <span className="spec-label hidden sm:inline">integration layer</span>
+          <span className="spec-label hidden sm:inline">customer support</span>
         </a>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           {links.map((l) =>
             l.href.startsWith('/') ? (
               <TransitionLink
@@ -69,25 +61,25 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <Magnetic>
             <Button
               size="sm"
               asChild
               className="rounded-none border border-primary bg-primary font-mono-spec text-xs uppercase tracking-[0.14em] hard-shadow-sm hover:bg-accent hover:border-accent hover:text-white"
             >
-              <TransitionLink to="/dashboard">Open console</TransitionLink>
+              <TransitionLink to="/dashboard">Get started</TransitionLink>
             </Button>
           </Magnetic>
         </div>
 
-        <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+        <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-background md:hidden">
+        <div className="border-t border-border bg-background lg:hidden">
           <div className="flex flex-col gap-1 px-6 py-4">
             {links.map((l) =>
               l.href.startsWith('/') ? (
@@ -112,7 +104,7 @@ export default function Navbar() {
               ),
             )}
             <Button asChild className="mt-2 rounded-none bg-primary font-mono-spec text-xs uppercase tracking-[0.14em]">
-              <TransitionLink to="/dashboard" onClick={() => setOpen(false)}>Open console</TransitionLink>
+              <TransitionLink to="/dashboard" onClick={() => setOpen(false)}>Get started</TransitionLink>
             </Button>
           </div>
         </div>

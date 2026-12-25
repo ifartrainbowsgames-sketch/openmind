@@ -1,0 +1,169 @@
+{
+ "note": "Metres and link-local axes: +X forward, +Y his left, +Z up. offset = llSetLinkPrimitiveParams PRIM_POS_LOCAL at adult boy size; multiply offset and size by the growth scale. Rotation is zero for every link.",
+ "ground_below_root": 0.17095,
+ "links": {
+  "sg_body": {
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.337,
+    0.4038,
+    0.3419
+   ],
+   "faces": [
+    "skin",
+    "belly",
+    "pattern",
+    "outline",
+    "glitter"
+   ]
+  },
+  "sg_eyes": {
+   "offset": [
+    0.10757,
+    0.0,
+    0.07623
+   ],
+   "size": [
+    0.33,
+    0.39,
+    0.39
+   ],
+   "faces": [
+    "round",
+    "oval",
+    "teardrop",
+    "lid_round",
+    "lid_oval",
+    "lid_teardrop"
+   ]
+  },
+  "sg_arm_l": {
+   "offset": [
+    0.12002,
+    0.1191,
+    -0.02998
+   ],
+   "size": [
+    0.37,
+    0.37,
+    0.37
+   ],
+   "faces": [
+    "skin",
+    "outline"
+   ]
+  },
+  "sg_arm_r": {
+   "offset": [
+    0.12002,
+    -0.1191,
+    -0.02998
+   ],
+   "size": [
+    0.37,
+    0.37,
+    0.37
+   ],
+   "faces": [
+    "skin",
+    "outline"
+   ]
+  },
+  "sg_feet": {
+   "offset": [
+    0.0759,
+    0.0,
+    -0.15095
+   ],
+   "size": [
+    0.3,
+    0.45,
+    0.34
+   ],
+   "faces": [
+    "round",
+    "webbed",
+    "sticky"
+   ]
+  },
+  "sg_tail": {
+   "offset": [
+    -0.15418,
+    0.0,
+    -0.11695
+   ],
+   "size": [
+    0.37,
+    0.37,
+    0.37
+   ],
+   "faces": [
+    "leaf",
+    "heart_leaf",
+    "sprout",
+    "flower",
+    "shell",
+    "star"
+   ]
+  },
+  "sg_young": {
+   "offset": [
+    -0.14215,
+    -0.1421,
+    -0.03487
+   ],
+   "size": [
+    0.97209,
+    0.81619,
+    0.99583
+   ],
+   "faces": [
+    "glitter_tail",
+    "tail_outline",
+    "jelly",
+    "sparkle",
+    "collar"
+   ]
+  },
+  "sg_leaf": {
+   "offset": [
+    0.0059,
+    0.013,
+    -0.11395
+   ],
+   "size": [
+    0.768,
+    0.828,
+    0.114
+   ],
+   "faces": [
+    "leaf"
+   ]
+  }
+ },
+ "growth": {
+  "jelly": 0.46,
+  "baby": 0.6,
+  "kid": 0.78,
+  "adult": 1.0,
+  "adult_girl": 0.94
+ },
+ "baby_sg_young": {
+  "note": "At baby, sg_young is smaller than in the bubble: size times factor, same offset. The growth scale comes on top, as for all links.",
+  "offset": [
+   -0.14215,
+   -0.1421,
+   -0.03487
+  ],
+  "size": [
+   0.81656,
+   0.6856,
+   0.8365
+  ],
+  "factor": 0.84
+ }
+}

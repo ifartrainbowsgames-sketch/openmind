@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population report, version 1</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/simulation-report">
+<main>
+<article class="sheet">
+<h1>Population report, version 1</h1>
+<p>How many frogs there would be. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Older plan.</strong> Where it says something else, the <a href="game-rules.html">rulebook</a> is right.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#result">Result</a></li><li><a href="#why-steady-breeding-still-fails-the-ceiling">Why steady breeding still fails the ceiling</a></li><li><a href="#every-usage-level">Every usage level</a></li><li><a href="#later-founder-releases">Later founder releases</a></li><li><a href="#maturity-and-cooldown">Maturity and cooldown</a></li><li><a href="#genetic-variety">Genetic variety</a></li><li><a href="#founder-batch-size">Founder batch size</a></li><li><a href="#limits-of-this-model">Limits of this model</a></li></ul></details>
+<p><small>Note “Spriglet population simulation report”, docs/spriglet/genetics/reports/SIMULATION-REPORT.md</small></p>
+<p>Generated from rules/simulation-plan.v1.json by scripts/generate.mjs. Do not edit by hand.</p>
+<p>Ruleset <code>1.0.0</code>, registry <code>1.0.0</code>, dominance <code>1.0.0</code>, plan <code>1.1.0</code>. Mutations: off.</p>
+<h2 id="result">Result</h2>
+<p><strong>The approved breed cap of 3 passes the release ceiling.</strong> In the median medium-usage run, the population reaches 3.8x the founders by generation 10. The ceiling is 10x.</p>
+<p><strong>Worst case:</strong> if owners use every breed, a cap of 3 reaches 171x.</p>
+<p>The values below were approved in decision D-009: a breed cap of 3, 7-day maturity, 7-day cooldown and 600 founders.</p>
+<ul>
+<li>Caps that pass: 2 and 3.</li>
+<li>Caps that fail: 4, 5 and 6.</li>
+<li>Maturity and cooldown days don't affect this result. They change how fast the population grows, not how large each generation is.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">Median</th>
+<th class="n">5th-95th percentile</th>
+<th class="n">Runs over 10x</th>
+<th class="n">Result</th>
+<th class="n">Worst case</th>
+<th class="n">Passes only if usage stays at or below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">2.0x</td>
+<td class="n">1.9x-2.0x</td>
+<td class="n">0 of 101</td>
+<td class="n">Pass</td>
+<td class="n">11.0x</td>
+<td class="n">98%</td>
+</tr>
+<tr>
+<td><strong>3 (approved)</strong></td>
+<td class="n">3.8x</td>
+<td class="n">3.6x-4.0x</td>
+<td class="n">0 of 101</td>
+<td class="n">Pass</td>
+<td class="n">171x</td>
+<td class="n">65%</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">11.0x</td>
+<td class="n">10.3x-11.6x</td>
+<td class="n">99 of 101</td>
+<td class="n"><strong>Fail</strong></td>
+<td class="n">2,047x</td>
+<td class="n">49%</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">42.7x</td>
+<td class="n">40.6x-45.0x</td>
+<td class="n">101 of 101</td>
+<td class="n"><strong>Fail</strong></td>
+<td class="n">15,894x</td>
+<td class="n">39%</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">171x</td>
+<td class="n">164x-179x</td>
+<td class="n">101 of 101</td>
+<td class="n"><strong>Fail</strong></td>
+<td class="n">88,573x</td>
+<td class="n">32%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Usage</strong> is the share of all lifetime breeds that owners actually use. The medium scenario assumes 50%. That is an assumption set before the first run, not a measurement.</li>
+<li><strong>Population</strong> counts all living founders plus every offspring born, as D-009 defines it. Nothing removes an animal in the MVP.</li>
+<li><strong>Worst case</strong> means every breed is used. It is calculated exactly, for launch founders only. Caps that stay within 10x even then: none.</li>
+</ul>
+<h2 id="why-steady-breeding-still-fails-the-ceiling">Why steady breeding still fails the ceiling</h2>
+<p>If births neither rise nor fall, each generation adds as many animals as there were founders. After 10 generations that is 11.0x, already over 10x. So any cap that passes also means fewer births every generation, unless new founders are added. D-009 allows limited later releases, covered below.</p>
+<p>At 50% usage:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">Change in births each generation</th>
+<th class="n">Births in generation 10 per 1,000 founders</th>
+<th class="n">Population over time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">-50%</td>
+<td class="n">1</td>
+<td class="n">settles near 2.0x</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">-25%</td>
+<td class="n">56</td>
+<td class="n">settles near 4.0x</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">none</td>
+<td class="n">1,000</td>
+<td class="n">never stops growing</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">+25%</td>
+<td class="n">9,313</td>
+<td class="n">never stops growing</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">+50%</td>
+<td class="n">57,665</td>
+<td class="n">never stops growing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="every-usage-level">Every usage level</h2>
+<p>Population by generation 10, as a multiple of the founders:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">low (25%)</th>
+<th class="n">medium (50%)</th>
+<th class="n">high (75%)</th>
+<th class="n">worst (100%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">1.3x</td>
+<td class="n">2.0x</td>
+<td class="n">3.8x</td>
+<td class="n">11.0x</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">1.6x</td>
+<td class="n">3.8x</td>
+<td class="n">21.3x</td>
+<td class="n">171x</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">2.0x</td>
+<td class="n">11.0x</td>
+<td class="n">171x</td>
+<td class="n">2,047x*</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">2.6x</td>
+<td class="n">42.7x</td>
+<td class="n">1,150x*</td>
+<td class="n">15,894x*</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">3.8x</td>
+<td class="n">171x</td>
+<td class="n">5,985x*</td>
+<td class="n">88,573x*</td>
+</tr>
+</tbody>
+</table></div>
+<p>Population by generation 20:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">low (25%)</th>
+<th class="n">medium (50%)</th>
+<th class="n">high (75%)</th>
+<th class="n">worst (100%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">1.3x</td>
+<td class="n">2.0x</td>
+<td class="n">4.0x</td>
+<td class="n">21.0x</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">1.6x</td>
+<td class="n">3.9x</td>
+<td class="n">87.0x</td>
+<td class="n">9,974x*</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">2.0x</td>
+<td class="n">20.9x</td>
+<td class="n">9,974x*</td>
+<td class="n">2.1 million x*</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">2.6x</td>
+<td class="n">431x</td>
+<td class="n">618,042x*</td>
+<td class="n">151.6 million x*</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">3.9x</td>
+<td class="n">9,974x*</td>
+<td class="n">19.9 million x*</td>
+<td class="n">5.2 billion x*</td>
+</tr>
+</tbody>
+</table></div>
+<p>* Calculated with the exact formula, because simulating every animal would be impractical. Other values are the median of 101 simulated runs with 600 founders each.</p>
+<h2 id="later-founder-releases">Later founder releases</h2>
+<p>D-009 allows up to 60 more founders in any 90 days, starting after 90 days of live data. This table assumes the largest release every time, at the approved numbers. It still compares against the 600 launch founders.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Usage</th>
+<th class="n">Day 140 (about generation 10)</th>
+<th class="n">Day 365</th>
+<th class="n">Day 730</th>
+<th class="n">Passes 10x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>low (25%)</td>
+<td class="n">1.8x</td>
+<td class="n">2.2x</td>
+<td class="n">2.8x</td>
+<td class="n">not in 10 years</td>
+</tr>
+<tr>
+<td>medium (50%)</td>
+<td class="n">4.1x</td>
+<td class="n">5.3x</td>
+<td class="n">6.9x</td>
+<td class="n">day 1440</td>
+</tr>
+<tr>
+<td>high (75%)</td>
+<td class="n">23.4x</td>
+<td class="n">212x</td>
+<td class="n">4,932x</td>
+<td class="n">day 77</td>
+</tr>
+<tr>
+<td>worst (100%)</td>
+<td class="n">233x</td>
+<td class="n">195,352x</td>
+<td class="n">10.8 billion x</td>
+<td class="n">day 42</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>By day 140, about when generation 10 is born, only 1 later release can have happened.</li>
+<li>At 50% usage, later releases don't break the ceiling at generation 10, but they do keep adding animals after it.</li>
+</ul>
+<h2 id="maturity-and-cooldown">Maturity and cooldown</h2>
+<p>These figures assume every pair breeds the moment it can, so real growth should be slower. All 144 maturity and cooldown combinations from 3 to 14 days, for every cap and usage level, are in <a href="../../genetics/reports/calendar-grid.csv">calendar-grid.csv</a>.</p>
+<p>At 50% usage:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">Maturity / cooldown</th>
+<th class="n">Day 90</th>
+<th class="n">Day 180</th>
+<th class="n">Day 365</th>
+<th class="n">Passes 10x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">3 / 3 days</td>
+<td class="n">2.0x</td>
+<td class="n">2.0x</td>
+<td class="n">2.0x</td>
+<td class="n">not in 10 years</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="n">7 / 7 days</td>
+<td class="n">2.0x</td>
+<td class="n">2.0x</td>
+<td class="n">2.0x</td>
+<td class="n">not in 10 years</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="n">14 / 14 days</td>
+<td class="n">2.0x</td>
+<td class="n">2.0x</td>
+<td class="n">2.0x</td>
+<td class="n">not in 10 years</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">3 / 3 days</td>
+<td class="n">4.0x</td>
+<td class="n">4.0x</td>
+<td class="n">4.0x</td>
+<td class="n">not in 10 years</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">7 / 7 days</td>
+<td class="n">3.5x</td>
+<td class="n">3.9x</td>
+<td class="n">4.0x</td>
+<td class="n">not in 10 years</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">14 / 14 days</td>
+<td class="n">2.8x</td>
+<td class="n">3.5x</td>
+<td class="n">3.9x</td>
+<td class="n">not in 10 years</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">3 / 3 days</td>
+<td class="n">13.2x</td>
+<td class="n">25.2x</td>
+<td class="n">49.6x</td>
+<td class="n">day 66</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">7 / 7 days</td>
+<td class="n">6.0x</td>
+<td class="n">11.2x</td>
+<td class="n">22.0x</td>
+<td class="n">day 154</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">14 / 14 days</td>
+<td class="n">3.6x</td>
+<td class="n">6.0x</td>
+<td class="n">11.6x</td>
+<td class="n">day 308</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">3 / 3 days</td>
+<td class="n">46.9x</td>
+<td class="n">499x</td>
+<td class="n">52,850x</td>
+<td class="n">day 42</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">7 / 7 days</td>
+<td class="n">8.9x</td>
+<td class="n">30.8x</td>
+<td class="n">269x</td>
+<td class="n">day 98</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">14 / 14 days</td>
+<td class="n">4.1x</td>
+<td class="n">8.9x</td>
+<td class="n">33.5x</td>
+<td class="n">day 196</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">3 / 3 days</td>
+<td class="n">120x</td>
+<td class="n">4,724x</td>
+<td class="n">8.1 million x</td>
+<td class="n">day 36</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">7 / 7 days</td>
+<td class="n">11.5x</td>
+<td class="n">64.0x</td>
+<td class="n">1,778x</td>
+<td class="n">day 84</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">14 / 14 days</td>
+<td class="n">4.5x</td>
+<td class="n">11.5x</td>
+<td class="n">72.6x</td>
+<td class="n">day 168</td>
+</tr>
+</tbody>
+</table></div>
+<p>Worst case, with every breed used:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">Maturity / cooldown</th>
+<th class="n">Day 90</th>
+<th class="n">Day 180</th>
+<th class="n">Day 365</th>
+<th class="n">Passes 10x</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">3 / 3 days</td>
+<td class="n">21.6x</td>
+<td class="n">41.6x</td>
+<td class="n">82.2x</td>
+<td class="n">day 39</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="n">7 / 7 days</td>
+<td class="n">9.6x</td>
+<td class="n">18.2x</td>
+<td class="n">36.2x</td>
+<td class="n">day 91</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="n">14 / 14 days</td>
+<td class="n">5.6x</td>
+<td class="n">9.6x</td>
+<td class="n">18.9x</td>
+<td class="n">day 182</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">3 / 3 days</td>
+<td class="n">1,907x</td>
+<td class="n">1.0 million x</td>
+<td class="n">382.4 billion x</td>
+<td class="n">day 18</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">7 / 7 days</td>
+<td class="n">41.5x</td>
+<td class="n">666x</td>
+<td class="n">194,000x</td>
+<td class="n">day 42</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">14 / 14 days</td>
+<td class="n">10.3x</td>
+<td class="n">41.5x</td>
+<td class="n">822x</td>
+<td class="n">day 84</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">3 / 3 days</td>
+<td class="n">19,429x</td>
+<td class="n">154.6 million x</td>
+<td class="n">over 1,000 trillion x</td>
+<td class="n">day 18</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">7 / 7 days</td>
+<td class="n">87.7x</td>
+<td class="n">4,348x</td>
+<td class="n">14.1 million x</td>
+<td class="n">day 42</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">14 / 14 days</td>
+<td class="n">13.7x</td>
+<td class="n">87.7x</td>
+<td class="n">5,866x</td>
+<td class="n">day 84</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">3 / 3 days</td>
+<td class="n">62,474x</td>
+<td class="n">1.9 billion x</td>
+<td class="n">over 1,000 trillion x</td>
+<td class="n">day 15</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">7 / 7 days</td>
+<td class="n">127x</td>
+<td class="n">11,193x</td>
+<td class="n">120.6 million x</td>
+<td class="n">day 35</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">14 / 14 days</td>
+<td class="n">15.6x</td>
+<td class="n">127x</td>
+<td class="n">15,787x</td>
+<td class="n">day 70</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">3 / 3 days</td>
+<td class="n">117,266x</td>
+<td class="n">7.3 billion x</td>
+<td class="n">over 1,000 trillion x</td>
+<td class="n">day 15</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">7 / 7 days</td>
+<td class="n">155x</td>
+<td class="n">18,607x</td>
+<td class="n">386.3 million x</td>
+<td class="n">day 35</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">14 / 14 days</td>
+<td class="n">16.6x</td>
+<td class="n">155x</td>
+<td class="n">26,889x</td>
+<td class="n">day 70</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the approved cap of 3, the worst case passes 10x on:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Maturity</th>
+<th class="n">3-day cooldown</th>
+<th class="n">7-day cooldown</th>
+<th class="n">10-day cooldown</th>
+<th class="n">14-day cooldown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 days</td>
+<td class="n">day 18</td>
+<td class="n">day 31</td>
+<td class="n">day 39</td>
+<td class="n">day 51</td>
+</tr>
+<tr>
+<td>7 days</td>
+<td class="n">day 31</td>
+<td class="n">day 42</td>
+<td class="n">day 54</td>
+<td class="n">day 63</td>
+</tr>
+<tr>
+<td>10 days</td>
+<td class="n">day 39</td>
+<td class="n">day 54</td>
+<td class="n">day 60</td>
+<td class="n">day 76</td>
+</tr>
+<tr>
+<td>14 days</td>
+<td class="n">day 51</td>
+<td class="n">day 63</td>
+<td class="n">day 76</td>
+<td class="n">day 84</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the approved 7-day maturity and 7-day cooldown, that is day 42.</p>
+<h2 id="genetic-variety">Genetic variety</h2>
+<p>Medians for the animals born in generation 10, at 50% usage with 600 founders:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">Breeding style</th>
+<th class="n">Births in generation 10</th>
+<th class="n">Alleles missing (of 21)</th>
+<th class="n">Different looks (of 1,728)</th>
+<th class="n">Most recessive look, 4-allele genes</th>
+<th class="n">Most recessive look, 3-allele genes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">random</td>
+<td class="n">0</td>
+<td class="n">all</td>
+<td class="n">none</td>
+<td class="n">none</td>
+<td class="n">none</td>
+</tr>
+<tr>
+<td>2</td>
+<td class="n">favors recessive looks</td>
+<td class="n">0</td>
+<td class="n">all</td>
+<td class="n">none</td>
+<td class="n">none</td>
+<td class="n">none</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">random</td>
+<td class="n">31</td>
+<td class="n">0</td>
+<td class="n">30</td>
+<td class="n">6.4%</td>
+<td class="n">11.4%</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">favors recessive looks</td>
+<td class="n">33</td>
+<td class="n">6</td>
+<td class="n">22</td>
+<td class="n">46.5%</td>
+<td class="n">79.5%</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">random</td>
+<td class="n">595</td>
+<td class="n">0</td>
+<td class="n">348</td>
+<td class="n">6.2%</td>
+<td class="n">11.2%</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">favors recessive looks</td>
+<td class="n">599</td>
+<td class="n">1</td>
+<td class="n">117</td>
+<td class="n">45.1%</td>
+<td class="n">79.4%</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">random</td>
+<td class="n">5,599</td>
+<td class="n">0</td>
+<td class="n">1,009</td>
+<td class="n">6.2%</td>
+<td class="n">11.2%</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">favors recessive looks</td>
+<td class="n">5,554</td>
+<td class="n">0</td>
+<td class="n">256</td>
+<td class="n">46.0%</td>
+<td class="n">78.5%</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">random</td>
+<td class="n">34,615</td>
+<td class="n">0</td>
+<td class="n">1,485</td>
+<td class="n">6.2%</td>
+<td class="n">11.1%</td>
+</tr>
+<tr>
+<td>6</td>
+<td class="n">favors recessive looks</td>
+<td class="n">34,515</td>
+<td class="n">0</td>
+<td class="n">406</td>
+<td class="n">46.8%</td>
+<td class="n">78.2%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>With random pairing, the most recessive look stays near 6.3% for four-allele genes and 11.1% for three-allele genes.</li>
+<li>When owners breed their most recessive-looking animals more often, those looks become common. This supports launching without rarity labels (D-005).</li>
+</ul>
+<p>By generation 20 with random pairing:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Breed cap</th>
+<th class="n">Births in generation 20</th>
+<th class="n">Alleles missing (of 21)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td class="n">0</td>
+<td class="n">21</td>
+</tr>
+<tr>
+<td>3</td>
+<td class="n">0</td>
+<td class="n">21</td>
+</tr>
+<tr>
+<td>4</td>
+<td class="n">599</td>
+<td class="n">0</td>
+</tr>
+<tr>
+<td>5</td>
+<td class="n">52,111</td>
+<td class="n">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>A low cap eventually runs out of breeding animals, and their alleles go with them. Without mutations, only the later founder releases allowed by D-009 can bring a lost allele back.</p>
+<h2 id="founder-batch-size">Founder batch size</h2>
+<p>Runs in which at least one of the 21 alleles was missing from generation 10, at 50% usage:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Founders</th>
+<th class="n">Cap 2</th>
+<th class="n">Cap 3</th>
+<th class="n">Cap 4</th>
+<th class="n">Cap 5</th>
+<th class="n">Cap 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>120</td>
+<td class="n">101 of 101</td>
+<td class="n">90 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+</tr>
+<tr>
+<td>300</td>
+<td class="n">101 of 101</td>
+<td class="n">16 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+</tr>
+<tr>
+<td>600</td>
+<td class="n">101 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+</tr>
+<tr>
+<td>1,200</td>
+<td class="n">101 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+<td class="n">0 of 101</td>
+</tr>
+</tbody>
+</table></div>
+<p>The approved batch is 600.</p>
+<h2 id="limits-of-this-model">Limits of this model</h2>
+<ul>
+<li><strong>Usage is unknown.</strong> It matters more than any other input, and only beta data can settle it.</li>
+<li><strong>Same-owner pairing isn't modeled directly.</strong> It makes some breeds unusable, which acts like lower usage. It would also raise inbreeding inside each owner's group, which this report doesn't measure.</li>
+<li><strong>Animals pair within their own generation.</strong> Pairing across generations would give the same number of animals or fewer by generation 10.</li>
+<li><strong>Later releases are averages only.</strong> They are in the calendar figures but not in the genetic results.</li>
+<li><strong>Owners quitting, trading, prices and land limits aren't modeled.</strong> These are scenarios, not forecasts.</li>
+</ul>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

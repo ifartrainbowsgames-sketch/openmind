@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runbook of the first server</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/runbook">
+<main>
+<article class="sheet">
+<h1>Runbook of the first server</h1>
+<p>What to do when something breaks. Older server. Keep on this PC. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Keep this page on this PC.</strong> It is about running and protecting the server.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#setup">Setup</a></li><li><a href="#deploy">Deploy</a></li><li><a href="#operator-requests">Operator requests</a></li><li><a href="#outages-and-backups">Outages and backups</a></li><li><a href="#what-to-watch">What to watch</a></li></ul></details>
+<p><small>Note “Spriglet operations runbook”, spriglet/docs/RUNBOOK.md</small></p>
+<p>Run all commands from <code>spriglet/</code>. Use one deployment, database and master key per grid.</p>
+<h2 id="setup">Setup</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SPRIGLET_DATABASE_URL</code></td>
+<td>Postgres connection string</td>
+</tr>
+<tr>
+<td><code>SPRIGLET_MASTER_KEY</code></td>
+<td>64 lowercase hex characters, from <code>openssl rand -hex 32</code></td>
+</tr>
+<tr>
+<td><code>SPRIGLET_SHARD</code></td>
+<td><code>Testing</code> for the beta grid, <code>Production</code> for the main grid</td>
+</tr>
+<tr>
+<td><code>SPRIGLET_OPERATORS</code></td>
+<td><code>name:sha256hex</code>, separated by commas. One entry per person</td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td>Optional. The default is 8080</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Make an operator token:</strong> run <code>openssl rand -hex 32</code> and give the result to that person privately. Put only its hash in the variable: <code>printf %s &quot;$TOKEN&quot; | sha256sum</code>.</li>
+<li><strong>Back up the master key</strong> apart from the database. If it is lost, every pet has to be redelivered.</li>
+<li><strong>HTTPS is required.</strong> The service speaks plain HTTP and must sit behind a proxy that adds TLS and a rate limit.</li>
+</ul>
+<h2 id="deploy">Deploy</h2>
+<ol>
+<li><code>npm ci</code></li>
+<li><code>npm run typecheck &amp;&amp; npm test</code></li>
+<li><code>npm run check:release -- agni</code> for the main grid, or <code>aditi</code> for beta. Do not launch while it prints <code>BLOCKED</code>.</li>
+<li><code>npm run migrate</code>. It is safe to repeat, and it refuses a migration that was edited after it ran.</li>
+<li><code>npm start</code>, then check that <code>GET /healthz</code> answers <code>{&quot;ok&quot;:true}</code>.</li>
+</ol>
+<h3 id="race-tests">Race tests</h3>
+<p>These need a real Postgres server and are skipped without one. The login must be allowed to create databases. Each run creates its own database and drops it afterwards.</p>
+<pre><code class="language-sh">SPRIGLET_TEST_DATABASE_URL=postgres://user:password@127.0.0.1:5432/postgres npm test
+</code></pre>
+<h2 id="operator-requests">Operator requests</h2>
+<pre><code class="language-sh">curl -sS &quot;$SPRIGLET_URL/v1/admin/redeliver&quot; \
+  -H &quot;Authorization: Bearer $TOKEN&quot; \
+  -d '{&quot;animal_id&quot;:&quot;...&quot;,&quot;reason&quot;:&quot;Lost after region crash, ticket 123&quot;}'
+</code></pre>
+<p>Look at the animal first: <code>GET /v1/admin/animals/{id}</code> shows its owner, every object that has spoken for it, incidents, children and the last 100 audit events.</p>
+<h3 id="release-the-launch-founders">Release the launch founders</h3>
+<p><strong>This happens once per grid and cannot be undone.</strong> Confirm the approval, the grid and the holding avatar before you start.</p>
+<ol>
+<li>Send <code>POST /v1/admin/release-founders</code> with <code>{&quot;batch&quot;:&quot;launch&quot;,&quot;owner_id&quot;:&quot;&lt;holding avatar&gt;&quot;,&quot;reason&quot;:&quot;...&quot;}</code>.</li>
+<li>Save the reply. It has the exact allele counts and each founder's traits. If the reply is lost, send the same request again.</li>
+<li>Check that <code>GET /v1/founders</code> shows the counts. The service publishes them itself (D-005).</li>
+<li>For each sale, use <code>redeliver</code> with <code>new_owner_id</code>, and pass the token to the buyer's shell.</li>
+</ol>
+<h3 id="release-a-later-batch">Release a later batch</h3>
+<ol>
+<li>Get a Producer decision. Each batch needs its own decision number.</li>
+<li>Add a new migration that inserts the row into <code>spriglet.founder_batches</code> with that number. No API can do this.</li>
+<li>Release it like the launch batch.</li>
+</ol>
+<p>D-009 sets the limits, and the database enforces them. A release that breaks one gets <code>RELEASE_NOT_ALLOWED</code>, and nothing is minted:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>reason</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NEEDS_90_DAYS_OF_LIVE_DATA</code></td>
+<td>Fewer than 90 days have passed since the first pet was bound to an in-world object</td>
+</tr>
+<tr>
+<td><code>OVER_10_PERCENT_IN_90_DAYS</code></td>
+<td>This batch would bring later founders above 60 in the last 90 days</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="lost-or-broken-pet">Lost or broken pet</h3>
+<p>Use <code>redeliver</code>. The pet keeps its identity, genes, pedigree, cooldown and breeds used. Every older copy stops working. The token lasts seven days, and asking again cancels it.</p>
+<h3 id="frozen-pet">Frozen pet</h3>
+<ol>
+<li>Open the animal and read the incident. It names the object that made the claim, the object that held the lease, both owners and both regions.</li>
+<li><strong>Same owner, usually a region rollback:</strong> ask which object they want to keep. Have that object check in once more, then use <code>resolve-quarantine</code> with its key.</li>
+<li><strong>Different owners:</strong> compare <code>owner_changed</code> events with the sale record. Use <code>redeliver</code> with <code>new_owner_id</code> for the rightful owner.</li>
+<li>If you are unsure, leave it frozen. Nothing is lost, and its waiting times keep running.</li>
+</ol>
+<h3 id="leaked-animal-key">Leaked animal key</h3>
+<p>Use <code>redeliver</code>. It replaces the key.</p>
+<h3 id="leaked-operator-token">Leaked operator token</h3>
+<p>Remove the entry from <code>SPRIGLET_OPERATORS</code>, restart, and review what it did:</p>
+<pre><code class="language-sql">select at, type, animal_id, detail from spriglet.audit_events
+where actor_type = 'operator' and actor_id = '&lt;name&gt;' order by id desc;
+</code></pre>
+<h3 id="leaked-master-key">Leaked master key</h3>
+<p>Anyone holding it can sign for every animal.</p>
+<ol>
+<li>Stop the service.</li>
+<li>Replace <code>SPRIGLET_MASTER_KEY</code>. Every pet now gets <code>UNAUTHENTICATED</code>.</li>
+<li>Review births and owner changes since the leak.</li>
+<li>Redeliver every animal. No bulk tool exists for this yet.</li>
+</ol>
+<h2 id="outages-and-backups">Outages and backups</h2>
+<p><strong>If the service is down,</strong> pets keep moving and showing their traits. Breeding and delivery wait. Nothing is lost, and scripts retry with the same request ID.</p>
+<p><strong>Use continuous backup (point-in-time recovery).</strong> Restoring an old copy is dangerous, because every birth after it disappears and a retried request could then produce a different child. Lost identity and duplicate birth both block a release (D-007).</p>
+<p>After any restore:</p>
+<ol>
+<li>Keep the service stopped until you know how much was lost.</li>
+<li>Pets re-rezzed after the backup get <code>EPOCH_AHEAD</code>. Pets delivered after it get <code>UNAUTHENTICATED</code>. Redeliver both.</li>
+<li>Children born after the backup are gone from the database and cannot be recreated exactly. Tell the Producer before you reopen.</li>
+</ol>
+<p><strong>Practice a restore before launch.</strong> This has not been done.</p>
+<h2 id="what-to-watch">What to watch</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any <code>level: error</code> line in the log</td>
+<td>Five 5xx replies in a minute make Second Life block a script</td>
+</tr>
+<tr>
+<td>Open incidents</td>
+<td>A copy exists, or a region was rolled back</td>
+</tr>
+<tr>
+<td>Log lines with <code>refused</code>, counted by code</td>
+<td>A sudden rise means abuse or confusing rules</td>
+</tr>
+<tr>
+<td>Total animals against founders</td>
+<td>The ceiling is 10x by generation 10</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-sql">-- Open incidents, oldest first
+select animal_id, opened_at, reason from spriglet.quarantine_incidents where resolved_at is null order by opened_at;
+
+-- Population as a multiple of founders
+select count(*) as animals, round(count(*)::numeric / nullif(count(*) filter (where origin = 'founder'), 0), 2) as multiple
+from spriglet.animals;
+
+-- Share of lifetime breeds used, by birth month. With a cap of 3, act above 65%.
+select date_trunc('month', born_at) as born, round(avg(breeds_used) / 3.0, 3) as share_used
+from spriglet.animals group by 1 order by 1;
+
+-- Allele copies in animals that can still breed. Act when one falls below 5% of its gene.
+select g.gene, allele, count(*) as copies
+from spriglet.animal_genes g
+join spriglet.animals a on a.id = g.animal_id and a.breeds_used &lt; 3
+cross join lateral (values (g.allele_a), (g.allele_b)) as v (allele)
+group by 1, 2 order by 1, 2;
+
+-- Children waiting for a shell for more than a day
+select id, serial, owner_id, born_at from spriglet.animals
+where origin = 'bred' and status = 'pending_delivery' and born_at &lt; now() - interval '1 day';
+</code></pre>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>

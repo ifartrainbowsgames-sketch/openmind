@@ -1,0 +1,275 @@
+{
+  "registryVersion": "2.0.0-alpha.1",
+  "status": "Pre-alpha proposal. IDs may still change until a new freeze decision. Not related to the frozen v1 IDs.",
+  "orderMeaning": "Most dominant first. An animal shows whichever of its two alleles comes first in this list.",
+  "loci": [
+    {
+      "id": "BC",
+      "name": "Body color",
+      "alleles": [
+        {
+          "id": "BC01",
+          "displayName": "moss"
+        },
+        {
+          "id": "BC02",
+          "displayName": "butter"
+        },
+        {
+          "id": "BC03",
+          "displayName": "coral"
+        },
+        {
+          "id": "BC04",
+          "displayName": "pond-blue"
+        },
+        {
+          "id": "BC05",
+          "displayName": "lavender"
+        },
+        {
+          "id": "BC06",
+          "displayName": "bubblegum"
+        },
+        {
+          "id": "BC07",
+          "displayName": "snow"
+        },
+        {
+          "id": "BC08",
+          "displayName": "midnight"
+        }
+      ]
+    },
+    {
+      "id": "BL",
+      "name": "Belly color",
+      "alleles": [
+        {
+          "id": "BL01",
+          "displayName": "cream"
+        },
+        {
+          "id": "BL02",
+          "displayName": "peach"
+        },
+        {
+          "id": "BL03",
+          "displayName": "mint"
+        },
+        {
+          "id": "BL04",
+          "displayName": "sky"
+        }
+      ]
+    },
+    {
+      "id": "PT",
+      "name": "Pattern",
+      "alleles": [
+        {
+          "id": "PT01",
+          "displayName": "spots"
+        },
+        {
+          "id": "PT02",
+          "displayName": "clear"
+        },
+        {
+          "id": "PT03",
+          "displayName": "freckles"
+        },
+        {
+          "id": "PT04",
+          "displayName": "bands"
+        },
+        {
+          "id": "PT05",
+          "displayName": "hearts"
+        },
+        {
+          "id": "PT06",
+          "displayName": "stars"
+        },
+        {
+          "id": "PT07",
+          "displayName": "strawberry"
+        },
+        {
+          "id": "PT08",
+          "displayName": "galaxy"
+        }
+      ]
+    },
+    {
+      "id": "ES",
+      "name": "Eye shape",
+      "alleles": [
+        {
+          "id": "ES01",
+          "displayName": "round"
+        },
+        {
+          "id": "ES02",
+          "displayName": "oval"
+        },
+        {
+          "id": "ES03",
+          "displayName": "teardrop"
+        }
+      ]
+    },
+    {
+      "id": "EC",
+      "name": "Eye color",
+      "alleles": [
+        {
+          "id": "EC01",
+          "displayName": "cocoa"
+        },
+        {
+          "id": "EC02",
+          "displayName": "amber"
+        },
+        {
+          "id": "EC03",
+          "displayName": "jade"
+        },
+        {
+          "id": "EC04",
+          "displayName": "ocean"
+        },
+        {
+          "id": "EC05",
+          "displayName": "rose"
+        },
+        {
+          "id": "EC06",
+          "displayName": "violet"
+        },
+        {
+          "id": "EC07",
+          "displayName": "gold"
+        },
+        {
+          "id": "EC08",
+          "displayName": "rainbow"
+        }
+      ]
+    },
+    {
+      "id": "PU",
+      "name": "Pupil",
+      "alleles": [
+        {
+          "id": "PU01",
+          "displayName": "round"
+        },
+        {
+          "id": "PU02",
+          "displayName": "star"
+        },
+        {
+          "id": "PU03",
+          "displayName": "heart"
+        },
+        {
+          "id": "PU04",
+          "displayName": "moon"
+        }
+      ]
+    },
+    {
+      "id": "FT",
+      "name": "Feet",
+      "alleles": [
+        {
+          "id": "FT01",
+          "displayName": "round"
+        },
+        {
+          "id": "FT02",
+          "displayName": "webbed"
+        },
+        {
+          "id": "FT03",
+          "displayName": "sticky"
+        }
+      ]
+    },
+    {
+      "id": "TL",
+      "name": "Adult tail",
+      "alleles": [
+        {
+          "id": "TL01",
+          "displayName": "leaf"
+        },
+        {
+          "id": "TL02",
+          "displayName": "heart-leaf"
+        },
+        {
+          "id": "TL03",
+          "displayName": "sprout"
+        },
+        {
+          "id": "TL04",
+          "displayName": "flower"
+        },
+        {
+          "id": "TL05",
+          "displayName": "shell"
+        },
+        {
+          "id": "TL06",
+          "displayName": "star"
+        }
+      ]
+    },
+    {
+      "id": "GL",
+      "name": "Glitter",
+      "alleles": [
+        {
+          "id": "GL01",
+          "displayName": "none"
+        },
+        {
+          "id": "GL02",
+          "displayName": "gold"
+        },
+        {
+          "id": "GL03",
+          "displayName": "pearl"
+        },
+        {
+          "id": "GL04",
+          "displayName": "rainbow"
+        }
+      ]
+    },
+    {
+      "id": "VO",
+      "name": "Voice",
+      "alleles": [
+        {
+          "id": "VO01",
+          "displayName": "blorp"
+        },
+        {
+          "id": "VO02",
+          "displayName": "squeak"
+        },
+        {
+          "id": "VO03",
+          "displayName": "hum"
+        },
+        {
+          "id": "VO04",
+          "displayName": "trill"
+        }
+      ]
+    }
+  ]
+}

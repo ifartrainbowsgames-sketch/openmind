@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running the server</title>
+<meta name="keywords" content="">
+<link rel="stylesheet" href="../assets/wiki.css">
+</head>
+<body data-page="details/server-readme">
+<main>
+<article class="sheet">
+<h1>Running the server</h1>
+<p>Settings, going online, first steps. Keep on this PC. Back to the <a href="index.html">small print</a>.</p>
+<p class="note"><strong>Keep this page on this PC.</strong> It is about running and protecting the server.</p>
+<details class="toc"><summary>On this page</summary><ul><li><a href="#run-it-locally">Run it locally</a></li><li><a href="#settings">Settings</a></li><li><a href="#deploy">Deploy</a></li><li><a href="#first-operator-actions">First operator actions</a></li><li><a href="#code">Code</a></li></ul></details>
+<p><small>Note “Spriglet pre-alpha server”, spriglet/cloud/README.md</small></p>
+<p>A Cloudflare Worker with one SQLite Durable Object per grid. It decides everything of value: genes, births, stages, trust, catches and ownership. <a href="server-protocol.html">PROTOCOL.md</a> is the contract with the scripts.</p>
+<h2 id="run-it-locally">Run it locally</h2>
+<p>Needs Node 22.19 or newer. Run everything from this folder.</p>
+<pre><code class="language-sh">npm ci
+npm run setup      # writes .dev.vars with random secrets; never commit it
+npm run dev        # http://127.0.0.1:8799
+npm run smoke      # in a second terminal: one real signed session
+</code></pre>
+<ul>
+<li>Local data is in <code>.wrangler/state</code>. Delete that folder to start again.</li>
+<li>To make a frog day last about 15 minutes, use <code>npm run dev -- --var TIME_SCALE:0.01</code>.</li>
+<li>After an update, run <code>npm run setup</code> again. It adds missing secrets and changes nothing else.</li>
+<li><code>npm test</code> runs the tests inside the Workers runtime. <code>npm run typecheck</code> checks the types.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kind</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SPRIGLET_MASTER_KEY</code></td>
+<td>Secret</td>
+<td>64 lowercase hex characters</td>
+</tr>
+<tr>
+<td><code>SPRIGLET_OPERATORS</code></td>
+<td>Secret</td>
+<td><code>name:sha256hex</code> of each operator's token, separated by commas</td>
+</tr>
+<tr>
+<td><code>TIME_SCALE</code></td>
+<td>Variable in <code>wrangler.jsonc</code></td>
+<td>Above 0, at most 1. It applies to both grids</td>
+</tr>
+<tr>
+<td><code>SPRIGLET_BLANK_KEYS</code></td>
+<td>Secret</td>
+<td>64 lowercase hex characters: the blank key. Several with commas while old builds are still in use</td>
+</tr>
+<tr>
+<td><code>SPOTS_ENABLED</code></td>
+<td>Variable in <code>wrangler.jsonc</code></td>
+<td><code>true</code> opens catching. Anything else closes it; claw machines, shops, posts, claims and frogs go on. To stop one object, use <code>spot/revoke</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Back up the master key somewhere safe.</strong> If it is lost or changed, every frog, spot and post needs a new token from an operator. If it leaks, anyone can act as any frog.</p>
+<p><strong>The blank key</strong> is also written into the script of the blank frog, in-world, never into a source file. Whoever has it can take frogs that are waiting for somebody else. To change it: add the new key to the list, hand out blanks with the new one, then remove the old one. Blanks with a removed key stay asleep.</p>
+<p>Set <code>TIME_SCALE</code> before the first frog and leave it. Stages are worked out from the birthday, so raising it later makes grown frogs young again.</p>
+<h2 id="deploy">Deploy</h2>
+<p>Deploying publishes the server on the internet. SQLite Durable Objects work on the Workers Free plan. That plan allows 100,000 written rows a day, and a check-in writes at least two, so move to the Paid plan before the pre-alpha grows beyond a few hundred frogs.</p>
+<ol>
+<li>Run <code>npx wrangler login</code> once, and choose the Cloudflare account.</li>
+<li>Make the master key: <code>openssl rand -hex 32</code>. Save it in a password manager.</li>
+<li>Make an operator token: <code>openssl rand -hex 32</code>. Save it too. Get its hash with <code>printf %s &quot;TOKEN&quot; | sha256sum</code>.</li>
+<li>Make the blank key: <code>openssl rand -hex 32</code>. Save it; the blank frog's script needs it.</li>
+<li>Put the secrets in a file outside this repository, for example <code>~/spriglet-secrets.env</code>:<pre><code>SPRIGLET_MASTER_KEY=&lt;master key&gt;
+SPRIGLET_OPERATORS=&lt;your name&gt;:&lt;hash&gt;
+SPRIGLET_BLANK_KEYS=&lt;blank key&gt;
+</code></pre>
+</li>
+<li>Run <code>npm test</code> and <code>npm run typecheck</code>.</li>
+<li>Run <code>npx wrangler deploy --secrets-file ~/spriglet-secrets.env</code>, then delete the file. Later deployments keep the secrets, so <code>npm run deploy</code> is enough.</li>
+<li>Open <code>https://&lt;the address it printed&gt;/health</code>. It must answer <code>{&quot;ok&quot;:true}</code>.</li>
+<li>Put that address in the scripts.</li>
+</ol>
+<p>To change a secret later, use <code>npx wrangler secret put &lt;NAME&gt;</code>.</p>
+<h2 id="first-operator-actions">First operator actions</h2>
+<p><strong>For the first test, do not release the founders.</strong> Nobody needs them: the first two frogs of every player are drawn by the frog spot. Once released, every blank frog that the avatar in <code>owner_id</code> puts down becomes a founder, so your own catches and test frogs would get mixed up with them. The only thing the first test needs is a token for each object, <code>/v1/admin/spot</code> below.</p>
+<p>To release the founders later:</p>
+<pre><code class="language-sh">curl -sS &quot;$URL/v1/admin/release-founders&quot; -H &quot;Authorization: Bearer $TOKEN&quot; -H &quot;X-SecondLife-Shard: Testing&quot; \
+  -d '{&quot;batch&quot;:&quot;pre-alpha&quot;,&quot;owner_id&quot;:&quot;&lt;avatar key&gt;&quot;,&quot;reason&quot;:&quot;pre-alpha start&quot;}'
+</code></pre>
+<ul>
+<li><strong>The founder batch is released once per grid and cannot be undone.</strong> Check the grid and the avatar key first. Save the reply.</li>
+<li>The founders wait for the avatar in <code>owner_id</code>, whose blanks become them one by one. <code>redeliver</code> with <code>animal_id</code> and <code>new_owner_id</code> gives a token for one founder for somebody else. Enter it at the post.</li>
+<li><code>spot</code> with <code>owner_id</code> gives a token for one frog spot, claw machine, coin shop or frog post. The owner is the avatar who puts it down. Keep its <code>spot_id</code>: you need it to switch the object off.</li>
+<li><code>free-home</code> with <code>avatar_id</code> and a new <code>request_id</code> allows one more free home for somebody who lost theirs.</li>
+</ul>
+<h2 id="code">Code</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/index.ts</code></td>
+<td>Worker entry, size and header checks, operator login, the Durable Object</td>
+</tr>
+<tr>
+<td><code>src/routes.ts</code></td>
+<td>Routes, input checks and signatures</td>
+</tr>
+<tr>
+<td><code>src/lease.ts</code></td>
+<td>Check-in, lease and quarantine</td>
+</tr>
+<tr>
+<td><code>src/breeding.ts</code>, <code>src/delivery.ts</code>, <code>src/gifts.ts</code>, <code>src/spots.ts</code>, <code>src/claw.ts</code>, <code>src/shop.ts</code>, <code>src/coins.ts</code>, <code>src/founders.ts</code>, <code>src/admin.ts</code></td>
+<td>One file per subject</td>
+</tr>
+<tr>
+<td><code>src/rules.ts</code></td>
+<td>Every number of the specification: stages, hunger, trust, clothes, limits</td>
+</tr>
+<tr>
+<td><code>src/schema.ts</code></td>
+<td>Tables, and triggers for the rules that must never break</td>
+</tr>
+<tr>
+<td><code>src/genetics.ts</code></td>
+<td>Inheritance, founders and wild frogs, as pure functions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each request is one synchronous transaction, so requests to a grid never overlap.</p>
+</article>
+</main>
+<script src="../assets/wiki.js"></script>
+</body>
+</html>
